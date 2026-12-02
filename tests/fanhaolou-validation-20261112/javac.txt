@@ -1,0 +1,7 @@
+����: [options] δ�� -source 8 һ������������·��
+����: [options] Դֵ 8 �ѹ�ʱ������δ�����а���ɾ��
+����: [options] Ŀ��ֵ 8 �ѹ�ʱ������δ�����а���ɾ��
+����: [options] Ҫ�����й��ѹ�ʱѡ��ľ���, ��ʹ�� -Xlint:-options��
+ע: C:\Users\hghas\Documents\Codex\2026-11-03\bthub-https-github-com-fwonggh-bthub-2\work\magnetscope-014\src\org\magnetscope\app\SearchCore.javaʹ�û򸲸����ѹ�ʱ�� API��
+ע: �й���ϸ��Ϣ, ��ʹ�� -Xlint:deprecation ���±��롣
+4 ������

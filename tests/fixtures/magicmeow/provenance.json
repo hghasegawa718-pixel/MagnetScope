@@ -1,0 +1,137 @@
+{
+  "source_id": "S1302",
+  "source_name": "磁力喵 MagnetMeow",
+  "origin": "https://magic.fizzmusic.net/",
+  "contract_url": "https://magic.fizzmusic.net/api/search",
+  "method": "POST",
+  "discovered_from": "https://magic.fizzmusic.net/assets/index-Bt3UpiJM.js",
+  "discovery_quote": "const w=await I.post(\"/api/search\",Te,{headers:{\"Content-Type\":\"application/json\"}})",
+  "request_payload": {
+    "queryArg": "<keyword>",
+    "sort": [],
+    "lengthRange": [
+      104857600,
+      4398046511104
+    ],
+    "page": 1,
+    "pageSize": 10,
+    "mode": 1
+  },
+  "captured_at_utc": "2026-11-26T00:34:26.922916+00:00",
+  "cases": {
+    "ubuntu-1": {
+      "bytes": 2250,
+      "status": 200,
+      "total": 530,
+      "hits": 10,
+      "btih": [
+        "8e0c682f23e523e3dc948f0b0266caab9998ae10",
+        "508a0ebeab422f1608a4f103777e7630332fe348",
+        "35c9f3f74c16539822f222410f20f7577bca8545"
+      ],
+      "all": [
+        "8e0c682f23e523e3dc948f0b0266caab9998ae10",
+        "508a0ebeab422f1608a4f103777e7630332fe348",
+        "35c9f3f74c16539822f222410f20f7577bca8545",
+        "3648baf850d5930510c1f172b534200ebb5496e6",
+        "489f7e799d29f5c0c1ba777a072d03518a9d0b4c",
+        "31e6e104c43bfa95fb1632360d882691cc4bdaca",
+        "11ee82bbc46a0890af137755726d9dd563a0de0d",
+        "494eccfd314ccc452932adf70bcf77caae8ada14",
+        "e519ed7b0fc942519bf9f0d1ac69e70c5bc9a7b2",
+        "2ed660b2195332f024ccf8a46a3e3339a7c89b10"
+      ],
+      "sha256": "0dc3367478c25a411eda2498f93908e16e639708fe7eb58e2ebc7d2e5f18a7a4"
+    },
+    "ubuntu-2": {
+      "bytes": 2494,
+      "status": 200,
+      "total": 530,
+      "hits": 10,
+      "btih": [
+        "36f42cc5b83919d885a1ab6175a28f9f87021308",
+        "7b3ef32cd684fa3a85f114aa83e6cf50f2b5be90",
+        "d834a34c220aa6d64fd103854bdc729e299a54d0"
+      ],
+      "all": [
+        "36f42cc5b83919d885a1ab6175a28f9f87021308",
+        "7b3ef32cd684fa3a85f114aa83e6cf50f2b5be90",
+        "d834a34c220aa6d64fd103854bdc729e299a54d0",
+        "c3cff06b3aad2fc778f57da73a5e48d7e07c7ed1",
+        "7c7dca2ac0d7d5c3526fb21fd52b260e6967719e",
+        "059b89a0441783fe3432390e0a7f3f78445e222e",
+        "c90df6ea350d5eaa612e90267b7287b8aa439765",
+        "f7ef43d3ba847f2ed4eddd1f9e2ee4ede0785319",
+        "1fd647f1c8c55bd325a561405756df461e13415d",
+        "83a27f7628f2d27d6e10c6b185d8eca8f7fd71bb"
+      ],
+      "sha256": "c6250e242d7d065584ec800d9c9450a48d67c4952b485372c23f352fd33a5841"
+    },
+    "debian-1": {
+      "bytes": 2876,
+      "status": 200,
+      "total": 1372,
+      "hits": 10,
+      "btih": [
+        "02ae1fb4d1f130072a22452c89491f128b793257",
+        "559a2efc9fd97a4a08219d41ef925a9695b9c0d9",
+        "15d225ad6462186bc2b718fce0b07b3c29a2f875"
+      ],
+      "all": [
+        "02ae1fb4d1f130072a22452c89491f128b793257",
+        "559a2efc9fd97a4a08219d41ef925a9695b9c0d9",
+        "15d225ad6462186bc2b718fce0b07b3c29a2f875",
+        "16bf1738e2a6301e2f20822d869b86880b93820b",
+        "c82ab746b0b7830c644504af309fca13c7966624",
+        "28683ac2c90a5f6ac111ef0284d300711abdbb6b",
+        "71ec6c039b3ada0f6107f691bc215d4ab7319c27",
+        "3d025e5b1360f509fe5412617342bf32cbad9102",
+        "7d96a1dccc658ebcc7d611c775406b133755a70a",
+        "ccadeb88c86c5385ac803bb7db0630709e799f25"
+      ],
+      "sha256": "b57465c79d53723d335854f139913ce08cc4f824995241803c4e7f654a48ed75"
+    },
+    "debian-2": {
+      "bytes": 2405,
+      "status": 200,
+      "total": 1372,
+      "hits": 10,
+      "btih": [
+        "0d4d06121068b9a659544c8c98c442c246339abc",
+        "1f3a1fbf21313cee421daa7e37b2a124d590eaef",
+        "1c825696979a721c450342605933dc447e2a7a66"
+      ],
+      "all": [
+        "0d4d06121068b9a659544c8c98c442c246339abc",
+        "1f3a1fbf21313cee421daa7e37b2a124d590eaef",
+        "1c825696979a721c450342605933dc447e2a7a66",
+        "4d54760d917e9ac58cf3d443c6b04724cb87ff98",
+        "f73de2fbf28cb2bc5655a5945b200f5d99aa7569",
+        "01ba365371bc4ea74d075aaffa5c569000b5b9ae",
+        "ae8cb331f15bfe5e393f2121f9916fd6f4f515fb",
+        "f8fb9c2c84f42824f0f7124c3d7a3eaa8b94e1cd",
+        "73fe7e9ccc8d38d35fff551bd7137b726438b53f",
+        "cecfacc038d2ba100d7a31f76f913337ec20c55f"
+      ],
+      "sha256": "1726eb5b936c6c25e06998c394079ed2cbdd3607f283e8f18743dca5eddc63b6"
+    },
+    "zzzqqqnone-1": {
+      "bytes": 72,
+      "status": 200,
+      "total": 0,
+      "hits": 0,
+      "btih": [],
+      "all": [],
+      "sha256": "f5e8869ce6ba0b3e6385ec32fc4baecae0e3b6aad98bb8de40dd0d492f67e64e"
+    },
+    "zzzqqqnone-2": {
+      "bytes": 72,
+      "status": 200,
+      "total": 0,
+      "hits": 0,
+      "btih": [],
+      "all": [],
+      "sha256": "f5e8869ce6ba0b3e6385ec32fc4baecae0e3b6aad98bb8de40dd0d492f67e64e"
+    }
+  }
+}

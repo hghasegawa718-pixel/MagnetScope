@@ -1,0 +1,384 @@
+{
+  "query": "ubuntu",
+  "count": 314,
+  "limit": 20,
+  "offset": 20,
+  "took_ms": 4,
+  "torrents": [
+    {
+      "magnet": "magnet:?xt=urn:btih:54004a7a4119358d61e4dc98db2785c936f0de60&dn=Ubuntu%20MATE%2016.04.6%20LTS%20desktop%20amd64",
+      "infohash": "54004a7a4119358d61e4dc98db2785c936f0de60",
+      "name": "Ubuntu MATE 16.04.6 LTS desktop amd64",
+      "size_bytes": 1781137408,
+      "files": 1,
+      "category": "software",
+      "seeders": 8,
+      "leechers": 3,
+      "completed": 5,
+      "first_seen": "2019-04-01T14:37:56.000Z",
+      "scraped_at": "2026-11-19T20:53:31.794Z",
+      "description_url": "https://thepiratebay.org/description.php?id=31063736",
+      "sources": [
+        "knaben",
+        "piratebay",
+        "torrentkitty",
+        "torrentscsv"
+      ],
+      "measured": true
+    },
+    {
+      "magnet": "magnet:?xt=urn:btih:da1a0defb35d43a218fc7eb0fc8d4c6c44a3ed2d&dn=ubuntu-22.04.3-live-server-amd64.iso",
+      "infohash": "da1a0defb35d43a218fc7eb0fc8d4c6c44a3ed2d",
+      "name": "ubuntu-22.04.3-live-server-amd64.iso",
+      "category": "software",
+      "seeders": 8,
+      "leechers": 3,
+      "first_seen": "2023-10-23T00:00:00.000Z",
+      "scraped_at": "2026-11-19T20:53:31.794Z",
+      "description_url": "https://www.torrentkitty.tv/information/DA1A0DEFB35D43A218FC7EB0FC8D4C6C44A3ED2D",
+      "sources": [
+        "torrentkitty"
+      ],
+      "measured": true
+    },
+    {
+      "magnet": "magnet:?xt=urn:btih:32310b4db84de5c023bfcb9f40648d8c9e7ca16e&dn=ubuntu-mate-18.04.5-desktop-amd64.iso",
+      "infohash": "32310b4db84de5c023bfcb9f40648d8c9e7ca16e",
+      "name": "ubuntu-mate-18.04.5-desktop-amd64.iso",
+      "category": "software",
+      "seeders": 8,
+      "leechers": 5,
+      "first_seen": "2023-10-23T00:00:00.000Z",
+      "scraped_at": "2026-11-19T20:53:31.794Z",
+      "description_url": "https://www.torrentkitty.tv/information/32310B4DB84DE5C023BFCB9F40648D8C9E7CA16E",
+      "sources": [
+        "torrentkitty"
+      ],
+      "measured": true
+    },
+    {
+      "magnet": "magnet:?xt=urn:btih:9b7e785a77bb14d2c41857d3f4982e1af776d3f4&dn=ubuntu-14.04.6-server-amd64.iso",
+      "infohash": "9b7e785a77bb14d2c41857d3f4982e1af776d3f4",
+      "name": "ubuntu-14.04.6-server-amd64.iso",
+      "category": "software",
+      "seeders": 8,
+      "leechers": 8,
+      "first_seen": "2023-10-23T00:00:00.000Z",
+      "scraped_at": "2026-11-19T20:53:31.794Z",
+      "description_url": "https://www.torrentkitty.tv/information/9B7E785A77BB14D2C41857D3F4982E1AF776D3F4",
+      "sources": [
+        "torrentkitty"
+      ],
+      "measured": true
+    },
+    {
+      "magnet": "magnet:?xt=urn:btih:7f1fb6ea6582d26dc1dede2918555115c15e379a&dn=Linux%20Ubuntu%20System%20Administration",
+      "infohash": "7f1fb6ea6582d26dc1dede2918555115c15e379a",
+      "name": "Linux Ubuntu System Administration",
+      "size_bytes": 2747029803,
+      "files": 108,
+      "category": "software",
+      "seeders": 7,
+      "leechers": 0,
+      "completed": 27,
+      "first_seen": "2022-07-16T04:48:06.000Z",
+      "scraped_at": "2026-11-19T20:53:31.794Z",
+      "description_url": "https://thepiratebay.org/description.php?id=60699969",
+      "sources": [
+        "knaben",
+        "piratebay",
+        "torrentdownloads",
+        "torrentscsv"
+      ],
+      "measured": true
+    },
+    {
+      "magnet": "magnet:?xt=urn:btih:4016c541118c5a39b09b778ec04302e1adc32c18&dn=ubuntu-mate-22.04-desktop-armhf%2Braspi.img.xz",
+      "infohash": "4016c541118c5a39b09b778ec04302e1adc32c18",
+      "name": "ubuntu-mate-22.04-desktop-armhf+raspi.img.xz",
+      "size_bytes": 1864413740,
+      "category": "archive",
+      "seeders": 7,
+      "leechers": 3,
+      "completed": 0,
+      "first_seen": "2023-02-15T16:18:06.000Z",
+      "scraped_at": "2026-11-19T20:53:31.794Z",
+      "sources": [
+        "torrentscsv"
+      ],
+      "measured": true
+    },
+    {
+      "magnet": "magnet:?xt=urn:btih:41491dc2b345789da067f7abae8b29bbb8c14e9b&dn=Ubuntu%20MATE%2016.04.6%20LTS%20desktop%20i386",
+      "infohash": "41491dc2b345789da067f7abae8b29bbb8c14e9b",
+      "name": "Ubuntu MATE 16.04.6 LTS desktop i386",
+      "size_bytes": 1786396672,
+      "files": 1,
+      "category": "software",
+      "seeders": 7,
+      "leechers": 0,
+      "completed": 1,
+      "first_seen": "2019-04-01T14:35:35.000Z",
+      "scraped_at": "2026-11-19T20:53:31.794Z",
+      "description_url": "https://thepiratebay.org/description.php?id=31063731",
+      "sources": [
+        "knaben",
+        "piratebay",
+        "torrentkitty"
+      ],
+      "measured": true
+    },
+    {
+      "magnet": "magnet:?xt=urn:btih:f1fcdc1462d36530f526c1d9402eec9100b7ba18&dn=Ubuntu%2021.10%20Desktop%20(64-bit)",
+      "infohash": "f1fcdc1462d36530f526c1d9402eec9100b7ba18",
+      "name": "Ubuntu 21.10 Desktop (64-bit)",
+      "size_bytes": 3113851289,
+      "files": 1,
+      "category": "software",
+      "seeders": 6,
+      "leechers": 4,
+      "completed": 52,
+      "first_seen": "2021-11-26T00:00:00.000Z",
+      "scraped_at": "2026-11-19T20:53:31.794Z",
+      "description_url": "https://knaben.xyz/thepiratebay/description.php?id=54358176",
+      "sources": [
+        "knaben",
+        "piratebay",
+        "torrentdownloads",
+        "torrentscsv"
+      ],
+      "measured": true
+    },
+    {
+      "magnet": "magnet:?xt=urn:btih:176cbe7776207f31c47a883a08547bee23eed942&dn=Linux%20and%20Unix%20Command%20Line%20Basics%20for%20Bash%2C%20Z%20Shell%20and%20Ubuntu",
+      "infohash": "176cbe7776207f31c47a883a08547bee23eed942",
+      "name": "Linux and Unix Command Line Basics for Bash, Z Shell and Ubuntu",
+      "size_bytes": 236960609,
+      "files": 33,
+      "category": "software",
+      "seeders": 6,
+      "leechers": 2,
+      "completed": 6,
+      "first_seen": "2022-01-30T15:01:37.000Z",
+      "scraped_at": "2026-11-19T20:53:31.794Z",
+      "description_url": "https://thepiratebay.org/description.php?id=56257047",
+      "sources": [
+        "knaben",
+        "piratebay"
+      ],
+      "measured": true
+    },
+    {
+      "magnet": "magnet:?xt=urn:btih:c9bc96d23542e5430f6bf8232b402a85172ca28b&dn=The%20Ultimate%20Ubuntu%20Handbook%20A%20complete%20guide%20to%20Ubuntu%2024.04%20(True%20PDF)",
+      "infohash": "c9bc96d23542e5430f6bf8232b402a85172ca28b",
+      "name": "The Ultimate Ubuntu Handbook A complete guide to Ubuntu 24.04 (True PDF)",
+      "size_bytes": 11513822,
+      "category": "software",
+      "seeders": 6,
+      "leechers": 1,
+      "completed": 54,
+      "first_seen": "2026-09-01T04:58:48.000Z",
+      "scraped_at": "2026-11-19T20:53:31.794Z",
+      "sources": [
+        "torrentscsv"
+      ],
+      "measured": true
+    },
+    {
+      "magnet": "magnet:?xt=urn:btih:d6b4535ba8f2b34012bc633569f113e77017e032&dn=ubuntu-23.04-live-server-amd64.iso",
+      "infohash": "d6b4535ba8f2b34012bc633569f113e77017e032",
+      "name": "ubuntu-23.04-live-server-amd64.iso",
+      "category": "software",
+      "seeders": 6,
+      "leechers": 1,
+      "first_seen": "2023-10-23T00:00:00.000Z",
+      "scraped_at": "2026-11-19T20:53:31.794Z",
+      "description_url": "https://www.torrentkitty.tv/information/D6B4535BA8F2B34012BC633569F113E77017E032",
+      "sources": [
+        "torrentkitty"
+      ],
+      "measured": true
+    },
+    {
+      "magnet": "magnet:?xt=urn:btih:8c98c0495f30074d6eb25b6369c131e4e1b44527&dn=ubuntu-26.04-live-server-arm64%2Blargemem.iso",
+      "infohash": "8c98c0495f30074d6eb25b6369c131e4e1b44527",
+      "name": "ubuntu-26.04-live-server-arm64+largemem.iso",
+      "size_bytes": 3080007680,
+      "category": "software",
+      "seeders": 5,
+      "leechers": 0,
+      "completed": 12,
+      "first_seen": "2026-07-16T15:01:08.000Z",
+      "scraped_at": "2026-11-19T20:53:31.794Z",
+      "sources": [
+        "torrentscsv"
+      ],
+      "measured": true
+    },
+    {
+      "magnet": "magnet:?xt=urn:btih:9e638562ab1c1fced9def142864cdd5a7019e1aa&dn=Ubuntu%2022.04.2%20Live%20Server%20amd64",
+      "infohash": "9e638562ab1c1fced9def142864cdd5a7019e1aa",
+      "name": "Ubuntu 22.04.2 Live Server amd64",
+      "size_bytes": 1975971840,
+      "category": "software",
+      "seeders": 5,
+      "leechers": 6,
+      "completed": 1,
+      "first_seen": "2023-03-11T23:40:51.000Z",
+      "scraped_at": "2026-11-19T20:53:31.794Z",
+      "sources": [
+        "torrentscsv"
+      ],
+      "measured": true
+    },
+    {
+      "magnet": "magnet:?xt=urn:btih:9f9165d9a281a9b8e782cd5176bbcc8256fd1871&dn=Ubuntu%2016.04.1%20LTS%20Desktop%2064-bit",
+      "infohash": "9f9165d9a281a9b8e782cd5176bbcc8256fd1871",
+      "name": "Ubuntu 16.04.1 LTS Desktop 64-bit",
+      "size_bytes": 1513975971,
+      "files": 1,
+      "category": "software",
+      "seeders": 5,
+      "leechers": 0,
+      "completed": 39,
+      "first_seen": "2016-08-06T00:00:00.000Z",
+      "scraped_at": "2026-11-19T20:53:31.794Z",
+      "description_url": "https://knaben.xyz/thepiratebay/description.php?id=15496322",
+      "sources": [
+        "knaben",
+        "piratebay"
+      ],
+      "measured": true
+    },
+    {
+      "magnet": "magnet:?xt=urn:btih:ba77b012352d816702c1baab26f6b39660fc9b39&dn=Ubuntu%20Linux%20Administration%3A%20Networking",
+      "infohash": "ba77b012352d816702c1baab26f6b39660fc9b39",
+      "name": "Ubuntu Linux Administration: Networking",
+      "size_bytes": 298682283,
+      "files": 102,
+      "category": "software",
+      "seeders": 5,
+      "leechers": 2,
+      "completed": 125,
+      "first_seen": "2023-01-13T04:46:03.000Z",
+      "scraped_at": "2026-11-19T20:53:31.794Z",
+      "description_url": "https://knaben.xyz/thepiratebay/description.php?id=65287060",
+      "sources": [
+        "knaben",
+        "piratebay",
+        "torrentscsv"
+      ],
+      "measured": true
+    },
+    {
+      "magnet": "magnet:?xt=urn:btih:2a501e132638eb2217615588a30a2bc0c924603c&dn=The%20Ultimate%20Ubuntu%20Handbook%20-%20A%20complete%20guide%20to%20Ubuntu%2024.04%20%5BReadFling%5D",
+      "infohash": "2a501e132638eb2217615588a30a2bc0c924603c",
+      "name": "The Ultimate Ubuntu Handbook - A complete guide to Ubuntu 24.04 [ReadFling]",
+      "size_bytes": 16420025,
+      "category": "software",
+      "seeders": 5,
+      "leechers": 0,
+      "completed": 15,
+      "first_seen": "2025-12-30T12:54:01.000Z",
+      "scraped_at": "2026-11-19T20:53:31.794Z",
+      "sources": [
+        "torrentscsv"
+      ],
+      "measured": true
+    },
+    {
+      "magnet": "magnet:?xt=urn:btih:8471a0e3c14fcc2206e7e76dfee3992039edfc0f&dn=Ubuntu%20Linux%20Toolbox%2C%202nd%20Edition%20By%20Christopher%20Negus",
+      "infohash": "8471a0e3c14fcc2206e7e76dfee3992039edfc0f",
+      "name": "Ubuntu Linux Toolbox, 2nd Edition By Christopher Negus",
+      "size_bytes": 2579496,
+      "files": 2,
+      "category": "software",
+      "seeders": 5,
+      "leechers": 0,
+      "completed": 4,
+      "first_seen": "2024-09-29T00:00:00.000Z",
+      "scraped_at": "2026-11-19T20:53:31.794Z",
+      "description_url": "https://knaben.xyz/thepiratebay/description.php?id=76726708",
+      "sources": [
+        "knaben",
+        "piratebay"
+      ],
+      "measured": true
+    },
+    {
+      "magnet": "magnet:?xt=urn:btih:9ecd4676fd0f0474151a4b74a5958f42639cebdf&dn=ubuntu-23.10.1-desktop-amd64.iso",
+      "infohash": "9ecd4676fd0f0474151a4b74a5958f42639cebdf",
+      "name": "ubuntu-23.10.1-desktop-amd64.iso",
+      "category": "software",
+      "seeders": 5,
+      "leechers": 10,
+      "first_seen": "2023-12-05T00:00:00.000Z",
+      "scraped_at": "2026-11-19T20:53:31.794Z",
+      "description_url": "https://www.torrentkitty.tv/information/9ECD4676FD0F0474151A4B74A5958F42639CEBDF",
+      "sources": [
+        "torrentkitty"
+      ],
+      "measured": true
+    },
+    {
+      "magnet": "magnet:?xt=urn:btih:c59d9a0094f0a321fd09621e7a7b1f626d62d847&dn=Ubuntu*Pack%2024.04.1%20LikeWin%20%5Bamd64%5D%20%5B%D0%B8%D1%8E%D0%BB%D1%8C%5D%20(2026)%20PC",
+      "infohash": "c59d9a0094f0a321fd09621e7a7b1f626d62d847",
+      "name": "Ubuntu*Pack 24.04.1 LikeWin [amd64] [июль] (2026) PC",
+      "size_bytes": 4400000000,
+      "category": "software",
+      "seeders": 4,
+      "leechers": 1,
+      "scraped_at": "2026-11-19T20:53:31.794Z",
+      "torrent_url": "https://d.rutor.info/download/1099894",
+      "description_url": "https://rutor.info/torrent/1099894/ubuntu*pack-24.04.1-likewin-amd64-ijul-2026-pc",
+      "sources": [
+        "rutor"
+      ],
+      "measured": true
+    },
+    {
+      "magnet": "magnet:?xt=urn:btih:f33ca2c8a4255b223005e90548142e94487d1e0f&dn=Aerial%20Africa%20Series%201%202of6%20Spirit%20of%20Ubuntu%201080p%20x264%20AAC%20HDTV%20...",
+      "infohash": "f33ca2c8a4255b223005e90548142e94487d1e0f",
+      "name": "Aerial Africa Series 1 2of6 Spirit of Ubuntu 1080p x264 AAC HDTV ...",
+      "size_bytes": 1610612736,
+      "files": 1,
+      "category": "video",
+      "seeders": 4,
+      "leechers": 2,
+      "completed": 7,
+      "first_seen": "2018-12-15T00:00:00.000Z",
+      "scraped_at": "2026-11-19T20:53:31.794Z",
+      "description_url": "https://knaben.xyz/thepiratebay/description.php?id=27378352",
+      "sources": [
+        "knaben",
+        "piratebay"
+      ],
+      "measured": true
+    }
+  ],
+  "engines": [
+    "1tamilmv-hindi",
+    "1tamilmv-malayalam",
+    "1tamilmv-tamil",
+    "1tamilmv-telugu",
+    "dmhy",
+    "eztvx",
+    "knaben",
+    "nyaa",
+    "piratebay",
+    "rutor",
+    "sukebei",
+    "torrentdownloads",
+    "torrentkitty",
+    "torrentscsv",
+    "yts"
+  ],
+  "failures": {
+    "animetosho": [
+      "feed.animetosho.org answered 530"
+    ],
+    "bitsearch": [
+      "relay: quota: 9 of 1000 requests left until 2026-11-20T00:00:00.000Z; not asked again before then"
+    ]
+  }
+}

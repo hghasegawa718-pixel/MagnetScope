@@ -1,0 +1,49 @@
+{
+  "scope": "Normal public GET only; dynamic host built from data literals with existing observed FNV/xorshift algorithm, never target JS execution; no challenge/mirror retry.",
+  "clock_epoch_millis": 1794451257807,
+  "slot": 996917,
+  "origin": "https://zens6q0x.1111077.xyz",
+  "requests": [
+    {
+      "name": "positive-live",
+      "requested_url": "https://zens6q0x.1111077.xyz/search-big%20buck%20bunny-0-0-1.html",
+      "method": "GET",
+      "time_utc": "2026-11-12T02:40:59.857955+00:00",
+      "status": 200,
+      "final_url": "https://zens6q0x.1111077.xyz/search-big%20buck%20bunny-0-0-1.html",
+      "bytes": 164014,
+      "sha256": "fd394cef9cbabc811adaf5ad7804ad8a8542aa25e9a5187cef4d50f244fd74d2",
+      "body_file": "positive-live.html",
+      "recognized_search": true,
+      "hash_count": 20
+    },
+    {
+      "name": "empty-live",
+      "requested_url": "https://zens6q0x.1111077.xyz/search-zzqvnonexistentmagnetzzqv-0-0-1.html",
+      "method": "GET",
+      "time_utc": "2026-11-12T02:41:04.391245+00:00",
+      "status": 200,
+      "final_url": "https://zens6q0x.1111077.xyz/search-zzqvnonexistentmagnetzzqv-0-0-1.html",
+      "bytes": 149341,
+      "sha256": "ecc86e0f314ed0acd3b7f0a05946d1a727cb7627c800465343cc057676ba11fa",
+      "body_file": "empty-live.html",
+      "recognized_search": true,
+      "hash_count": 0
+    },
+    {
+      "name": "page2-live",
+      "requested_url": "https://zens6q0x.1111077.xyz/search-big%20buck%20bunny-0-0-2.html?pager_direction=next&time_range=all",
+      "method": "GET",
+      "time_utc": "2026-11-12T02:41:08.560541+00:00",
+      "status": 200,
+      "final_url": "https://zens6q0x.1111077.xyz/search-big%20buck%20bunny-0-0-2.html?pager_direction=next&time_range=all",
+      "bytes": 166145,
+      "sha256": "249626b93bec358e07c0ad5938b1f65cf3a2061c2b1f230d87e7eff56f06e908",
+      "body_file": "page2-live.html",
+      "recognized_search": true,
+      "hash_count": 20
+    }
+  ],
+  "distribution_note": "Original response metrics/body_file describe raw evidence, not the inert derived fixture. See provenance.json for both SHA values.",
+  "original_receipt_evidence_path": "work/source-evidence/yihuagong-20261112/raw/search-live-receipts.json"
+}

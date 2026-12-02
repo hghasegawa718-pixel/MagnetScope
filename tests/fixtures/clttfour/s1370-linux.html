@@ -1,0 +1,171 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge,Chrome=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<title>linux</title>
+<link rel="stylesheet" href="/style/search.css">
+</head>
+<body>
+<div class="header">
+<a href="/" class="home-btn">首页</a>
+<div class="search-container">
+<form action="/search" method="get" id="searchForm" onsubmit="var kw=document.getElementById('searchKw').value.trim();if(!kw){return false;}">
+<div class="input-group">
+<input class="search-input" type="text" name="kw" id="searchKw" value="linux">
+<button class="search-btn" type="submit">搜索</button>
+</div>
+</form>
+</div>
+</div>
+
+<div class="nav">
+<a class=" active" href="/search/linux_ctime_1.html">时间</a>
+<a class="" href="/search/linux_length_1.html">大小</a>
+<a class="" href="/search/linux_click_1.html">热度</a>
+</div>
+
+<div class="info">搜索结果</div>
+
+<div class="container">
+
+
+<div class="result">
+<h3><a href="/33edf5ba26341d2b0ce22aa660544218fb338517.html" target="_blank">Специалист - AL - 1822 Базовое Администрирование OC Astra <span class="highlight">Linux</span> Special Edition 1.7. Графические инструменты (2024)</a></h3>
+<div class="result-info">
+<span>时间：2026-11-25</span>
+<span>大小：2.54 GB</span>
+</div>
+</div>
+
+<div class="result">
+<h3><a href="/ead7f275fab133511b6677ed15c80cc26d58ba3d.html" target="_blank">Mr.Nobody.2009.Theatrical.1080p.BluRay.HEVC.DTS-<span class="highlight">LiNUX</span></a></h3>
+<div class="result-info">
+<span>时间：2026-11-24</span>
+<span>大小：6.33 GB</span>
+</div>
+</div>
+
+<div class="result">
+<h3><a href="/a40150a3bfaf273c782a00191f7827be5907ec67.html" target="_blank">[ WebToolTip.com ] Udemy - <span class="highlight">Linux</span> Security - Prevent Cryptojacking With Yara</a></h3>
+<div class="result-info">
+<span>时间：2026-11-23</span>
+<span>大小：174.06 MB</span>
+</div>
+</div>
+
+<div class="result">
+<h3><a href="/9a0729701f0866e30005352ea9ed8d57958a2ebd.html" target="_blank">[ WebToolTip.com ] Udemy - <span class="highlight">Linux</span> and AI for Ethical Hackers</a></h3>
+<div class="result-info">
+<span>时间：2026-11-23</span>
+<span>大小：1.82 GB</span>
+</div>
+</div>
+
+<div class="result">
+<h3><a href="/86bdddf9fb7ff4aa4bbdec5e6cfe239ad9523a77.html" target="_blank"><span class="highlight">Linux</span> Command Line</a></h3>
+<div class="result-info">
+<span>时间：2026-11-19</span>
+<span>大小：2.59 GB</span>
+</div>
+</div>
+
+<div class="result">
+<h3><a href="/1aa33b70a2e831aa002d2871870627c33b756d86.html" target="_blank">Pikuma - Master the <span class="highlight">Linux</span> Command-Line & Bash Scripting 2023-1</a></h3>
+<div class="result-info">
+<span>时间：2026-11-18</span>
+<span>大小：1.69 GB</span>
+</div>
+</div>
+
+<div class="result">
+<h3><a href="/285145e99ea2b10abe75692af841338ba3ce2d4f.html" target="_blank">Udemy - Practical <span class="highlight">Linux</span> Privilege Escalation (with CTF challenges) 2025-8</a></h3>
+<div class="result-info">
+<span>时间：2026-11-16</span>
+<span>大小：9.48 GB</span>
+</div>
+</div>
+
+<div class="result">
+<h3><a href="/6f1863e2063e4e5de8a73bfe3c9314276a29cf5f.html" target="_blank"><span class="highlight">Linux</span> vi 的使用方法</a></h3>
+<div class="result-info">
+<span>时间：2026-11-16</span>
+<span>大小：1.32 GB</span>
+</div>
+</div>
+
+<div class="result">
+<h3><a href="/ed7e72866fc55b034361ae50f103f53d29e51c8a.html" target="_blank"><span class="highlight">Linux</span> Essentials - Hands-On Course with Labs (2025)</a></h3>
+<div class="result-info">
+<span>时间：2026-11-16</span>
+<span>大小：999.16 MB</span>
+</div>
+</div>
+
+<div class="result">
+<h3><a href="/0c0ef1d09c41f11d5bc8cce318053a6c98a6c713.html" target="_blank">Udemy - Embedded <span class="highlight">Linux</span> Step by Step using Beaglebone Black 2026-8</a></h3>
+<div class="result-info">
+<span>时间：2026-11-14</span>
+<span>大小：10.95 GB</span>
+</div>
+</div>
+
+
+</div>
+
+<div class="container">
+
+<ul class="pagination" id="paginationWrap">
+</ul>
+
+</div>
+
+<script>
+const kw = "linux";
+const orderby = "ctime";
+const page = Number("1");
+const pages = Number("100");
+const preUrl = `/search/${kw}_${orderby}_`;
+
+function renderPagination(){
+  const wrap = document.getElementById('paginationWrap');
+  let html = '';
+
+  if(page > 1){
+    html += `<li><a href="${preUrl}${page-1}.html">上页</a></li>`;
+  }
+
+  let startPage;
+  if(page <= 3){
+    startPage = 1;
+  }else if(page >= pages - 2){
+    startPage = pages - 4;
+  }else{
+    startPage = page - 2;
+  }
+  if(startPage < 1) startPage = 1;
+  let endPage = startPage + 4;
+  if(endPage > pages) endPage = pages;
+
+  for(let p = startPage; p <= endPage; p++){
+    if(p === page){
+      html += `<li><a href="${preUrl}${p}.html" style="color:red;font-weight:bold;">${p}</a></li>`;
+    }else{
+      html += `<li><a href="${preUrl}${p}.html">${p}</a></li>`;
+    }
+  }
+
+  if(page < pages){
+    html += `<li><a href="${preUrl}${page+1}.html">下页</a></li>`;
+  }
+
+  wrap.innerHTML = html;
+}
+renderPagination();
+</script>
+<script src="/style/css.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"6027edde42b34850be11ec4294152ebf","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6023cf0aabef512',t:'MTc5NTYyNjMyNA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6023cf0aabef512',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

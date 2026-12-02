@@ -1,0 +1,32 @@
+{
+  "source": "https://www.limetorrents.fun",
+  "observed_at": "2026-11-17",
+  "search_urls": [
+    "https://www.limetorrents.fun/search/all/ubuntu/date/1/",
+    "https://www.limetorrents.fun/search/all/ubuntu/date/2/"
+  ],
+  "page1": {
+    "path": "page1.html",
+    "bytes": 40117,
+    "sha256": "53527add0097f90dc29b265c93cca6e23e1050781850f1ee53cbc21639cf40ff",
+    "result_rows": 40
+  },
+  "page2": {
+    "path": "page2.html",
+    "bytes": 38818,
+    "sha256": "658e0dd58520991b8e71198e169f344cc5bab4653efce6575ac5bd6e02b19b38",
+    "result_rows": 40
+  },
+  "empty_url": "https://www.limetorrents.fun/search/all/magnetscope-no-results-zzqv/date/1/",
+  "empty": {
+    "path": "empty.html",
+    "bytes": 14138,
+    "sha256": "a19f71eb5cb02c22f2406fcb14fd9e4c83e37e0178d7a51fa207bb941b257cf5",
+    "result_rows": 0,
+    "empty_marker": "No results found"
+  },
+  "limitations": [
+    "The displayed relative date is not converted into an exact timestamp.",
+    "The .torrent filename hash is paired with the same result row title, size and seed count."
+  ]
+}

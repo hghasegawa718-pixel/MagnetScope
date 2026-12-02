@@ -1,0 +1,2435 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#070a14">
+<meta name="robots" content="noindex, follow">
+<title>"debian" — filepirates</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20x2%3D%221%22%20y1%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%2300f0ff%22%2F%3E%3Cstop%20offset%3D%2250%25%22%20stop-color%3D%22%238b5cf6%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ff2d92%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ctext%20x%3D%2250%22%20y%3D%2278%22%20font-size%3D%2280%22%20text-anchor%3D%22middle%22%20fill%3D%22url%28%23g%29%22%3E%F0%9F%92%80%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="alternate icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20x2%3D%221%22%20y1%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%2300f0ff%22%2F%3E%3Cstop%20offset%3D%2250%25%22%20stop-color%3D%22%238b5cf6%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ff2d92%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ctext%20x%3D%2250%22%20y%3D%2278%22%20font-size%3D%2280%22%20text-anchor%3D%22middle%22%20fill%3D%22url%28%23g%29%22%3E%F0%9F%92%80%3C%2Ftext%3E%3C%2Fsvg%3E">
+<meta name="apple-mobile-web-app-title" content="filepirates">
+<meta name="application-name" content="filepirates"><link rel="stylesheet" href="/assets/app.css">
+<link rel="preconnect" href="https://archive.org">
+<link rel="preconnect" href="https://commons.wikimedia.org">
+<link rel="preconnect" href="https://covers.openlibrary.org">
+<link rel="preconnect" href="https://avatars.githubusercontent.com">
+</head>
+<body class="page-search" data-query="debian" data-type="" data-sources="">
+
+<canvas id="aurora" aria-hidden="true" width="3840" height="2160"></canvas>
+<div class="grid-floor" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<header class="hud-bar" role="banner">
+  <a class="hud-left hud-link" href="/">
+    <span class="hud-dot"></span>
+    <span class="hud-text">FILEPIRATES</span>
+  </a>
+  <div class="hud-right">
+    <div class="ticker" id="ticker" aria-live="polite">
+      <span class="ticker-pulse" aria-hidden="true"></span>
+      <span class="ticker-label">LIVE</span>
+      <span class="ticker-track">
+        <span class="ticker-text" id="ticker-text">ubuntu</span>
+      </span>
+    </div>
+  </div>
+</header>
+
+<main class="stage stage-search" role="main">
+
+  <section class="search-bar" aria-label="search">
+    <form class="search-shell search-shell-compact" id="search-form" action="/search" method="get" autocomplete="off" role="search">
+      <div class="search-glass">
+        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"></circle>
+          <line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line>
+        </svg>
+        <input id="q" name="q" type="search" spellcheck="false" autocapitalize="off" autocorrect="off" inputmode="search" enterkeyhint="search" placeholder="search anything…" value="debian" aria-label="search">
+        <button type="submit" class="search-go" aria-label="search">
+          <span class="search-go-text">GO</span>
+          <span class="search-go-arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+      <div class="search-suggest" id="suggest" role="listbox" aria-label="suggestions" hidden=""></div>
+    </form>
+  </section>
+
+  <section class="results-toolbar" aria-label="filters and stats">
+    <div class="filters" role="group" aria-label="type filters">
+      <button type="button" class="chip is-active" data-filter="type" data-value="">all</button>
+      <button type="button" class="chip" data-filter="type" data-value="video">video</button>
+      <button type="button" class="chip" data-filter="type" data-value="audio">audio</button>
+      <button type="button" class="chip" data-filter="type" data-value="book">books</button>
+      <button type="button" class="chip" data-filter="type" data-value="image">images</button>
+      <button type="button" class="chip" data-filter="type" data-value="software">software</button>
+      <button type="button" class="chip" data-filter="type" data-value="code">code</button>
+      <button type="button" class="chip" data-filter="type" data-value="torrent">torrents</button>
+    </div>
+    <div class="stats" id="stats" aria-live="polite">
+      <span class="stat-status" id="stat-status" data-status="streaming">streaming</span>
+      <span class="stat-sep">·</span>
+      <span class="stat-count"><b id="stat-count">75</b> results</span>
+      <span class="stat-sep">·</span>
+      <span class="stat-elapsed"><b id="stat-elapsed">0</b>ms</span>
+    </div>
+  </section>
+
+  <section class="source-strip" aria-label="source status">
+          <div class="source-pip" data-source="archive" style="--src-color: #4ddbc4" data-status="ok">
+        <span class="source-pip-dot"></span>
+        <span class="source-pip-label">Internet Archive</span>
+        <span class="source-pip-meta" data-meta="">25 · 802ms</span>
+      </div>
+          <div class="source-pip" data-source="wikimedia" style="--src-color: #e8c87a" data-status="pending">
+        <span class="source-pip-dot"></span>
+        <span class="source-pip-label">Wikimedia Commons</span>
+        <span class="source-pip-meta" data-meta="">—</span>
+      </div>
+          <div class="source-pip" data-source="gutenberg" style="--src-color: #f0a868" data-status="pending">
+        <span class="source-pip-dot"></span>
+        <span class="source-pip-label">Project Gutenberg</span>
+        <span class="source-pip-meta" data-meta="">—</span>
+      </div>
+          <div class="source-pip" data-source="github" style="--src-color: #e8ecf4" data-status="ok">
+        <span class="source-pip-dot"></span>
+        <span class="source-pip-label">GitHub Releases</span>
+        <span class="source-pip-meta" data-meta="">25 · 1050ms</span>
+      </div>
+          <div class="source-pip" data-source="swh" style="--src-color: #ff8fae" data-status="pending">
+        <span class="source-pip-dot"></span>
+        <span class="source-pip-label">Software Heritage</span>
+        <span class="source-pip-meta" data-meta="">—</span>
+      </div>
+          <div class="source-pip" data-source="torrent" style="--src-color: #ff2d92" data-status="ok">
+        <span class="source-pip-dot"></span>
+        <span class="source-pip-label">Torrent Index</span>
+        <span class="source-pip-meta" data-meta="">25 · 401ms</span>
+      </div>
+      </section>
+
+  <section class="results" aria-live="polite" aria-busy="true">
+    <div class="results-grid" id="results-grid"><article class="card" data-id="torrent:029830a40e0fd9eca4cabb8f8c0e24a9e8c5a03f" data-source="torrent" data-url="magnet:?xt=urn:btih:029830a40e0fd9eca4cabb8f8c0e24a9e8c5a03f&amp;dn=Mastering%20Debian%20Linux.%20From%20Beginner%20to%20Advanced%202024&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fopen.tracker.cl%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.openbittorrent.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce" style="--src-color: #ff2d92;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="" loading="lazy" decoding="async" hidden="">
+      <span class="card-source-tag">Torrent Index</span>
+      <span class="card-type-tag">book</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">Mastering Debian Linux. From Beginner to Advanced 2024</h3>
+      <p class="card-desc">Seeders: 12 · Leechers: 2 · Uploader: andryold1</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="">andryold1</span>
+        <span class="card-meta-sep" data-sep-author="">·</span>
+        <span class="card-meta-date" data-date="">2025-02-18</span>
+        <span class="card-meta-sep" data-sep-date="">·</span>
+        <span class="card-meta-size" data-size="">4.2 MB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="torrent:9aee1886aa248ac833bad1c67e0c0c24cf15ac42" data-source="torrent" data-url="magnet:?xt=urn:btih:9aee1886aa248ac833bad1c67e0c0c24cf15ac42&amp;dn=The%20Debian%20Administrator%27s%20Handbook%20%5BBullseye%20-%2011%5D%20by%20Rapha%26euml%3Bl%20Hertzog%20EPUB&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fopen.tracker.cl%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.openbittorrent.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce" style="--src-color: #ff2d92;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="" loading="lazy" decoding="async" hidden="">
+      <span class="card-source-tag">Torrent Index</span>
+      <span class="card-type-tag">book</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">The Debian Administrator's Handbook [Bullseye - 11] by Raphaël Hertzog EPUB</h3>
+      <p class="card-desc">Seeders: 10 · Leechers: 0 · Uploader: zakareya</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="">zakareya</span>
+        <span class="card-meta-sep" data-sep-author="">·</span>
+        <span class="card-meta-date" data-date="">2023-12-29</span>
+        <span class="card-meta-sep" data-sep-date="">·</span>
+        <span class="card-meta-size" data-size="">5.6 MB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="torrent:eadaf0efea39406914414d359e0ea16416409bd7" data-source="torrent" data-url="magnet:?xt=urn:btih:eadaf0efea39406914414d359e0ea16416409bd7&amp;dn=debian-12.4.0-amd64-DVD-1.iso&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fopen.tracker.cl%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.openbittorrent.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce" style="--src-color: #ff2d92;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="" loading="lazy" decoding="async" hidden="">
+      <span class="card-source-tag">Torrent Index</span>
+      <span class="card-type-tag">software</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">debian-12.4.0-amd64-DVD-1.iso</h3>
+      <p class="card-desc">Seeders: 7 · Leechers: 5 · Uploader: metheguy</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="">metheguy</span>
+        <span class="card-meta-sep" data-sep-author="">·</span>
+        <span class="card-meta-date" data-date="">2024-01-21</span>
+        <span class="card-meta-sep" data-sep-date="">·</span>
+        <span class="card-meta-size" data-size="">3.7 GB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="torrent:a06fc991462490c8e941c65c760ffc9f0c9a7ab0" data-source="torrent" data-url="magnet:?xt=urn:btih:a06fc991462490c8e941c65c760ffc9f0c9a7ab0&amp;dn=debian-12.1.0-amd64-DVD-1.iso&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fopen.tracker.cl%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.openbittorrent.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce" style="--src-color: #ff2d92;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="" loading="lazy" decoding="async" hidden="">
+      <span class="card-source-tag">Torrent Index</span>
+      <span class="card-type-tag">software</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">debian-12.1.0-amd64-DVD-1.iso</h3>
+      <p class="card-desc">Seeders: 6 · Leechers: 0 · Uploader: metheguy</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="">metheguy</span>
+        <span class="card-meta-sep" data-sep-author="">·</span>
+        <span class="card-meta-date" data-date="">2023-10-03</span>
+        <span class="card-meta-sep" data-sep-date="">·</span>
+        <span class="card-meta-size" data-size="">3.7 GB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="torrent:6e5f6340fd8be3fb45c1202bfb84322438e69972" data-source="torrent" data-url="magnet:?xt=urn:btih:6e5f6340fd8be3fb45c1202bfb84322438e69972&amp;dn=Arnaudov%20D.%20Debian%20Linux%2012.4%20KDE%20For%20Beginners.%20Learn%20Linux%20the%20Easy%20Way%202024&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fopen.tracker.cl%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.openbittorrent.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce" style="--src-color: #ff2d92;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="" loading="lazy" decoding="async" hidden="">
+      <span class="card-source-tag">Torrent Index</span>
+      <span class="card-type-tag">book</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">Arnaudov D. Debian Linux 12.4 KDE For Beginners. Learn Linux the Easy Way 2024</h3>
+      <p class="card-desc">Seeders: 4 · Leechers: 0 · Uploader: andryold1</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="">andryold1</span>
+        <span class="card-meta-sep" data-sep-author="">·</span>
+        <span class="card-meta-date" data-date="">2024-05-28</span>
+        <span class="card-meta-sep" data-sep-date="">·</span>
+        <span class="card-meta-size" data-size="">24.0 MB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="torrent:da45a76f9b7ce8b8024fc5ed8c9e8812e2da0205" data-source="torrent" data-url="magnet:?xt=urn:btih:da45a76f9b7ce8b8024fc5ed8c9e8812e2da0205&amp;dn=CloudMatrix.%20Debian%20Security%20Essentials%202024&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fopen.tracker.cl%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.openbittorrent.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce" style="--src-color: #ff2d92;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="" loading="lazy" decoding="async" hidden="">
+      <span class="card-source-tag">Torrent Index</span>
+      <span class="card-type-tag">book</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">CloudMatrix. Debian Security Essentials 2024</h3>
+      <p class="card-desc">Seeders: 4 · Leechers: 0 · Uploader: andryold1</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="">andryold1</span>
+        <span class="card-meta-sep" data-sep-author="">·</span>
+        <span class="card-meta-date" data-date="">2024-11-17</span>
+        <span class="card-meta-sep" data-sep-date="">·</span>
+        <span class="card-meta-size" data-size="">1.4 MB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="torrent:28ce44ee3ff04e45a92c8f156d82301c184f86ca" data-source="torrent" data-url="magnet:?xt=urn:btih:28ce44ee3ff04e45a92c8f156d82301c184f86ca&amp;dn=Partridge%20M.%20Debian%2012.5%20Bookworm.%20The%20Comprehensive%20Guide...2024&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fopen.tracker.cl%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.openbittorrent.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce" style="--src-color: #ff2d92;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="" loading="lazy" decoding="async" hidden="">
+      <span class="card-source-tag">Torrent Index</span>
+      <span class="card-type-tag">book</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">Partridge M. Debian 12.5 Bookworm. The Comprehensive Guide...2024</h3>
+      <p class="card-desc">Seeders: 3 · Leechers: 2 · Uploader: andryold1</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="">andryold1</span>
+        <span class="card-meta-sep" data-sep-author="">·</span>
+        <span class="card-meta-date" data-date="">2024-04-05</span>
+        <span class="card-meta-sep" data-sep-date="">·</span>
+        <span class="card-meta-size" data-size="">28.7 MB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="torrent:9eace5aa1a090d20e668e1f5d668e30e74aca792" data-source="torrent" data-url="magnet:?xt=urn:btih:9eace5aa1a090d20e668e1f5d668e30e74aca792&amp;dn=Partridge%20M.%20LMDE%205%20Linux%20Mint%20Debian%20Edition%205%20Elsie%20After%20Install...2022&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fopen.tracker.cl%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.openbittorrent.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce" style="--src-color: #ff2d92;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="" loading="lazy" decoding="async" hidden="">
+      <span class="card-source-tag">Torrent Index</span>
+      <span class="card-type-tag">book</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">Partridge M. LMDE 5 Linux Mint Debian Edition 5 Elsie After Install...2022</h3>
+      <p class="card-desc">Seeders: 2 · Leechers: 0 · Uploader: andryold1</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="">andryold1</span>
+        <span class="card-meta-sep" data-sep-author="">·</span>
+        <span class="card-meta-date" data-date="">2023-06-23</span>
+        <span class="card-meta-sep" data-sep-date="">·</span>
+        <span class="card-meta-size" data-size="">59.2 MB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="torrent:8ba747065cee436d301100afa6e95e25261a39aa" data-source="torrent" data-url="magnet:?xt=urn:btih:8ba747065cee436d301100afa6e95e25261a39aa&amp;dn=Partridge%20M.%20The%20Ultimate%20Guide%20to%20Debian%2012.1.%20Dyslexia-friendly%20Edition%202024&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fopen.tracker.cl%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.openbittorrent.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce" style="--src-color: #ff2d92;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="" loading="lazy" decoding="async" hidden="">
+      <span class="card-source-tag">Torrent Index</span>
+      <span class="card-type-tag">book</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">Partridge M. The Ultimate Guide to Debian 12.1. Dyslexia-friendly Edition 2024</h3>
+      <p class="card-desc">Seeders: 2 · Leechers: 0 · Uploader: andryold1</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="">andryold1</span>
+        <span class="card-meta-sep" data-sep-author="">·</span>
+        <span class="card-meta-date" data-date="">2024-06-17</span>
+        <span class="card-meta-sep" data-sep-date="">·</span>
+        <span class="card-meta-size" data-size="">1.9 MB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="torrent:d2aa08ab08325a1d9b62ea9eb7f4585148101a00" data-source="torrent" data-url="magnet:?xt=urn:btih:d2aa08ab08325a1d9b62ea9eb7f4585148101a00&amp;dn=Ubuntu%20Linux%20Toolbox%201000%2B%20Commands%20for%20Ubuntu%20and%20Debian%20Power&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fopen.tracker.cl%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.openbittorrent.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce" style="--src-color: #ff2d92;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="" loading="lazy" decoding="async" hidden="">
+      <span class="card-source-tag">Torrent Index</span>
+      <span class="card-type-tag">book</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">Ubuntu Linux Toolbox 1000+ Commands for Ubuntu and Debian Power</h3>
+      <p class="card-desc">Seeders: 1 · Leechers: 1 · Uploader: 420weedman</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="">420weedman</span>
+        <span class="card-meta-sep" data-sep-author="">·</span>
+        <span class="card-meta-date" data-date="">2013-12-24</span>
+        <span class="card-meta-sep" data-sep-date="">·</span>
+        <span class="card-meta-size" data-size="">2.5 MB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="torrent:5ce49bab8b9850a3713e8229001191fc42641e96" data-source="torrent" data-url="magnet:?xt=urn:btih:5ce49bab8b9850a3713e8229001191fc42641e96&amp;dn=Amaya%2011.1%20-%20Debian&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fopen.tracker.cl%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.openbittorrent.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce" style="--src-color: #ff2d92;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="" loading="lazy" decoding="async" hidden="">
+      <span class="card-source-tag">Torrent Index</span>
+      <span class="card-type-tag">software</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">Amaya 11.1 - Debian</h3>
+      <p class="card-desc">Seeders: 1 · Leechers: 0 · Uploader: olofolleola4</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="">olofolleola4</span>
+        <span class="card-meta-sep" data-sep-author="">·</span>
+        <span class="card-meta-date" data-date="">2009-01-30</span>
+        <span class="card-meta-sep" data-sep-date="">·</span>
+        <span class="card-meta-size" data-size="">17.7 MB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="torrent:932522d91efacfcf5b64b2b38861a27099dd8fa8" data-source="torrent" data-url="magnet:?xt=urn:btih:932522d91efacfcf5b64b2b38861a27099dd8fa8&amp;dn=K9copy-reloaded%20Debian%2FUbuntu%20Packages%2C%20%5BDeb%20-%20MultiLang%5D%20%5BTNT%5D&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fopen.tracker.cl%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.openbittorrent.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce" style="--src-color: #ff2d92;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="" loading="lazy" decoding="async" hidden="">
+      <span class="card-source-tag">Torrent Index</span>
+      <span class="card-type-tag">software</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">K9copy-reloaded Debian/Ubuntu Packages, [Deb - MultiLang] [TNT]</h3>
+      <p class="card-desc">Seeders: 1 · Leechers: 0 · Uploader: mykons</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="">mykons</span>
+        <span class="card-meta-sep" data-sep-author="">·</span>
+        <span class="card-meta-date" data-date="">2015-07-11</span>
+        <span class="card-meta-sep" data-sep-date="">·</span>
+        <span class="card-meta-size" data-size="">15.6 MB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="torrent:85c304711c7ebb3da588a94cd6348525acaa137e" data-source="torrent" data-url="magnet:?xt=urn:btih:85c304711c7ebb3da588a94cd6348525acaa137e&amp;dn=LinuxCBT%20-%20Debian%207.x%20Edition&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fopen.tracker.cl%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.openbittorrent.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce" style="--src-color: #ff2d92;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="" loading="lazy" decoding="async" hidden="">
+      <span class="card-source-tag">Torrent Index</span>
+      <span class="card-type-tag">software</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">LinuxCBT - Debian 7.x Edition</h3>
+      <p class="card-desc">Seeders: 1 · Leechers: 0 · Uploader: Anonymous</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="">Anonymous</span>
+        <span class="card-meta-sep" data-sep-author="">·</span>
+        <span class="card-meta-date" data-date="">2015-09-02</span>
+        <span class="card-meta-sep" data-sep-date="">·</span>
+        <span class="card-meta-size" data-size="">6.9 GB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="torrent:c9a337562cb0360fd6f5ab40fd2b1b81d5325dbd" data-source="torrent" data-url="magnet:?xt=urn:btih:c9a337562cb0360fd6f5ab40fd2b1b81d5325dbd&amp;dn=debian-11.2.0-amd64-DVD-1.iso&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fopen.tracker.cl%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.openbittorrent.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce" style="--src-color: #ff2d92;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="" loading="lazy" decoding="async" hidden="">
+      <span class="card-source-tag">Torrent Index</span>
+      <span class="card-type-tag">software</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">debian-11.2.0-amd64-DVD-1.iso</h3>
+      <p class="card-desc">Seeders: 1 · Leechers: 0 · Uploader: metheguy</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="">metheguy</span>
+        <span class="card-meta-sep" data-sep-author="">·</span>
+        <span class="card-meta-date" data-date="">2021-12-24</span>
+        <span class="card-meta-sep" data-sep-date="">·</span>
+        <span class="card-meta-size" data-size="">3.6 GB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="torrent:f2da5e0abd9e5ecc109cfdc74dac9a54ba7206c9" data-source="torrent" data-url="magnet:?xt=urn:btih:f2da5e0abd9e5ecc109cfdc74dac9a54ba7206c9&amp;dn=LimeWire%20PRO%20v5.1.2%20Final%20Linux%20%28Ubuntu%2C%20Debian%29%20By%20ChattChitto&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fopen.tracker.cl%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.openbittorrent.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce" style="--src-color: #ff2d92;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="" loading="lazy" decoding="async" hidden="">
+      <span class="card-source-tag">Torrent Index</span>
+      <span class="card-type-tag">software</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">LimeWire PRO v5.1.2 Final Linux (Ubuntu, Debian) By ChattChitto</h3>
+      <p class="card-desc">Seeders: 0 · Leechers: 1 · Uploader: ChattChitto</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="">ChattChitto</span>
+        <span class="card-meta-sep" data-sep-author="">·</span>
+        <span class="card-meta-date" data-date="">2009-03-11</span>
+        <span class="card-meta-sep" data-sep-date="">·</span>
+        <span class="card-meta-size" data-size="">23.0 MB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="torrent:2a4fd5505bf534993af015918ca75eb3e19eb532" data-source="torrent" data-url="magnet:?xt=urn:btih:2a4fd5505bf534993af015918ca75eb3e19eb532&amp;dn=Debian%20Recovery%20Tool%20v1.0&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fopen.tracker.cl%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.openbittorrent.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce" style="--src-color: #ff2d92;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="" loading="lazy" decoding="async" hidden="">
+      <span class="card-source-tag">Torrent Index</span>
+      <span class="card-type-tag">software</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">Debian Recovery Tool v1.0</h3>
+      <p class="card-desc">Seeders: 0 · Leechers: 1 · Uploader: Sunblock.</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="">Sunblock.</span>
+        <span class="card-meta-sep" data-sep-author="">·</span>
+        <span class="card-meta-date" data-date="">2010-05-09</span>
+        <span class="card-meta-sep" data-sep-date="">·</span>
+        <span class="card-meta-size" data-size="">2.7 MB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="torrent:5174106317c45f224dc26b38d4a0115b802583b4" data-source="torrent" data-url="magnet:?xt=urn:btih:5174106317c45f224dc26b38d4a0115b802583b4&amp;dn=Aleks%20Linux%20Debian%20CORE%20%282012%29%20%5BMultilanguaje%5D&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fopen.tracker.cl%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.openbittorrent.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce" style="--src-color: #ff2d92;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="" loading="lazy" decoding="async" hidden="">
+      <span class="card-source-tag">Torrent Index</span>
+      <span class="card-type-tag">software</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">Aleks Linux Debian CORE (2012) [Multilanguaje]</h3>
+      <p class="card-desc">Seeders: 0 · Leechers: 1 · Uploader: webchella</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="">webchella</span>
+        <span class="card-meta-sep" data-sep-author="">·</span>
+        <span class="card-meta-date" data-date="">2012-02-27</span>
+        <span class="card-meta-sep" data-sep-date="">·</span>
+        <span class="card-meta-size" data-size="">1.8 GB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="torrent:a7ad730fd98206a6bf9e44337b76bf1939a68342" data-source="torrent" data-url="magnet:?xt=urn:btih:a7ad730fd98206a6bf9e44337b76bf1939a68342&amp;dn=Manuales%20varios%20Debian&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fopen.tracker.cl%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.openbittorrent.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce" style="--src-color: #ff2d92;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="" loading="lazy" decoding="async" hidden="">
+      <span class="card-source-tag">Torrent Index</span>
+      <span class="card-type-tag">book</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">Manuales varios Debian</h3>
+      <p class="card-desc">Seeders: 0 · Leechers: 1 · Uploader: pctorrent</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="">pctorrent</span>
+        <span class="card-meta-sep" data-sep-author="">·</span>
+        <span class="card-meta-date" data-date="">2005-02-02</span>
+        <span class="card-meta-sep" data-sep-date="">·</span>
+        <span class="card-meta-size" data-size="">4.6 MB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="torrent:7b67bcc7f1052af7c1020816b57649df115ecf3d" data-source="torrent" data-url="magnet:?xt=urn:btih:7b67bcc7f1052af7c1020816b57649df115ecf3d&amp;dn=VirtualBox%20-%20debian-40r2-i386%20%5BveeDee-Eyes.com%5D&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fopen.tracker.cl%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.openbittorrent.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce" style="--src-color: #ff2d92;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="" loading="lazy" decoding="async" hidden="">
+      <span class="card-source-tag">Torrent Index</span>
+      <span class="card-type-tag">software</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">VirtualBox - debian-40r2-i386 [veeDee-Eyes.com]</h3>
+      <p class="card-desc">Seeders: 0 · Leechers: 1 · Uploader: veedee-Eyes</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="">veedee-Eyes</span>
+        <span class="card-meta-sep" data-sep-author="">·</span>
+        <span class="card-meta-date" data-date="">2008-02-04</span>
+        <span class="card-meta-sep" data-sep-date="">·</span>
+        <span class="card-meta-size" data-size="">1.1 GB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="torrent:39d4c715f0709a9e7794096472b53aff51581684" data-source="torrent" data-url="magnet:?xt=urn:btih:39d4c715f0709a9e7794096472b53aff51581684&amp;dn=Debian%20GNU%2FLinux%201.2%20%5C%22rex%5C%22&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fopen.tracker.cl%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.openbittorrent.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce" style="--src-color: #ff2d92;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="" loading="lazy" decoding="async" hidden="">
+      <span class="card-source-tag">Torrent Index</span>
+      <span class="card-type-tag">software</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">Debian GNU/Linux 1.2 \"rex\"</h3>
+      <p class="card-desc">Seeders: 0 · Leechers: 1 · Uploader: geier</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="">geier</span>
+        <span class="card-meta-sep" data-sep-author="">·</span>
+        <span class="card-meta-date" data-date="">2008-05-16</span>
+        <span class="card-meta-sep" data-sep-date="">·</span>
+        <span class="card-meta-size" data-size="">646 MB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="torrent:6fdec9aca6ede62081957baae4c59ea4dae38966" data-source="torrent" data-url="magnet:?xt=urn:btih:6fdec9aca6ede62081957baae4c59ea4dae38966&amp;dn=debian-slink-i386-binary&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fopen.tracker.cl%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.openbittorrent.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce" style="--src-color: #ff2d92;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="" loading="lazy" decoding="async" hidden="">
+      <span class="card-source-tag">Torrent Index</span>
+      <span class="card-type-tag">software</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">debian-slink-i386-binary</h3>
+      <p class="card-desc">Seeders: 0 · Leechers: 1 · Uploader: geier</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="">geier</span>
+        <span class="card-meta-sep" data-sep-author="">·</span>
+        <span class="card-meta-date" data-date="">2008-06-06</span>
+        <span class="card-meta-sep" data-sep-date="">·</span>
+        <span class="card-meta-size" data-size="">1.1 GB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="torrent:35922bbbe4ee9e58a7dc46b605aa60d225dcddc2" data-source="torrent" data-url="magnet:?xt=urn:btih:35922bbbe4ee9e58a7dc46b605aa60d225dcddc2&amp;dn=debian-hamm-m68k-binary-cs&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fopen.tracker.cl%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.openbittorrent.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce" style="--src-color: #ff2d92;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="" loading="lazy" decoding="async" hidden="">
+      <span class="card-source-tag">Torrent Index</span>
+      <span class="card-type-tag">software</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">debian-hamm-m68k-binary-cs</h3>
+      <p class="card-desc">Seeders: 0 · Leechers: 1 · Uploader: geier</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="">geier</span>
+        <span class="card-meta-sep" data-sep-author="">·</span>
+        <span class="card-meta-date" data-date="">2008-06-06</span>
+        <span class="card-meta-sep" data-sep-date="">·</span>
+        <span class="card-meta-size" data-size="">1,023 MB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="torrent:0ace55b2d81a56e1139a2e7c070f54b2f82f319b" data-source="torrent" data-url="magnet:?xt=urn:btih:0ace55b2d81a56e1139a2e7c070f54b2f82f319b&amp;dn=debian-hamm-source-cs.iso&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fopen.tracker.cl%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.openbittorrent.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce" style="--src-color: #ff2d92;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="" loading="lazy" decoding="async" hidden="">
+      <span class="card-source-tag">Torrent Index</span>
+      <span class="card-type-tag">software</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">debian-hamm-source-cs.iso</h3>
+      <p class="card-desc">Seeders: 0 · Leechers: 1 · Uploader: geier</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="">geier</span>
+        <span class="card-meta-sep" data-sep-author="">·</span>
+        <span class="card-meta-date" data-date="">2008-06-06</span>
+        <span class="card-meta-sep" data-sep-date="">·</span>
+        <span class="card-meta-size" data-size="">602 MB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="torrent:3eb60d717a9191ec652aa0cf4c6518d39026a597" data-source="torrent" data-url="magnet:?xt=urn:btih:3eb60d717a9191ec652aa0cf4c6518d39026a597&amp;dn=How%20Skolelinux%20works%20%28Debian%20Edu%29%20-%20Speech%20by%20Anders%20Kringstad&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fopen.tracker.cl%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.openbittorrent.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce" style="--src-color: #ff2d92;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="" loading="lazy" decoding="async" hidden="">
+      <span class="card-source-tag">Torrent Index</span>
+      <span class="card-type-tag">video</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">How Skolelinux works (Debian Edu) - Speech by Anders Kringstad</h3>
+      <p class="card-desc">Seeders: 0 · Leechers: 1 · Uploader: FSCONS</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="">FSCONS</span>
+        <span class="card-meta-sep" data-sep-author="">·</span>
+        <span class="card-meta-date" data-date="">2008-09-03</span>
+        <span class="card-meta-sep" data-sep-date="">·</span>
+        <span class="card-meta-size" data-size="">120 MB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="torrent:18b122b59fe6dc0d40e6cef031c1b10466c06fe7" data-source="torrent" data-url="magnet:?xt=urn:btih:18b122b59fe6dc0d40e6cef031c1b10466c06fe7&amp;dn=Debian%20GNU%20Linux%20Bible.zip&amp;tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fopen.tracker.cl%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&amp;tr=udp%3A%2F%2Ftracker.openbittorrent.com%3A6969%2Fannounce&amp;tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce" style="--src-color: #ff2d92;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="" loading="lazy" decoding="async" hidden="">
+      <span class="card-source-tag">Torrent Index</span>
+      <span class="card-type-tag">book</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">Debian GNU Linux Bible.zip</h3>
+      <p class="card-desc">Seeders: 0 · Leechers: 2 · Uploader: mcfilthynasty</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="">mcfilthynasty</span>
+        <span class="card-meta-sep" data-sep-author="">·</span>
+        <span class="card-meta-date" data-date="">2008-10-06</span>
+        <span class="card-meta-sep" data-sep-date="">·</span>
+        <span class="card-meta-size" data-size="">6.1 MB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="archive:debian-12-arm64-utm" data-source="archive" data-url="https://archive.org/details/debian-12-arm64-utm" style="--src-color: #4ddbc4;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="Debian 12 (arm64) for UTM" loading="lazy" decoding="async" hidden="" src="https://archive.org/services/img/debian-12-arm64-utm">
+      <span class="card-source-tag">Internet Archive</span>
+      <span class="card-type-tag">software</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">Debian 12 (arm64) for UTM</h3>
+      <p class="card-desc">Username: debian Password: debian Installed: QEMU Guest Agent SPICE Guest Agent 9pfs for VirtIO sharing Auto-mount shared directory at boot</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="" hidden=""></span>
+        <span class="card-meta-sep" data-sep-author="" hidden="">·</span>
+        <span class="card-meta-date" data-date="" hidden=""></span>
+        <span class="card-meta-sep" data-sep-date="" hidden="">·</span>
+        <span class="card-meta-size" data-size="">2.5 GB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="archive:debian-12-rosetta-arm64-utm" data-source="archive" data-url="https://archive.org/details/debian-12-rosetta-arm64-utm" style="--src-color: #4ddbc4;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="Debian 12 with Rosetta (arm64) for UTM" loading="lazy" decoding="async" hidden="" src="https://archive.org/services/img/debian-12-rosetta-arm64-utm">
+      <span class="card-source-tag">Internet Archive</span>
+      <span class="card-type-tag">software</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">Debian 12 with Rosetta (arm64) for UTM</h3>
+      <p class="card-desc">Username: debian Password: debian Installed: QEMU Guest Agent SPICE Guest Agent 9pfs for VirtIO sharing Auto-mount shared directory at boot</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="" hidden=""></span>
+        <span class="card-meta-sep" data-sep-author="" hidden="">·</span>
+        <span class="card-meta-date" data-date="" hidden=""></span>
+        <span class="card-meta-sep" data-sep-date="" hidden="">·</span>
+        <span class="card-meta-size" data-size="">2.5 GB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="archive:1636PokemonFireRedUSquirrels" data-source="archive" data-url="https://archive.org/details/1636PokemonFireRedUSquirrels" style="--src-color: #4ddbc4;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="1636 Pokemon Fire Red ( U)( Squirrels)" loading="lazy" decoding="async" hidden="" src="https://archive.org/services/img/1636PokemonFireRedUSquirrels">
+      <span class="card-source-tag">Internet Archive</span>
+      <span class="card-type-tag">book</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">1636 Pokemon Fire Red ( U)( Squirrels)</h3>
+      <p class="card-desc">Pokemon Fire Red</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="" hidden=""></span>
+        <span class="card-meta-sep" data-sep-author="" hidden="">·</span>
+        <span class="card-meta-date" data-date="" hidden=""></span>
+        <span class="card-meta-sep" data-sep-date="" hidden="">·</span>
+        <span class="card-meta-size" data-size="">5.1 MB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="archive:suddenly" data-source="archive" data-url="https://archive.org/details/suddenly" style="--src-color: #4ddbc4;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="Suddenly" loading="lazy" decoding="async" hidden="" src="https://archive.org/services/img/suddenly">
+      <span class="card-source-tag">Internet Archive</span>
+      <span class="card-type-tag">video</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">Suddenly</h3>
+      <p class="card-desc">"Three gunmen, who have been hired to assassinate the President, hold a family hostage while waiting for their target. Interesting B film which focuses on psychopathic killer well-portrayed against type by Frank Sinatra." - noir expert Spencer Selby | Cast: Frank Sinatra, Sterling Hayden, James Gleason, Nancy Gates. 77 min.</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="" hidden=""></span>
+        <span class="card-meta-sep" data-sep-author="" hidden="">·</span>
+        <span class="card-meta-date" data-date="">1954-01-01</span>
+        <span class="card-meta-sep" data-sep-date="">·</span>
+        <span class="card-meta-size" data-size="">5.3 GB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="archive:github.com-zbetcheckin-Security_list_-_2017-05-03_22-27-53" data-source="archive" data-url="https://archive.org/details/github.com-zbetcheckin-Security_list_-_2017-05-03_22-27-53" style="--src-color: #4ddbc4;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="github.com-zbetcheckin-Security_list_-_2017-05-03_22-27-53" loading="lazy" decoding="async" hidden="" src="https://archive.org/services/img/github.com-zbetcheckin-Security_list_-_2017-05-03_22-27-53">
+      <span class="card-source-tag">Internet Archive</span>
+      <span class="card-type-tag">software</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">github.com-zbetcheckin-Security_list_-_2017-05-03_22-27-53</h3>
+      <p class="card-desc">Download the bundle zbetcheckin-Security_list_-_2017-05-03_22-27-53.bundle and run: git clone zbetcheckin-Security_list_-_2017-05-03_22-27-53.bundle -b master Great security list for fun and profit Security list for fun and profit My initial idea came from this list : http://www.nothink.org/utilities.php I wanted to update it with my sources, I will probably continue to update and reorganize it in the future. Table of Contents Awesome lists Books Bug bounty Cheat sheets CTF Decoder/Packer/Unpacker Domain name Research / Analysis / Reputation Exploits and vulnerabilities Forensic Free shell Fu…</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="">zbetcheckin</span>
+        <span class="card-meta-sep" data-sep-author="">·</span>
+        <span class="card-meta-date" data-date="">2017-05-03</span>
+        <span class="card-meta-sep" data-sep-date="">·</span>
+        <span class="card-meta-size" data-size="">338 KB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="archive:mcdonalds-japan-ecdp-rom-training-nintendo-ds-cartridge-dump" data-source="archive" data-url="https://archive.org/details/mcdonalds-japan-ecdp-rom-training-nintendo-ds-cartridge-dump" style="--src-color: #4ddbc4;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="McDonald's eCDP - eCrew Development Program ROM (Nintendo DS)" loading="lazy" decoding="async" hidden="" src="https://archive.org/services/img/mcdonalds-japan-ecdp-rom-training-nintendo-ds-cartridge-dump">
+      <span class="card-source-tag">Internet Archive</span>
+      <span class="card-type-tag">software</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">McDonald's eCDP - eCrew Development Program ROM (Nintendo DS)</h3>
+      <p class="card-desc">A complete ROM dump (save file included!) of the ultra-rare McDonald's Japan "eCDP - eCrew Development Program" Nintendo DS software, used for training McDonald's Japan employees. Full documentary: https://www.youtube.com/watch?v=-e6xOBCAVvA</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="">babylonian</span>
+        <span class="card-meta-sep" data-sep-author="">·</span>
+        <span class="card-meta-date" data-date="">2020-11-17</span>
+        <span class="card-meta-sep" data-sep-date="">·</span>
+        <span class="card-meta-size" data-size="">259 MB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="archive:tito_1602_librivox" data-source="archive" data-url="https://archive.org/details/tito_1602_librivox" style="--src-color: #4ddbc4;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="Bible (Reina Valera 1909) NT 17: Tito" loading="lazy" decoding="async" hidden="" src="https://archive.org/services/img/tito_1602_librivox">
+      <span class="card-source-tag">Internet Archive</span>
+      <span class="card-type-tag">audio</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">Bible (Reina Valera 1909) NT 17: Tito</h3>
+      <p class="card-desc">LibriVox recording of Bible (Reina Valera 1909) NT 17: Tito by Reina Valera. Read in Spanish by Joyfull La carta del apostol San Pablo a Tito es semejante a las dos cartas a Timoteo. Esta epístola fue escrita por Pablo para animar a su hermano en la fe, Tito, a quien había dejado en Creta para dirigir la iglesia que Pablo había establecido en uno de sus viajes misioneros. En esta carta aconseja a Tito respecto a las cualidades que debían buscarse en los líderes para la iglesia. También le advierte a Tito sobre la reputación de aquellos que vivían en la isla de Creta. Además de instruir a Tito…</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="">Reina Valera</span>
+        <span class="card-meta-sep" data-sep-author="">·</span>
+        <span class="card-meta-date" data-date="">2016-02-19</span>
+        <span class="card-meta-sep" data-sep-date="">·</span>
+        <span class="card-meta-size" data-size="">28.3 MB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="archive:Half-Life-2-Retail-2153" data-source="archive" data-url="https://archive.org/details/Half-Life-2-Retail-2153" style="--src-color: #4ddbc4;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="Half-Life 2" loading="lazy" decoding="async" hidden="" src="https://archive.org/services/img/Half-Life-2-Retail-2153">
+      <span class="card-source-tag">Internet Archive</span>
+      <span class="card-type-tag">software</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">Half-Life 2</h3>
+      <p class="card-desc">This is the same as the Readme.txt *** Half-Life 2 5 CD Retail Release *** This is the original 5 CD Half-Life 2 Retail Release (Build 2153) released on the 16th of November 2004. It has been fully installed and is available to run on all of the original systems as it did in 2004. This means you can play the games on Windows 98 and above. Steam has been patched out and it is possible to play with bots on Counter-Strike Source or set up a LAN game to play with your friends. Also included is ISOs of the original CDs for preservation purposes. You will need to patch the games with the included p…</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="">Valve</span>
+        <span class="card-meta-sep" data-sep-author="">·</span>
+        <span class="card-meta-date" data-date="">2004-11-16</span>
+        <span class="card-meta-sep" data-sep-date="">·</span>
+        <span class="card-meta-size" data-size="">4.8 GB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="archive:daughter_of_horror" data-source="archive" data-url="https://archive.org/details/daughter_of_horror" style="--src-color: #4ddbc4;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="Daughter of Horror" loading="lazy" decoding="async" hidden="" src="https://archive.org/services/img/daughter_of_horror">
+      <span class="card-source-tag">Internet Archive</span>
+      <span class="card-type-tag">video</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">Daughter of Horror</h3>
+      <p class="card-desc">Also known as Dementia. You can find more information regarding this film on its IMDb page .</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="">John Parker</span>
+        <span class="card-meta-sep" data-sep-author="">·</span>
+        <span class="card-meta-date" data-date="">1955-01-01</span>
+        <span class="card-meta-sep" data-sep-date="">·</span>
+        <span class="card-meta-size" data-size="">4.0 GB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="archive:ucberkeley_webcast_l28HAzKy0N8" data-source="archive" data-url="https://archive.org/details/ucberkeley_webcast_l28HAzKy0N8" style="--src-color: #4ddbc4;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="Computer Science 61A - Lecture 1: functional programming 1" loading="lazy" decoding="async" hidden="" src="https://archive.org/services/img/ucberkeley_webcast_l28HAzKy0N8">
+      <span class="card-source-tag">Internet Archive</span>
+      <span class="card-type-tag">video</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">Computer Science 61A - Lecture 1: functional programming 1</h3>
+      <p class="card-desc">The Structure and Interpretation of Computer Programs</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="" hidden=""></span>
+        <span class="card-meta-sep" data-sep-author="" hidden="">·</span>
+        <span class="card-meta-date" data-date="" hidden=""></span>
+        <span class="card-meta-sep" data-sep-date="" hidden="">·</span>
+        <span class="card-meta-size" data-size="">310 MB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="archive:antiX-23.2_init-diversity_20250510" data-source="archive" data-url="https://archive.org/details/antiX-23.2_init-diversity_20250510" style="--src-color: #4ddbc4;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="antiX-23.2_init-diversity_2025-Remaster-Edition" loading="lazy" decoding="async" hidden="" src="https://archive.org/services/img/antiX-23.2_init-diversity_20250510">
+      <span class="card-source-tag">Internet Archive</span>
+      <span class="card-type-tag">software</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">antiX-23.2_init-diversity_2025-Remaster-Edition</h3>
+      <p class="card-desc">antiX-23.2_init-diversity_2025-Remaster-Edition</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="">ProwlerGr</span>
+        <span class="card-meta-sep" data-sep-author="">·</span>
+        <span class="card-meta-date" data-date="">2025-05-10</span>
+        <span class="card-meta-sep" data-sep-date="">·</span>
+        <span class="card-meta-size" data-size="">16.2 GB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="archive:Tiny7" data-source="archive" data-url="https://archive.org/details/Tiny7" style="--src-color: #4ddbc4;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="Tiny 7 Windows" loading="lazy" decoding="async" hidden="" src="https://archive.org/services/img/Tiny7">
+      <span class="card-source-tag">Internet Archive</span>
+      <span class="card-type-tag">data</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">Tiny 7 Windows</h3>
+      <p class="card-desc">This is a lite way version of windows 7! It's super fast and take less then 800MB of ram!!! Super Great!</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="">eXPreience</span>
+        <span class="card-meta-sep" data-sep-author="">·</span>
+        <span class="card-meta-date" data-date="">2017-05-15</span>
+        <span class="card-meta-sep" data-sep-date="">·</span>
+        <span class="card-meta-size" data-size="">699 MB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="archive:The_Corporation_" data-source="archive" data-url="https://archive.org/details/The_Corporation_" style="--src-color: #4ddbc4;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="The Corporation - Filmmakers Official Download Edition" loading="lazy" decoding="async" hidden="" src="https://archive.org/services/img/The_Corporation_">
+      <span class="card-source-tag">Internet Archive</span>
+      <span class="card-type-tag">video</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">The Corporation - Filmmakers Official Download Edition</h3>
+      <p class="card-desc">The Corporation is a 2003 Canadian documentary film critical of the modern-day corporation, considering it as a class of person and evaluating its behaviour towards society and the world at large as a psychologist might evaluate an ordinary person. The Corporation official movie website</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="">Mark Achbar, Bart Simpson</span>
+        <span class="card-meta-sep" data-sep-author="">·</span>
+        <span class="card-meta-date" data-date="">2003-01-01</span>
+        <span class="card-meta-sep" data-sep-date="">·</span>
+        <span class="card-meta-size" data-size="">4.3 GB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="archive:lanavedelmisterio12x43" data-source="archive" data-url="https://archive.org/details/lanavedelmisterio12x43" style="--src-color: #4ddbc4;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="Milenio3: 'La noche de las dramatizaciones'" loading="lazy" decoding="async" hidden="" src="https://archive.org/services/img/lanavedelmisterio12x43">
+      <span class="card-source-tag">Internet Archive</span>
+      <span class="card-type-tag">audio</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">Milenio3: 'La noche de las dramatizaciones'</h3>
+      <p class="card-desc">Milenio3: “La noche de las dramatizaciones” Repasamos algunos de los mejores relatos emitidos en Milenio3 a lo largo de diferentes temporadas. El último programa de Milenio3 debía ser algo especial. Por eso, tras el éxito sin precedentes en el número de descargas de las últimas dramatizaciones a través de distintas plataformas digitales, el equipo ha seleccionado algunos de los mejores relatos que han sido interpretados por el cuadro de actores de la Cadena SER. Un programa lleno de misterio, aventura, terror e incertidumbre hacia lo desconocido. La niña de Villaverde El 14 de agosto de 1991 …</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="">ikerjimenez.com - Milenio3</span>
+        <span class="card-meta-sep" data-sep-author="">·</span>
+        <span class="card-meta-date" data-date="">2013-06-30</span>
+        <span class="card-meta-sep" data-sep-date="">·</span>
+        <span class="card-meta-size" data-size="">733 MB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="archive:voyage-linux" data-source="archive" data-url="https://archive.org/details/voyage-linux" style="--src-color: #4ddbc4;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="Voyage Linux" loading="lazy" decoding="async" hidden="" src="https://archive.org/services/img/voyage-linux">
+      <span class="card-source-tag">Internet Archive</span>
+      <span class="card-type-tag">software</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">Voyage Linux</h3>
+      <p class="card-desc">Voyage Linux is a Debian derived distribution that is best run on a x86 embedded platforms such as PC Engines ALIX/WRAP, Soekris 45xx/48xx/65xx and Atom-based boards. It can also run on low-end x86 PC platforms. Typical installation requires 256MB disk space, although larger storage allows more packages to be installed. Voyage Linux is so small that it is best suitable for running a full-feature firewall, wireless access point, Asterisk/VoIP gateway, music player or network storage device. http://linux.voyage.hk http://voyage.kos.li (mirror)</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="">Punky Tse</span>
+        <span class="card-meta-sep" data-sep-author="">·</span>
+        <span class="card-meta-date" data-date="">2019-12-14</span>
+        <span class="card-meta-sep" data-sep-date="">·</span>
+        <span class="card-meta-size" data-size="">16.2 GB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="archive:commodore-osvision-3" data-source="archive" data-url="https://archive.org/details/commodore-osvision-3" style="--src-color: #4ddbc4;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="Commodore OS Vision 3" loading="lazy" decoding="async" hidden="" src="https://archive.org/services/img/commodore-osvision-3">
+      <span class="card-source-tag">Internet Archive</span>
+      <span class="card-type-tag">software</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">Commodore OS Vision 3</h3>
+      <p class="card-desc">Commodore OS Vision 3.0 is a free fan-made Commodore inspired Linux distribution (now based on Debian Bookworm) which serves as the default installation for Commodore branded machines such as the Commodore 64x available from MyRetroComputer.com . Commodore OS is a retro futuristic "vision" of what Commodore might have produced in an alternate timeline. It is the largest, games oriented, Linux distribution ever produced, featuring 200+ free linux compatible games.</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="">Leo Nigro</span>
+        <span class="card-meta-sep" data-sep-author="">·</span>
+        <span class="card-meta-date" data-date="">2025-04-22</span>
+        <span class="card-meta-sep" data-sep-date="">·</span>
+        <span class="card-meta-size" data-size="">35.2 GB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="archive:xxxxx-is_land" data-source="archive" data-url="https://archive.org/details/xxxxx-is_land" style="--src-color: #4ddbc4;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="is-lands" loading="lazy" decoding="async" hidden="" src="https://archive.org/services/img/xxxxx-is_land">
+      <span class="card-source-tag">Internet Archive</span>
+      <span class="card-type-tag">audio</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">is-lands</h3>
+      <p class="card-desc">FREE SS 09 xxxxx "is-land" xxxxx includes Martin Howse, among other things an Emacs master living in Berlin where he has been running all kinds of workshops (mostly on free software and hardware) at his studio on Linienstr. 54. Martin has written extensively about Free Software and has engaged in many types of experiments: I heard about one of his projects in which he invited different people to a discussion, then started to process their voices and interrupt the easy and smooth development of the conversation. The session got into chaos. Not all of the people appreciated it, but when you tak…</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="">xxxxx</span>
+        <span class="card-meta-sep" data-sep-author="">·</span>
+        <span class="card-meta-date" data-date="" hidden=""></span>
+        <span class="card-meta-sep" data-sep-date="" hidden="">·</span>
+        <span class="card-meta-size" data-size="">423 MB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="archive:ut2004-3369" data-source="archive" data-url="https://archive.org/details/ut2004-3369" style="--src-color: #4ddbc4;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="Unreal Tournament 2004 With ECE/3369/OpenSpy" loading="lazy" decoding="async" hidden="" src="https://archive.org/services/img/ut2004-3369">
+      <span class="card-source-tag">Internet Archive</span>
+      <span class="card-type-tag">software</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">Unreal Tournament 2004 With ECE/3369/OpenSpy</h3>
+      <p class="card-desc">Download here: https://archive.org/download/ut2004-3369/UT2004.zip Installation instructions: Move the UT2004 folder to C:/UT2004, run CDKey.reg, finally run UT2004.exe/ut2004-win64.exe in the System folder. Optional/recommended: Install the latest patch from here: https://github.com/OldUnreal/UT2004Patches (Note that it will overwrite the changes below in Default.ini/DefUser.ini unless you run the game at least once before installing the patch above.) This archive contains the complete game patched with Editor's Choice Edition, v3369, OpenSpy's master server, and a registry file that you can…</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="">Epic Games</span>
+        <span class="card-meta-sep" data-sep-author="">·</span>
+        <span class="card-meta-date" data-date="" hidden=""></span>
+        <span class="card-meta-sep" data-sep-date="" hidden="">·</span>
+        <span class="card-meta-size" data-size="">3.6 GB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="archive:Hacklog2" data-source="archive" data-url="https://archive.org/details/Hacklog2" style="--src-color: #4ddbc4;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="Hacklog 2" loading="lazy" decoding="async" hidden="" src="https://archive.org/services/img/Hacklog2">
+      <span class="card-source-tag">Internet Archive</span>
+      <span class="card-type-tag">book</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">Hacklog 2</h3>
+      <p class="card-desc">Hacklog, Volume 2: Web Hacking è il secondo volume pensato per l'apprendimento della Sicurezza Informatica ed Ethical Hacking. È stato ideato per far in modo che tutti, sia i professionisti che i principianti, riescano ad apprendere i meccanismi e i metodi che stanno alla base degli attacchi ad Infrastrutture e Applicazioni nel World Wide Web. Hacklog, Volume 2: Web Hacking è un volume stand-alone: non è necessario aver letto il Volume 1, sebbene possa essere molto d'aiuto nelle fasi ritenute ormai consolidate (come l'uso di strumenti di anonimizzazione che precedono un attacco informatico). …</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="">Stefano Novelli</span>
+        <span class="card-meta-sep" data-sep-author="">·</span>
+        <span class="card-meta-date" data-date="" hidden=""></span>
+        <span class="card-meta-sep" data-sep-date="" hidden="">·</span>
+        <span class="card-meta-size" data-size="">330 MB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="archive:UNIX1985" data-source="archive" data-url="https://archive.org/details/UNIX1985" style="--src-color: #4ddbc4;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="UNIX" loading="lazy" decoding="async" hidden="" src="https://archive.org/services/img/UNIX1985">
+      <span class="card-source-tag">Internet Archive</span>
+      <span class="card-type-tag">video</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">UNIX</h3>
+      <p class="card-desc">AT&amp;T's computer operating system is threatening to take over IBM's MS-DOS dominance. Guests: John Mashey, Bell Labs; Mark Sobell, Author; Bill Joy, Sun Microsystems; Doug Hartman, Hewlett Packard; Mike Denney, Basis; Gary Kildall, DRI Products/Demos: File It, HP Integral PC, UNIX. Copyright 1985 Stewart Cheifet Productions.</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="" hidden=""></span>
+        <span class="card-meta-sep" data-sep-author="" hidden="">·</span>
+        <span class="card-meta-date" data-date="">1985-02-18</span>
+        <span class="card-meta-sep" data-sep-date="">·</span>
+        <span class="card-meta-size" data-size="">1.7 GB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="archive:Encyclopedia-of-Sheikh.Mohammed-Rifat" data-source="archive" data-url="https://archive.org/details/Encyclopedia-of-Sheikh.Mohammed-Rifat" style="--src-color: #4ddbc4;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="الموسوعة الحديثة لتلاوات الشيخ محمد رفعت" loading="lazy" decoding="async" hidden="" src="https://archive.org/services/img/Encyclopedia-of-Sheikh.Mohammed-Rifat">
+      <span class="card-source-tag">Internet Archive</span>
+      <span class="card-type-tag">audio</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">الموسوعة الحديثة لتلاوات الشيخ محمد رفعت</h3>
+      <p class="card-desc">الموسوعة الحديثة لتلاوات الشيخ محمد رفعت تجميعة حديثة شاملة لتلاوات الشيخ رحمه الله تعالى The Modern Encyclopedia of Sheikh Mohammed-Rifat Recitations ملحوظة مهمة حتى لو عندك كل تلاوات الشيخ حمل هذة التلاوات فهى مميزة التلاوات هتعجبكم جدا جدا ​ جَزَى اللهُ بِالْخَيْرَاتِ عَنَّا أَئِمَّةً ... لَنَا نَقَلُوا القُرْآنَ عَذْباً وَسَلْسَلاَ! ​ لا تنسونا ووالدينا من دعائكم ​ ولا تنسوا اصحاب التلاوات فى الاصل من دعائكم ​ مقدمة لابد منها​ هذة الموسوهة هى نتاج سنين من التعب والمجهود الجبار والتجميع لتلاوات الشيخ​ قام بهذا المجهود الكبير كثير من الاخوة الافاضل​ قد لا يعلم الكثير منا بهم ولكن الله يعلمه…</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="">Dr Kenawy El Sayed Mostafa</span>
+        <span class="card-meta-sep" data-sep-author="">·</span>
+        <span class="card-meta-date" data-date="">2022-03-28</span>
+        <span class="card-meta-sep" data-sep-date="">·</span>
+        <span class="card-meta-size" data-size="">5.2 GB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="archive:ChurchCommittee_FullReport" data-source="archive" data-url="https://archive.org/details/ChurchCommittee_FullReport" style="--src-color: #4ddbc4;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="United States Senate Select Committee to Study Governmental Operations with Respect to Intelligence Activities (Church Committee) - Full Report" loading="lazy" decoding="async" hidden="" src="https://archive.org/services/img/ChurchCommittee_FullReport">
+      <span class="card-source-tag">Internet Archive</span>
+      <span class="card-type-tag">book</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">United States Senate Select Committee to Study Governmental Operations with Respect to Intelligence Activities (Church Committee) - Full Report</h3>
+      <p class="card-desc">PLEASE READ: The best files are the ones that begin with underscore characters ("_Book-I_Foreign-and-Military-Intelligence" for example). These are the full books. The other files are portions of the books. Audio Books of Sections of These Reports are available on YouTube: HERE . Final Report of United States Senate Select Committee to Study Governmental Operations with Respect to Intelligence Activities (Church Committee) Five Books (Foreign Intel, Domestic Intel, Case Studies, the NSA, and the JFK Assassination), the Interim Report (Foreign Assassinations), plus Seven Volumes of Testimony. …</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="">United States Senate Select Committee</span>
+        <span class="card-meta-sep" data-sep-author="">·</span>
+        <span class="card-meta-date" data-date="">1976-04-26</span>
+        <span class="card-meta-sep" data-sep-date="">·</span>
+        <span class="card-meta-size" data-size="">3.7 GB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="archive:tiny-11-24h2" data-source="archive" data-url="https://archive.org/details/tiny-11-24h2" style="--src-color: #4ddbc4;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="Tiny11 24H2" loading="lazy" decoding="async" hidden="" src="https://archive.org/services/img/tiny-11-24h2">
+      <span class="card-source-tag">Internet Archive</span>
+      <span class="card-type-tag">software</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">Tiny11 24H2</h3>
+      <p class="card-desc">A modified Windows 11 24H2 ISO named Tiny11 24H2. Tiny11 24H2 is a modified Windows 11 that is faster, lighter, and more supported. Tiny11 does not have requirements unlike Windows 11. I created this using the tiny11builder , NTLite , and the Microsoft Media Creation Tool . Recommended hardware: 4 GB DDR4 RAM+, 64 GB SSD+, CPU 64 bit 1 GHz 2 cores+. Minimum recommended hardware: 2 GB RAM, 64 GB storage, CPU 64 bit. This Tiny11 24H2 has 4 versions. The versions are Pro N, Home N, Education N, &amp; IoT Enterprise. If you want to bypass using a Microsoft Account, when you are prompted to, click sig…</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="">Microsoft, NTDEV, NTLite, &amp; ojw</span>
+        <span class="card-meta-sep" data-sep-author="">·</span>
+        <span class="card-meta-date" data-date="">2025-02-14</span>
+        <span class="card-meta-sep" data-sep-date="">·</span>
+        <span class="card-meta-size" data-size="">25.5 GB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="archive:ArchiveIt-Collection-641" data-source="archive" data-url="https://archive.org/details/ArchiveIt-Collection-641" style="--src-color: #4ddbc4;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="Free and Open Source Software" loading="lazy" decoding="async" hidden="" src="https://archive.org/services/img/ArchiveIt-Collection-641">
+      <span class="card-source-tag">Internet Archive</span>
+      <span class="card-type-tag">other</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">Free and Open Source Software</h3>
+      <p class="card-desc">A collection of free software and open source software. This includes the source code (instructions written by computer programmers) of thousands of computer programs that are part of various free software projects. These projects include the GNU Project to reimplement the Bell Labs UNIX system, the Linux kernel that reimplements the core operating program of a UNIX-like system, the Debian project which seeks to produce a fully free and consistent "distribution" (collection) of free software programs that work together well, the Ubuntu project which builds a commercially viable operating syst…</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="">John Gilmore</span>
+        <span class="card-meta-sep" data-sep-author="">·</span>
+        <span class="card-meta-date" data-date="">2007-05-18</span>
+        <span class="card-meta-sep" data-sep-date="">·</span>
+        <span class="card-meta-size" data-size="">2.5 KB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="archive:warc-sid_ethz_ch" data-source="archive" data-url="https://archive.org/details/warc-sid_ethz_ch" style="--src-color: #4ddbc4;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="WARC: sid.ethz.ch" loading="lazy" decoding="async" hidden="" src="https://archive.org/services/img/warc-sid_ethz_ch">
+      <span class="card-source-tag">Internet Archive</span>
+      <span class="card-type-tag">other</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">WARC: sid.ethz.ch</h3>
+      <p class="card-desc"></p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="" hidden=""></span>
+        <span class="card-meta-sep" data-sep-author="" hidden="">·</span>
+        <span class="card-meta-date" data-date="">2016-01-01</span>
+        <span class="card-meta-sep" data-sep-date="">·</span>
+        <span class="card-meta-size" data-size="">13.7 GB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="github:aaddrick/claude-desktop-debian" data-source="github" data-url="https://github.com/aaddrick/claude-desktop-debian/releases" style="--src-color: #e8ecf4;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="aaddrick/claude-desktop-debian" loading="lazy" decoding="async" hidden="" src="https://avatars.githubusercontent.com/u/22264982?v=4">
+      <span class="card-source-tag">GitHub Releases</span>
+      <span class="card-type-tag">code</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">aaddrick/claude-desktop-debian</h3>
+      <p class="card-desc">Claude Desktop for Linux · Shell · 5542 ★ · 537 forks</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="">aaddrick</span>
+        <span class="card-meta-sep" data-sep-author="">·</span>
+        <span class="card-meta-date" data-date="">2026-11-24</span>
+        <span class="card-meta-sep" data-sep-date="">·</span>
+        <span class="card-meta-size" data-size="">18.3 MB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="github:hwdsl2/setup-ipsec-vpn" data-source="github" data-url="https://github.com/hwdsl2/setup-ipsec-vpn/releases" style="--src-color: #e8ecf4;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="hwdsl2/setup-ipsec-vpn" loading="lazy" decoding="async" hidden="" src="https://avatars.githubusercontent.com/u/5104323?v=4">
+      <span class="card-source-tag">GitHub Releases</span>
+      <span class="card-type-tag">code</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">hwdsl2/setup-ipsec-vpn</h3>
+      <p class="card-desc">Set up your own IPsec VPN server in just a few minutes, with IPsec/L2TP, Cisco IPsec and IKEv2. Supports Ubuntu, Debian, CentOS/RHEL, Alpine Linux and Raspberry Pi OS. Includes client config and management scripts. · Shell · 29138 ★ · 6515 forks</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="">hwdsl2</span>
+        <span class="card-meta-sep" data-sep-author="">·</span>
+        <span class="card-meta-date" data-date="">2026-11-25</span>
+        <span class="card-meta-sep" data-sep-date="">·</span>
+        <span class="card-meta-size" data-size="">12.0 MB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="github:jitsi/jitsi-meet" data-source="github" data-url="https://github.com/jitsi/jitsi-meet/releases" style="--src-color: #e8ecf4;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="jitsi/jitsi-meet" loading="lazy" decoding="async" hidden="" src="https://avatars.githubusercontent.com/u/3671647?v=4">
+      <span class="card-source-tag">GitHub Releases</span>
+      <span class="card-type-tag">code</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">jitsi/jitsi-meet</h3>
+      <p class="card-desc">Jitsi Meet - Secure, Simple and Scalable Video Conferences that you use as a standalone app or embed in your web application. · TypeScript · 30283 ★ · 8144 forks</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="">jitsi</span>
+        <span class="card-meta-sep" data-sep-author="">·</span>
+        <span class="card-meta-date" data-date="">2026-11-25</span>
+        <span class="card-meta-sep" data-sep-date="">·</span>
+        <span class="card-meta-size" data-size="">384 MB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="github:community-scripts/ProxmoxVE" data-source="github" data-url="https://github.com/community-scripts/ProxmoxVE/releases" style="--src-color: #e8ecf4;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="community-scripts/ProxmoxVE" loading="lazy" decoding="async" hidden="" src="https://avatars.githubusercontent.com/u/187033296?v=4">
+      <span class="card-source-tag">GitHub Releases</span>
+      <span class="card-type-tag">code</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">community-scripts/ProxmoxVE</h3>
+      <p class="card-desc">Proxmox VE Helper-Scripts (Community Edition) · Shell · 30181 ★ · 2954 forks</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="">community-scripts</span>
+        <span class="card-meta-sep" data-sep-author="">·</span>
+        <span class="card-meta-date" data-date="">2026-11-25</span>
+        <span class="card-meta-sep" data-sep-date="">·</span>
+        <span class="card-meta-size" data-size="">75.3 MB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="github:Nyr/openvpn-install" data-source="github" data-url="https://github.com/Nyr/openvpn-install/releases" style="--src-color: #e8ecf4;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="Nyr/openvpn-install" loading="lazy" decoding="async" hidden="" src="https://avatars.githubusercontent.com/u/739489?v=4">
+      <span class="card-source-tag">GitHub Releases</span>
+      <span class="card-type-tag">code</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">Nyr/openvpn-install</h3>
+      <p class="card-desc">OpenVPN road warrior installer for Ubuntu, Debian, AlmaLinux, Rocky Linux, CentOS and Fedora · Shell · 20670 ★ · 5044 forks</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="">Nyr</span>
+        <span class="card-meta-sep" data-sep-author="">·</span>
+        <span class="card-meta-date" data-date="">2026-11-24</span>
+        <span class="card-meta-sep" data-sep-date="">·</span>
+        <span class="card-meta-size" data-size="">190 KB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="github:angristan/openvpn-install" data-source="github" data-url="https://github.com/angristan/openvpn-install/releases" style="--src-color: #e8ecf4;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="angristan/openvpn-install" loading="lazy" decoding="async" hidden="" src="https://avatars.githubusercontent.com/u/11699655?v=4">
+      <span class="card-source-tag">GitHub Releases</span>
+      <span class="card-type-tag">code</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">angristan/openvpn-install</h3>
+      <p class="card-desc">Set up your own OpenVPN server on Debian, Ubuntu, Fedora, CentOS, Arch Linux and more · Shell · 16206 ★ · 3334 forks</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="">angristan</span>
+        <span class="card-meta-sep" data-sep-author="">·</span>
+        <span class="card-meta-date" data-date="">2026-11-24</span>
+        <span class="card-meta-sep" data-sep-date="">·</span>
+        <span class="card-meta-size" data-size="">942 KB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="github:xournalpp/xournalpp" data-source="github" data-url="https://github.com/xournalpp/xournalpp/releases" style="--src-color: #e8ecf4;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="xournalpp/xournalpp" loading="lazy" decoding="async" hidden="" src="https://avatars.githubusercontent.com/u/5192682?v=4">
+      <span class="card-source-tag">GitHub Releases</span>
+      <span class="card-type-tag">code</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">xournalpp/xournalpp</h3>
+      <p class="card-desc">Xournal++ is a handwriting notetaking software with PDF annotation support. Written in C++ with GTK3, supporting Linux (e.g. Ubuntu, Debian, Arch, SUSE), macOS and Windows 10. Supports pen input from devices such as Wacom Tablets. · C++ · 15730 ★ · 1188 forks</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="">xournalpp</span>
+        <span class="card-meta-sep" data-sep-author="">·</span>
+        <span class="card-meta-date" data-date="">2026-11-25</span>
+        <span class="card-meta-sep" data-sep-date="">·</span>
+        <span class="card-meta-size" data-size="">73.0 MB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="github:Qv2ray/Qv2ray" data-source="github" data-url="https://github.com/Qv2ray/Qv2ray/releases" style="--src-color: #e8ecf4;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="Qv2ray/Qv2ray" loading="lazy" decoding="async" hidden="" src="https://avatars.githubusercontent.com/u/60087221?v=4">
+      <span class="card-source-tag">GitHub Releases</span>
+      <span class="card-type-tag">code</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">Qv2ray/Qv2ray</h3>
+      <p class="card-desc">:star: Linux / Windows / macOS 跨平台 V2Ray 客户端 | 支持 VMess / VLESS / SSR / Trojan / Trojan-Go / NaiveProxy / HTTP / HTTPS / SOCKS5 | 使用 C++ / Qt 开发 | 可拓展插件式设计 :star: · C++ · 16857 ★ · 3121 forks</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="">Qv2ray</span>
+        <span class="card-meta-sep" data-sep-author="">·</span>
+        <span class="card-meta-date" data-date="">2026-11-24</span>
+        <span class="card-meta-sep" data-sep-date="">·</span>
+        <span class="card-meta-size" data-size="">25.0 MB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="github:89luca89/distrobox" data-source="github" data-url="https://github.com/89luca89/distrobox/releases" style="--src-color: #e8ecf4;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="89luca89/distrobox" loading="lazy" decoding="async" hidden="" src="https://avatars.githubusercontent.com/u/598882?v=4">
+      <span class="card-source-tag">GitHub Releases</span>
+      <span class="card-type-tag">code</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">89luca89/distrobox</h3>
+      <p class="card-desc">Use any linux distribution inside your terminal. Enable both backward and forward compatibility with software and freedom to use whatever distribution you’re more comfortable with. Mirror available at: https://gitlab.com/89luca89/distrobox · Go · 13139 ★ · 555 forks</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="">89luca89</span>
+        <span class="card-meta-sep" data-sep-author="">·</span>
+        <span class="card-meta-date" data-date="">2026-11-24</span>
+        <span class="card-meta-sep" data-sep-date="">·</span>
+        <span class="card-meta-size" data-size="">17.2 MB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="github:AppImage/AppImageKit" data-source="github" data-url="https://github.com/AppImage/AppImageKit/releases" style="--src-color: #e8ecf4;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="AppImage/AppImageKit" loading="lazy" decoding="async" hidden="" src="https://avatars.githubusercontent.com/u/16617932?v=4">
+      <span class="card-source-tag">GitHub Releases</span>
+      <span class="card-type-tag">code</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">AppImage/AppImageKit</h3>
+      <p class="card-desc">Package desktop applications as AppImages that run on common Linux-based operating systems, such as RHEL, CentOS, openSUSE, SLED, Ubuntu, Fedora, debian and derivatives. Join #AppImage on irc.libera.chat · 9469 ★ · 586 forks</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="">AppImage</span>
+        <span class="card-meta-sep" data-sep-author="">·</span>
+        <span class="card-meta-date" data-date="">2026-11-24</span>
+        <span class="card-meta-sep" data-sep-date="">·</span>
+        <span class="card-meta-size" data-size="">15.9 MB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="github:teddysun/shadowsocks_install" data-source="github" data-url="https://github.com/teddysun/shadowsocks_install/releases" style="--src-color: #e8ecf4;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="teddysun/shadowsocks_install" loading="lazy" decoding="async" hidden="" src="https://avatars.githubusercontent.com/u/1475030?v=4">
+      <span class="card-source-tag">GitHub Releases</span>
+      <span class="card-type-tag">code</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">teddysun/shadowsocks_install</h3>
+      <p class="card-desc">Auto Install Shadowsocks Server for CentOS/Debian/Ubuntu · Shell · 8239 ★ · 4383 forks</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="">teddysun</span>
+        <span class="card-meta-sep" data-sep-author="">·</span>
+        <span class="card-meta-date" data-date="">2026-11-22</span>
+        <span class="card-meta-sep" data-sep-date="">·</span>
+        <span class="card-meta-size" data-size="">826 KB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="github:ophub/amlogic-s9xxx-armbian" data-source="github" data-url="https://github.com/ophub/amlogic-s9xxx-armbian/releases" style="--src-color: #e8ecf4;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="ophub/amlogic-s9xxx-armbian" loading="lazy" decoding="async" hidden="" src="https://avatars.githubusercontent.com/u/68696949?v=4">
+      <span class="card-source-tag">GitHub Releases</span>
+      <span class="card-type-tag">code</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">ophub/amlogic-s9xxx-armbian</h3>
+      <p class="card-desc">Supports running Armbian on Amlogic, Allwinner, and Rockchip devices. Support a311d, s922x, s905x3, s905x2, s912, s905d, s905x, s905w, s905, s905l, rk3588, rk3568, rk3399, rk3328, h6, etc. · Shell · 10373 ★ · 3290 forks</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="">ophub</span>
+        <span class="card-meta-sep" data-sep-author="">·</span>
+        <span class="card-meta-date" data-date="">2026-11-25</span>
+        <span class="card-meta-sep" data-sep-date="">·</span>
+        <span class="card-meta-size" data-size="">60.8 MB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="github:diasurgical/DevilutionX" data-source="github" data-url="https://github.com/diasurgical/DevilutionX/releases" style="--src-color: #e8ecf4;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="diasurgical/DevilutionX" loading="lazy" decoding="async" hidden="" src="https://avatars.githubusercontent.com/u/40645014?v=4">
+      <span class="card-source-tag">GitHub Releases</span>
+      <span class="card-type-tag">code</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">diasurgical/DevilutionX</h3>
+      <p class="card-desc">Diablo build for modern operating systems · C++ · 10042 ★ · 1110 forks</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="">diasurgical</span>
+        <span class="card-meta-sep" data-sep-author="">·</span>
+        <span class="card-meta-date" data-date="">2026-11-24</span>
+        <span class="card-meta-sep" data-sep-date="">·</span>
+        <span class="card-meta-size" data-size="">95.0 MB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="github:openmediavault/openmediavault" data-source="github" data-url="https://github.com/openmediavault/openmediavault/releases" style="--src-color: #e8ecf4;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="openmediavault/openmediavault" loading="lazy" decoding="async" hidden="" src="https://avatars.githubusercontent.com/u/1897994?v=4">
+      <span class="card-source-tag">GitHub Releases</span>
+      <span class="card-type-tag">code</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">openmediavault/openmediavault</h3>
+      <p class="card-desc">openmediavault is the next generation network attached storage (NAS) solution based on Debian Linux. Thanks to the modular design of the framework it can be enhanced via plugins. openmediavault is primarily designed to be used in home environments or small home offices. · PHP · 7114 ★ · 623 forks</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="">openmediavault</span>
+        <span class="card-meta-sep" data-sep-author="">·</span>
+        <span class="card-meta-date" data-date="">2026-11-25</span>
+        <span class="card-meta-sep" data-sep-date="">·</span>
+        <span class="card-meta-size" data-size="">562 MB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="github:v2fly/fhs-install-v2ray" data-source="github" data-url="https://github.com/v2fly/fhs-install-v2ray/releases" style="--src-color: #e8ecf4;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="v2fly/fhs-install-v2ray" loading="lazy" decoding="async" hidden="" src="https://avatars.githubusercontent.com/u/49637375?v=4">
+      <span class="card-source-tag">GitHub Releases</span>
+      <span class="card-type-tag">code</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">v2fly/fhs-install-v2ray</h3>
+      <p class="card-desc">Bash script for installing V2Ray in operating systems such as Debian / CentOS / Fedora / openSUSE that support systemd · Shell · 6794 ★ · 1447 forks</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="">v2fly</span>
+        <span class="card-meta-sep" data-sep-author="">·</span>
+        <span class="card-meta-date" data-date="">2026-11-24</span>
+        <span class="card-meta-sep" data-sep-date="">·</span>
+        <span class="card-meta-size" data-size="">223 KB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="github:dnschneid/crouton" data-source="github" data-url="https://github.com/dnschneid/crouton/releases" style="--src-color: #e8ecf4;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="dnschneid/crouton" loading="lazy" decoding="async" hidden="" src="https://avatars.githubusercontent.com/u/522200?v=4">
+      <span class="card-source-tag">GitHub Releases</span>
+      <span class="card-type-tag">code</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">dnschneid/crouton</h3>
+      <p class="card-desc">Chromium OS Universal Chroot Environment (EOL) · Shell · 8562 ★ · 1245 forks</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="">dnschneid</span>
+        <span class="card-meta-sep" data-sep-author="">·</span>
+        <span class="card-meta-date" data-date="">2026-11-19</span>
+        <span class="card-meta-sep" data-sep-date="">·</span>
+        <span class="card-meta-size" data-size="">25.8 MB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="github:wszqkzqk/deepin-wine-ubuntu" data-source="github" data-url="https://github.com/wszqkzqk/deepin-wine-ubuntu/releases" style="--src-color: #e8ecf4;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="wszqkzqk/deepin-wine-ubuntu" loading="lazy" decoding="async" hidden="" src="https://avatars.githubusercontent.com/u/12961135?v=4">
+      <span class="card-source-tag">GitHub Releases</span>
+      <span class="card-type-tag">code</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">wszqkzqk/deepin-wine-ubuntu</h3>
+      <p class="card-desc">Deepin Wine for Ubuntu/Debian · C · 5951 ★ · 836 forks</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="">wszqkzqk</span>
+        <span class="card-meta-sep" data-sep-author="">·</span>
+        <span class="card-meta-date" data-date="">2026-11-23</span>
+        <span class="card-meta-sep" data-sep-date="">·</span>
+        <span class="card-meta-size" data-size="">86.1 MB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="github:boltgolt/howdy" data-source="github" data-url="https://github.com/boltgolt/howdy/releases" style="--src-color: #e8ecf4;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="boltgolt/howdy" loading="lazy" decoding="async" hidden="" src="https://avatars.githubusercontent.com/u/5780600?v=4">
+      <span class="card-source-tag">GitHub Releases</span>
+      <span class="card-type-tag">code</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">boltgolt/howdy</h3>
+      <p class="card-desc">🛡️ Windows Hello™ style facial authentication for Linux · Python · 7889 ★ · 440 forks</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="">boltgolt</span>
+        <span class="card-meta-sep" data-sep-author="">·</span>
+        <span class="card-meta-date" data-date="">2026-11-24</span>
+        <span class="card-meta-sep" data-sep-date="">·</span>
+        <span class="card-meta-size" data-size="">1.2 MB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="github:SuperManito/LinuxMirrors" data-source="github" data-url="https://github.com/SuperManito/LinuxMirrors/releases" style="--src-color: #e8ecf4;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="SuperManito/LinuxMirrors" loading="lazy" decoding="async" hidden="" src="https://avatars.githubusercontent.com/u/68613938?v=4">
+      <span class="card-source-tag">GitHub Releases</span>
+      <span class="card-type-tag">code</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">SuperManito/LinuxMirrors</h3>
+      <p class="card-desc">GNU/Linux 更换系统软件源脚本及 Docker 安装与换源脚本 · Shell · 7851 ★ · 707 forks</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="">SuperManito</span>
+        <span class="card-meta-sep" data-sep-author="">·</span>
+        <span class="card-meta-date" data-date="">2026-11-25</span>
+        <span class="card-meta-sep" data-sep-date="">·</span>
+        <span class="card-meta-size" data-size="">17.0 MB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="github:spiritLHLS/ecs" data-source="github" data-url="https://github.com/spiritLHLS/ecs/releases" style="--src-color: #e8ecf4;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="spiritLHLS/ecs" loading="lazy" decoding="async" hidden="" src="https://avatars.githubusercontent.com/u/103393591?v=4">
+      <span class="card-source-tag">GitHub Releases</span>
+      <span class="card-type-tag">code</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">spiritLHLS/ecs</h3>
+      <p class="card-desc">VPS 融合怪服务器测评脚本 —— 更推荐使用无环境依赖的 Go 版本：https://github.com/oneclickvirt/ecs VPS Fusion Monster Server Test Script — we now recommend the Go version (zero external dependencies): https://github.com/oneclickvirt/ecs · Shell · 7331 ★ · 558 forks</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="">spiritLHLS</span>
+        <span class="card-meta-sep" data-sep-author="">·</span>
+        <span class="card-meta-date" data-date="">2026-11-25</span>
+        <span class="card-meta-sep" data-sep-date="">·</span>
+        <span class="card-meta-size" data-size="">60.8 MB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="github:RubyMetric/chsrc" data-source="github" data-url="https://github.com/RubyMetric/chsrc/releases" style="--src-color: #e8ecf4;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="RubyMetric/chsrc" loading="lazy" decoding="async" hidden="" src="https://avatars.githubusercontent.com/u/98532181?v=4">
+      <span class="card-source-tag">GitHub Releases</span>
+      <span class="card-type-tag">code</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">RubyMetric/chsrc</h3>
+      <p class="card-desc">chsrc 全平台通用换源工具与框架. Change Source everywhere for every software · C · 6921 ★ · 285 forks</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="">RubyMetric</span>
+        <span class="card-meta-sep" data-sep-author="">·</span>
+        <span class="card-meta-date" data-date="">2026-11-25</span>
+        <span class="card-meta-sep" data-sep-date="">·</span>
+        <span class="card-meta-size" data-size="">5.1 MB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="github:chaifeng/ufw-docker" data-source="github" data-url="https://github.com/chaifeng/ufw-docker/releases" style="--src-color: #e8ecf4;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="chaifeng/ufw-docker" loading="lazy" decoding="async" hidden="" src="https://avatars.githubusercontent.com/u/105843?v=4">
+      <span class="card-source-tag">GitHub Releases</span>
+      <span class="card-type-tag">code</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">chaifeng/ufw-docker</h3>
+      <p class="card-desc">To fix the Docker and UFW security flaw without disabling iptables · Shell · 6884 ★ · 497 forks</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="">chaifeng</span>
+        <span class="card-meta-sep" data-sep-author="">·</span>
+        <span class="card-meta-date" data-date="">2026-11-25</span>
+        <span class="card-meta-sep" data-sep-date="">·</span>
+        <span class="card-meta-size" data-size="">304 KB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="github:MichaIng/DietPi" data-source="github" data-url="https://github.com/MichaIng/DietPi/releases" style="--src-color: #e8ecf4;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="MichaIng/DietPi" loading="lazy" decoding="async" hidden="" src="https://avatars.githubusercontent.com/u/28480705?v=4">
+      <span class="card-source-tag">GitHub Releases</span>
+      <span class="card-type-tag">code</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">MichaIng/DietPi</h3>
+      <p class="card-desc">Lightweight justice for your single-board computer! · Shell · 6437 ★ · 578 forks</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="">MichaIng</span>
+        <span class="card-meta-sep" data-sep-author="">·</span>
+        <span class="card-meta-date" data-date="">2026-11-24</span>
+        <span class="card-meta-sep" data-sep-date="">·</span>
+        <span class="card-meta-size" data-size="">151 MB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="github:adi1090x/polybar-themes" data-source="github" data-url="https://github.com/adi1090x/polybar-themes/releases" style="--src-color: #e8ecf4;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="adi1090x/polybar-themes" loading="lazy" decoding="async" hidden="" src="https://avatars.githubusercontent.com/u/26059688?v=4">
+      <span class="card-source-tag">GitHub Releases</span>
+      <span class="card-type-tag">code</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">adi1090x/polybar-themes</h3>
+      <p class="card-desc">A huge collection of polybar themes with different styles, colors and variants. · Shell · 6261 ★ · 423 forks</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="">adi1090x</span>
+        <span class="card-meta-sep" data-sep-author="">·</span>
+        <span class="card-meta-date" data-date="">2026-11-24</span>
+        <span class="card-meta-sep" data-sep-date="">·</span>
+        <span class="card-meta-size" data-size="">35.2 MB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article><article class="card" data-id="github:armbian/build" data-source="github" data-url="https://github.com/armbian/build/releases" style="--src-color: #e8ecf4;">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="armbian/build" loading="lazy" decoding="async" hidden="" src="https://avatars.githubusercontent.com/u/15922037?v=4">
+      <span class="card-source-tag">GitHub Releases</span>
+      <span class="card-type-tag">code</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">armbian/build</h3>
+      <p class="card-desc">The official build framework for the Armbian Linux distribution. This repository contains the complete toolchain and scripts required to compile custom OS images from source, including kernel configuration, U-Boot handling, and board-specific tweaks for various ARM and ARM64 single-board computers. · Shell · 5558 ★ · 3274 forks</p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="">armbian</span>
+        <span class="card-meta-sep" data-sep-author="">·</span>
+        <span class="card-meta-date" data-date="">2026-11-24</span>
+        <span class="card-meta-sep" data-sep-date="">·</span>
+        <span class="card-meta-size" data-size="">678 MB</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article></div>
+
+    <div class="results-empty" id="results-empty" hidden="">
+      <div class="empty-glyph" aria-hidden="true">∅</div>
+      <h2 class="empty-title">no signal</h2>
+      <p class="empty-sub">no results for that query — try different keywords or remove filters.</p>
+    </div>
+
+    <div class="results-error" id="results-error" hidden="">
+      <div class="empty-glyph" aria-hidden="true">⚠</div>
+      <h2 class="empty-title">connection lost</h2>
+      <p class="empty-sub" id="error-detail">stream interrupted. try again.</p>
+      <button type="button" class="btn-retry" id="btn-retry">retry</button>
+    </div>
+
+    <div class="results-loading" id="results-loading" hidden="">
+      <div class="loader-ring" aria-hidden="true">
+        <div class="loader-ring-inner"></div>
+      </div>
+      <span class="loader-text">scanning the open internet…</span>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot" role="contentinfo">
+  <div class="foot-inner">
+    <span class="foot-text">filepirates · indexes only · hosts nothing</span>
+    <nav class="foot-nav" aria-label="footer">
+      <a href="/about">about</a>
+      <span class="foot-sep">·</span>
+      <a href="/dmca">dmca</a>
+    </nav>
+  </div>
+</footer>
+
+<template id="tpl-result-card">
+  <article class="card" data-id="" data-source="" data-url="">
+    <div class="card-thumb">
+      <div class="card-thumb-fallback" aria-hidden="true"></div>
+      <img class="card-thumb-img" alt="" loading="lazy" decoding="async" hidden="">
+      <span class="card-source-tag"></span>
+      <span class="card-type-tag"></span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-title"></h3>
+      <p class="card-desc"></p>
+      <div class="card-meta">
+        <span class="card-meta-author" data-author="" hidden=""></span>
+        <span class="card-meta-sep" data-sep-author="" hidden="">·</span>
+        <span class="card-meta-date" data-date="" hidden=""></span>
+        <span class="card-meta-sep" data-sep-date="" hidden="">·</span>
+        <span class="card-meta-size" data-size="" hidden=""></span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn card-btn-primary" data-action="open">
+        <span class="card-btn-text">open</span>
+        <span class="card-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="copy" aria-label="copy link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v12H9zM5 15V3h10v4"></path></svg>
+      </button>
+      <button type="button" class="card-btn card-btn-icon" data-action="report" aria-label="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21V4h12l-2 4 2 4H4M4 21v-9"></path></svg>
+      </button>
+    </div>
+  </article>
+</template>
+
+<script nonce="" src="/assets/app.js" defer=""></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" nonce="" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;1380ccbdc1ed4fdbaa688f45527590f9&quot;,&quot;r&quot;:1,&quot;spa&quot;:2}" crossorigin="anonymous"></script>
+
+</body></html>

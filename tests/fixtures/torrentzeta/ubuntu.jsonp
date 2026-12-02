@@ -1,0 +1,277 @@
+/*O_o*/
+google.search.cse.api1153({
+  "cursor": {
+    "currentPageIndex": 0,
+    "estimatedResultCount": "1620",
+    "moreResultsUrl": "http://www.google.com/cse?oe=utf8&ie=utf8&source=uds&q=ubuntu&safe=off&sort=&cx=000495191132523084442:xfmovb88toi&start=0",
+    "resultCount": "1,620",
+    "searchResultTime": "0.10",
+    "pages": [
+      {
+        "label": 1,
+        "start": "0"
+      },
+      {
+        "label": 2,
+        "start": "10"
+      },
+      {
+        "label": 3,
+        "start": "20"
+      },
+      {
+        "label": 4,
+        "start": "30"
+      },
+      {
+        "label": 5,
+        "start": "40"
+      },
+      {
+        "label": 6,
+        "start": "50"
+      },
+      {
+        "label": 7,
+        "start": "60"
+      },
+      {
+        "label": 8,
+        "start": "70"
+      },
+      {
+        "label": 9,
+        "start": "80"
+      },
+      {
+        "label": 10,
+        "start": "90"
+      }
+    ]
+  },
+  "results": [
+    {
+      "clicktrackUrl": "https://www.google.com/url?client=internal-element-cse&cx=000495191132523084442:xfmovb88toi&opi=88066884&q=https://linuxtracker.org/torrents/a3b4136a174e30b121a6bb6ab75b577ea7eda5f3/&sa=U&ved=2ahUKEwjNtfXtvqOYAxUKklYBHQoMG-kQFnoECAYQAg&usg=AOvVaw0hL4Z1BweCbU65UgFMSJr6&fexp=122108196, 122108195",
+      "content": "Oct 25, 2026 \u003cb\u003e...\u003c/b\u003e \u003cb\u003eUbuntu\u003c/b\u003e is a complete desktop Linux operating system, freely available with both community and professional support. ... &quot;\u003cb\u003eUbuntu\u003c/b\u003e&quot; is an ancient&nbsp;...",
+      "contentNoFormatting": "Oct 25, 2026 ... Ubuntu is a complete desktop Linux operating system, freely available with both community and professional support. ... \"Ubuntu\" is an ancient ...",
+      "title": "\u003cb\u003eubuntu\u003c/b\u003e-24.04.5-live-server-amd64.iso - LinuxTracker",
+      "titleNoFormatting": "ubuntu-24.04.5-live-server-amd64.iso - LinuxTracker",
+      "formattedUrl": "https://linuxtracker.org/.../a3b4136a174e30b121a6bb6ab75b577ea7eda5f3...",
+      "unescapedUrl": "https://linuxtracker.org/torrents/a3b4136a174e30b121a6bb6ab75b577ea7eda5f3/",
+      "url": "https://linuxtracker.org/torrents/a3b4136a174e30b121a6bb6ab75b577ea7eda5f3/",
+      "visibleUrl": "linuxtracker.org",
+      "richSnippet": {
+        "metatags": {
+          "viewport": "width=device-width, initial-scale=1"
+        }
+      },
+      "breadcrumbUrl": {
+        "host": "linuxtracker.org",
+        "crumbs": [
+          "torrents"
+        ]
+      }
+    },
+    {
+      "clicktrackUrl": "https://www.google.com/url?client=internal-element-cse&cx=000495191132523084442:xfmovb88toi&opi=88066884&q=https://linuxtracker.org/torrents/3139871f093af34cd4a2a0b4675a736eafb4965e/&sa=U&ved=2ahUKEwjNtfXtvqOYAxUKklYBHQoMG-kQFnoECAsQAg&usg=AOvVaw3GLDSB3eFYFW6MQncYKP8X&fexp=122108196, 122108195",
+      "content": "Oct 15, 2026 \u003cb\u003e...\u003c/b\u003e \u003cb\u003eUbuntu\u003c/b\u003e is a complete desktop Linux operating system, freely available with both community and professional support. ... &quot;\u003cb\u003eUbuntu\u003c/b\u003e&quot; is an ancient&nbsp;...",
+      "contentNoFormatting": "Oct 15, 2026 ... Ubuntu is a complete desktop Linux operating system, freely available with both community and professional support. ... \"Ubuntu\" is an ancient ...",
+      "title": "\u003cb\u003eubuntu\u003c/b\u003e-26.10-live-server-arm64+largemem.iso - LinuxTracker",
+      "titleNoFormatting": "ubuntu-26.10-live-server-arm64+largemem.iso - LinuxTracker",
+      "formattedUrl": "https://linuxtracker.org/.../3139871f093af34cd4a2a0b4675a736eafb4965e/",
+      "unescapedUrl": "https://linuxtracker.org/torrents/3139871f093af34cd4a2a0b4675a736eafb4965e/",
+      "url": "https://linuxtracker.org/torrents/3139871f093af34cd4a2a0b4675a736eafb4965e/",
+      "visibleUrl": "linuxtracker.org",
+      "richSnippet": {
+        "metatags": {
+          "viewport": "width=device-width, initial-scale=1"
+        }
+      },
+      "breadcrumbUrl": {
+        "host": "linuxtracker.org",
+        "crumbs": [
+          "torrents"
+        ]
+      }
+    },
+    {
+      "clicktrackUrl": "https://www.google.com/url?client=internal-element-cse&cx=000495191132523084442:xfmovb88toi&opi=88066884&q=https://linuxtracker.org/torrents/8b23e0669aecff84435f85ec6c79dda12ba37139/&sa=U&ved=2ahUKEwjNtfXtvqOYAxUKklYBHQoMG-kQFnoECAwQAQ&usg=AOvVaw3-_H3fIQTprLSNdwGufVP2&fexp=122108196, 122108195",
+      "content": "\u003cb\u003eubuntu\u003c/b\u003e-25.10-desktop-amd64.iso. 5.3 GB · Added Dec 8, 2025 ; Category: \u003cb\u003eUbuntu\u003c/b\u003e ; Added: Dec 8, 2025 02:56 ; Size: 5.3 GB ; Tracker mode ; Info hash&nbsp;...",
+      "contentNoFormatting": "ubuntu-25.10-desktop-amd64.iso. 5.3 GB · Added Dec 8, 2025 ; Category: Ubuntu ; Added: Dec 8, 2025 02:56 ; Size: 5.3 GB ; Tracker mode ; Info hash ...",
+      "title": "\u003cb\u003eubuntu\u003c/b\u003e-25.10-desktop-amd64.iso - LinuxTracker",
+      "titleNoFormatting": "ubuntu-25.10-desktop-amd64.iso - LinuxTracker",
+      "formattedUrl": "https://linuxtracker.org/.../8b23e0669aecff84435f85ec6c79dda12ba37139/",
+      "unescapedUrl": "https://linuxtracker.org/torrents/8b23e0669aecff84435f85ec6c79dda12ba37139/",
+      "url": "https://linuxtracker.org/torrents/8b23e0669aecff84435f85ec6c79dda12ba37139/",
+      "visibleUrl": "linuxtracker.org",
+      "richSnippet": {
+        "metatags": {
+          "viewport": "width=device-width, initial-scale=1"
+        }
+      },
+      "breadcrumbUrl": {
+        "host": "linuxtracker.org",
+        "crumbs": [
+          "torrents"
+        ]
+      }
+    },
+    {
+      "clicktrackUrl": "https://www.google.com/url?client=internal-element-cse&cx=000495191132523084442:xfmovb88toi&opi=88066884&q=https://linuxtracker.org/torrents/2635ba4c8db25fab96c28d9adb47b607e28e43b6/&sa=U&ved=2ahUKEwjNtfXtvqOYAxUKklYBHQoMG-kQFnoECAkQAg&usg=AOvVaw38teP_5zPRqyPgFTyzUwTH&fexp=122108196, 122108195",
+      "content": "Apr 28, 2026 \u003cb\u003e...\u003c/b\u003e \u003cb\u003eUbuntu\u003c/b\u003e Studio is the most widely used operating system specifically created for content creation in the world. It comes preinstalled with a&nbsp;...",
+      "contentNoFormatting": "Apr 28, 2026 ... Ubuntu Studio is the most widely used operating system specifically created for content creation in the world. It comes preinstalled with a ...",
+      "title": "\u003cb\u003eUbuntu\u003c/b\u003e Studio 26.04 LTS (Resolute Raccoon) - LinuxTracker",
+      "titleNoFormatting": "Ubuntu Studio 26.04 LTS (Resolute Raccoon) - LinuxTracker",
+      "formattedUrl": "https://linuxtracker.org/.../2635ba4c8db25fab96c28d9adb47b607e28e43b...",
+      "unescapedUrl": "https://linuxtracker.org/torrents/2635ba4c8db25fab96c28d9adb47b607e28e43b6/",
+      "url": "https://linuxtracker.org/torrents/2635ba4c8db25fab96c28d9adb47b607e28e43b6/",
+      "visibleUrl": "linuxtracker.org",
+      "richSnippet": {
+        "metatags": {
+          "viewport": "width=device-width, initial-scale=1"
+        }
+      },
+      "breadcrumbUrl": {
+        "host": "linuxtracker.org",
+        "crumbs": [
+          "torrents"
+        ]
+      }
+    },
+    {
+      "clicktrackUrl": "https://www.google.com/url?client=internal-element-cse&cx=000495191132523084442:xfmovb88toi&opi=88066884&q=https://linuxtracker.org/torrents/a1dfefec1a9dd7fa8a041ebeeea271db55126d2f/&sa=U&ved=2ahUKEwjNtfXtvqOYAxUKklYBHQoMG-kQFnoECAMQAg&usg=AOvVaw0uibtG5BXMjneY2V1yoWVV&fexp=122108196, 122108195",
+      "content": "Aug 13, 2025 \u003cb\u003e...\u003c/b\u003e The latest LTS version of \u003cb\u003eUbuntu\u003c/b\u003e Server. LTS stands for long-term support — which means five years of free security and maintenance updates,&nbsp;...",
+      "contentNoFormatting": "Aug 13, 2025 ... The latest LTS version of Ubuntu Server. LTS stands for long-term support — which means five years of free security and maintenance updates, ...",
+      "title": "\u003cb\u003eubuntu\u003c/b\u003e-24.04.3-live-server-amd64.iso - LinuxTracker",
+      "titleNoFormatting": "ubuntu-24.04.3-live-server-amd64.iso - LinuxTracker",
+      "formattedUrl": "https://linuxtracker.org/.../a1dfefec1a9dd7fa8a041ebeeea271db55126d2f/",
+      "unescapedUrl": "https://linuxtracker.org/torrents/a1dfefec1a9dd7fa8a041ebeeea271db55126d2f/",
+      "url": "https://linuxtracker.org/torrents/a1dfefec1a9dd7fa8a041ebeeea271db55126d2f/",
+      "visibleUrl": "linuxtracker.org",
+      "richSnippet": {
+        "metatags": {
+          "viewport": "width=device-width, initial-scale=1"
+        }
+      },
+      "breadcrumbUrl": {
+        "host": "linuxtracker.org",
+        "crumbs": [
+          "torrents"
+        ]
+      }
+    },
+    {
+      "clicktrackUrl": "https://www.google.com/url?client=internal-element-cse&cx=000495191132523084442:xfmovb88toi&opi=88066884&q=https://linuxtracker.org/torrents/c8295ce630f2064f08440db1534e4992cfe4862a/&sa=U&ved=2ahUKEwjNtfXtvqOYAxUKklYBHQoMG-kQFnoECAoQAg&usg=AOvVaw37GvgBRXpUacYkJKsHpv0o&fexp=122108196, 122108195",
+      "content": "Oct 30, 2025 \u003cb\u003e...\u003c/b\u003e \u003cb\u003eubuntu\u003c/b\u003e-25.10-desktop-amd64.iso ; Category: \u003cb\u003eUbuntu\u003c/b\u003e ; Added: Oct 30, 2025 13:00 ; Size: 5.3 GB ; Tracker mode: Multi / external ; Info hash&nbsp;...",
+      "contentNoFormatting": "Oct 30, 2025 ... ubuntu-25.10-desktop-amd64.iso ; Category: Ubuntu ; Added: Oct 30, 2025 13:00 ; Size: 5.3 GB ; Tracker mode: Multi / external ; Info hash ...",
+      "title": "\u003cb\u003eubuntu\u003c/b\u003e-25.10-desktop-amd64.iso - LinuxTracker",
+      "titleNoFormatting": "ubuntu-25.10-desktop-amd64.iso - LinuxTracker",
+      "formattedUrl": "https://linuxtracker.org/.../c8295ce630f2064f08440db1534e4992cfe4862a/",
+      "unescapedUrl": "https://linuxtracker.org/torrents/c8295ce630f2064f08440db1534e4992cfe4862a/",
+      "url": "https://linuxtracker.org/torrents/c8295ce630f2064f08440db1534e4992cfe4862a/",
+      "visibleUrl": "linuxtracker.org",
+      "richSnippet": {
+        "metatags": {
+          "viewport": "width=device-width, initial-scale=1"
+        }
+      },
+      "breadcrumbUrl": {
+        "host": "linuxtracker.org",
+        "crumbs": [
+          "torrents"
+        ]
+      }
+    },
+    {
+      "clicktrackUrl": "https://www.google.com/url?client=internal-element-cse&cx=000495191132523084442:xfmovb88toi&opi=88066884&q=https://linuxtracker.org/torrents/2aa4f5a7e209e54b32803d43670971c4c8caaa05/&sa=U&ved=2ahUKEwjNtfXtvqOYAxUKklYBHQoMG-kQFnoECAgQAQ&usg=AOvVaw1TbM2L_EfsIcdJSl-1HTgB&fexp=122108196, 122108195",
+      "content": "Category: \u003cb\u003eUbuntu\u003c/b\u003e. Added: Apr 25, 2024 11:45 ; Category: Ubuntu. Added: Apr 25, 2024 11:45 ; Size: 5.7 GB ; Tracker mode: Multi / external ; Info hash&nbsp;...",
+      "contentNoFormatting": "Category: Ubuntu. Added: Apr 25, 2024 11:45 ; Category: Ubuntu. Added: Apr 25, 2024 11:45 ; Size: 5.7 GB ; Tracker mode: Multi / external ; Info hash ...",
+      "title": "\u003cb\u003eUbuntu\u003c/b\u003e 24.04 LTS x86 64 Desktop - LinuxTracker",
+      "titleNoFormatting": "Ubuntu 24.04 LTS x86 64 Desktop - LinuxTracker",
+      "formattedUrl": "https://linuxtracker.org/.../2aa4f5a7e209e54b32803d43670971c4c8caaa05/",
+      "unescapedUrl": "https://linuxtracker.org/torrents/2aa4f5a7e209e54b32803d43670971c4c8caaa05/",
+      "url": "https://linuxtracker.org/torrents/2aa4f5a7e209e54b32803d43670971c4c8caaa05/",
+      "visibleUrl": "linuxtracker.org",
+      "richSnippet": {
+        "metatags": {
+          "viewport": "width=device-width, initial-scale=1"
+        }
+      },
+      "breadcrumbUrl": {
+        "host": "linuxtracker.org",
+        "crumbs": [
+          "torrents"
+        ]
+      }
+    },
+    {
+      "clicktrackUrl": "https://www.google.com/url?client=internal-element-cse&cx=000495191132523084442:xfmovb88toi&opi=88066884&q=https://linuxtracker.org/torrents/6c37c8c605728df7edf28aefe5f67916b1d201b8/&sa=U&ved=2ahUKEwjNtfXtvqOYAxUKklYBHQoMG-kQFnoECAQQAg&usg=AOvVaw04SlIMOZRjmW6QPfTK6Kod&fexp=122108196, 122108195",
+      "content": "Aug 12, 2019 \u003cb\u003e...\u003c/b\u003e \u003cb\u003eUbuntu\u003c/b\u003e is a complete desktop Linux operating system, freely available with both community and professional support. ... &quot;\u003cb\u003eUbuntu\u003c/b\u003e&quot; is an ancient&nbsp;...",
+      "contentNoFormatting": "Aug 12, 2019 ... Ubuntu is a complete desktop Linux operating system, freely available with both community and professional support. ... \"Ubuntu\" is an ancient ...",
+      "title": "\u003cb\u003eubuntu\u003c/b\u003e-18.04.3 Official Release Pack - LinuxTracker",
+      "titleNoFormatting": "ubuntu-18.04.3 Official Release Pack - LinuxTracker",
+      "formattedUrl": "https://linuxtracker.org/.../6c37c8c605728df7edf28aefe5f67916b1d201b8/",
+      "unescapedUrl": "https://linuxtracker.org/torrents/6c37c8c605728df7edf28aefe5f67916b1d201b8/",
+      "url": "https://linuxtracker.org/torrents/6c37c8c605728df7edf28aefe5f67916b1d201b8/",
+      "visibleUrl": "linuxtracker.org",
+      "richSnippet": {
+        "metatags": {
+          "viewport": "width=device-width, initial-scale=1"
+        }
+      },
+      "breadcrumbUrl": {
+        "host": "linuxtracker.org",
+        "crumbs": [
+          "torrents"
+        ]
+      }
+    },
+    {
+      "clicktrackUrl": "https://www.google.com/url?client=internal-element-cse&cx=000495191132523084442:xfmovb88toi&opi=88066884&q=https://linuxtracker.org/torrents/d0f23c109d8662a3fe9338f75839af8d57e5d4a9/&sa=U&ved=2ahUKEwjNtfXtvqOYAxUKklYBHQoMG-kQFnoECAUQAg&usg=AOvVaw0SrDrGPv7kq3PpyVGcmZA8&fexp=122108196, 122108195",
+      "content": "May 3, 2018 \u003cb\u003e...\u003c/b\u003e Description. \u003cb\u003eUbuntu\u003c/b\u003e MATE is a stable, easy-to-use operating system with a configurable desktop environment. It is ideal for those who want the&nbsp;...",
+      "contentNoFormatting": "May 3, 2018 ... Description. Ubuntu MATE is a stable, easy-to-use operating system with a configurable desktop environment. It is ideal for those who want the ...",
+      "title": "\u003cb\u003eubuntu\u003c/b\u003e-mate-16.04.2-desktop-armhf-raspberry-pi.img.xz",
+      "titleNoFormatting": "ubuntu-mate-16.04.2-desktop-armhf-raspberry-pi.img.xz",
+      "formattedUrl": "https://linuxtracker.org/.../d0f23c109d8662a3fe9338f75839af8d57e5d4a9/",
+      "unescapedUrl": "https://linuxtracker.org/torrents/d0f23c109d8662a3fe9338f75839af8d57e5d4a9/",
+      "url": "https://linuxtracker.org/torrents/d0f23c109d8662a3fe9338f75839af8d57e5d4a9/",
+      "visibleUrl": "linuxtracker.org",
+      "richSnippet": {
+        "metatags": {
+          "viewport": "width=device-width, initial-scale=1"
+        }
+      },
+      "breadcrumbUrl": {
+        "host": "linuxtracker.org",
+        "crumbs": [
+          "torrents"
+        ]
+      }
+    },
+    {
+      "clicktrackUrl": "https://www.google.com/url?client=internal-element-cse&cx=000495191132523084442:xfmovb88toi&opi=88066884&q=https://linuxtracker.org/%3Fpage%3Dtorrent-details%26id%3D722ef25a7ec01ea36f9a2cad5441fb02731dd07e&sa=U&ved=2ahUKEwjNtfXtvqOYAxUKklYBHQoMG-kQFnoECAcQAQ&usg=AOvVaw3vpAB7W3kLl9hYsehDkD4H&fexp=122108196, 122108195",
+      "content": "\u003cb\u003eUbuntu\u003c/b\u003e is a complete desktop Linux operating system, freely available with both community and professional support. The \u003cb\u003eUbuntu\u003c/b\u003e community is… \u003cb\u003eUbuntu\u003c/b\u003e · 6.2 GB ↑&nbsp;...",
+      "contentNoFormatting": "Ubuntu is a complete desktop Linux operating system, freely available with both community and professional support. The Ubuntu community is… Ubuntu · 6.2 GB ↑ ...",
+      "title": "Torrents - LinuxTracker",
+      "titleNoFormatting": "Torrents - LinuxTracker",
+      "formattedUrl": "https://linuxtracker.org/?page=torrent-details&amp;id...",
+      "unescapedUrl": "https://linuxtracker.org/?page=torrent-details&id=722ef25a7ec01ea36f9a2cad5441fb02731dd07e",
+      "url": "https://linuxtracker.org/%3Fpage%3Dtorrent-details%26id%3D722ef25a7ec01ea36f9a2cad5441fb02731dd07e",
+      "visibleUrl": "linuxtracker.org",
+      "richSnippet": {
+        "metatags": {
+          "viewport": "width=device-width, initial-scale=1"
+        }
+      },
+      "breadcrumbUrl": {
+        "host": "linuxtracker.org",
+        "crumbs": [
+          "..."
+        ]
+      }
+    }
+  ],
+  "findMoreOnGoogle": {
+    "url": "https://www.google.com/search?client=ms-google-coop&q=ubuntu&cx=000495191132523084442:xfmovb88toi"
+  }
+});

@@ -1,0 +1,178 @@
+{
+  "ubuntu-p1": {
+    "url": "https://toorgle.com/search/?q=ubuntu&page=1",
+    "links": [
+      "https://www1.thepiratebay3.to/torrent/7212232/Ubuntu_11_04_x32",
+      "https://www1.thepiratebay3.to/torrent/6350736/Ubuntu_11_04_(Final)",
+      "https://www1.thepiratebay3.to/torrent/33551681/Ubuntu_Xenial_for_Linux_on_Dex",
+      "https://www1.thepiratebay3.to/torrent/8662367/Packet_Tracer_6_0_1_Stable(Windows_Linux_Ubuntu)",
+      "https://www1.thepiratebay3.to/torrent/7628268/Ubuntu_12_04_LTS_i386_iso",
+      "https://www1.thepiratebay3.to/torrent/5831006/Ubuntu_server_x64_10_04_Iso",
+      "https://www1.thepiratebay3.to/torrent/5569456/O2_Joggler_Ubuntu_9_1_image",
+      "https://www1.thepiratebay3.to/torrent/16087991/Nessus_Professional_(Ubuntu_9_10)",
+      "https://www1.thepiratebay3.to/torrent/16087994/Nessus_Professional_(Ubuntu_11_10)",
+      "https://www1.thepiratebay3.to/torrent/7606578/Ubuntu_Server_UTN_SO_v3"
+    ],
+    "details": [
+      [
+        200,
+        16867
+      ],
+      [
+        200,
+        16362
+      ],
+      [
+        200,
+        17078
+      ],
+      [
+        200,
+        16879
+      ],
+      [
+        200,
+        16236
+      ],
+      [
+        200,
+        16543
+      ],
+      [
+        200,
+        17631
+      ],
+      [
+        200,
+        16809
+      ],
+      [
+        200,
+        16818
+      ],
+      [
+        200,
+        16273
+      ]
+    ]
+  },
+  "ubuntu-p2": {
+    "url": "https://toorgle.com/search/?q=ubuntu&page=2",
+    "links": [
+      "https://www1.thepiratebay3.to/torrent/7424629/Ubuntu_12_04_Desktop_Edition(x86_32_Bit_Systems)_atik0786",
+      "https://www1.thepiratebay3.to/torrent/7085197/Ubuntu_Studio_11_10_Alternate_32_bit",
+      "https://www1.thepiratebay3.to/torrent/7079070/Ubuntu_12_04_Beta_1_Server_64_bit",
+      "https://www1.thepiratebay3.to/torrent/6694203/Ubuntu_64bit_(10_04_03)",
+      "https://www1.thepiratebay3.to/torrent/6575820/Ubuntu_11_04_Server_64_Bit",
+      "https://www1.thepiratebay3.to/torrent/5369184/Ubuntu_10_4_(Alpha_1_version)_5251747_TPB",
+      "https://www1.thepiratebay3.to/torrent/5241838/Ubuntu_8",
+      "https://www1.thepiratebay3.to/torrent/30646005/Linux_Ubuntu_18_04_02",
+      "https://www1.thepiratebay3.to/torrent/10674614/Ubuntu_Studio_14_04_1_32_bit",
+      "https://www1.thepiratebay3.to/torrent/9901054/Ubuntu_12_04_4_LTS_32_and_64_bit_Editions"
+    ],
+    "details": [
+      [
+        200,
+        17574
+      ],
+      [
+        200,
+        16862
+      ],
+      [
+        200,
+        16760
+      ],
+      [
+        200,
+        16490
+      ],
+      [
+        200,
+        16274
+      ],
+      [
+        200,
+        16560
+      ],
+      [
+        200,
+        16101
+      ],
+      [
+        200,
+        16613
+      ],
+      [
+        200,
+        16956
+      ],
+      [
+        200,
+        17378
+      ]
+    ]
+  },
+  "debian-p1": {
+    "url": "https://toorgle.com/search/?q=debian&page=1",
+    "links": [
+      "https://www1.thepiratebay3.to/torrent/11608925/Debian_7_7_0_XFCE_amd64_(CD)",
+      "https://www1.thepiratebay3.to/torrent/12018295/Debian_Testing_amd64_xfce",
+      "https://www1.thepiratebay3.to/torrent/13576039/Debian_Jessie_Raspbian_2016_02_img192",
+      "https://www1.thepiratebay3.to/torrent/10605619/debian_7_6_0_vers_o_mais_recente_iso",
+      "https://www1.thepiratebay3.to/torrent/7727422/GCC_4_7_0_built_for_Debian_Squeeze_x86_64_(binary_tarball)",
+      "https://www1.thepiratebay3.to/torrent/6576129/Debian_6_0_2_1_64_Bit",
+      "https://www1.thepiratebay3.to/torrent/15235970/Retroshare06_July_2016_Debian_Builds",
+      "https://www1.thepiratebay3.to/torrent/9839882/Linux_Mint_Debian_Edition_201403_(Mate)",
+      "https://www1.thepiratebay3.to/torrent/8611071/Linux_Mint_Debian_201303_Cinnamon_32_bit",
+      "https://www1.thepiratebay3.to/torrent/50818191/MakuluLinux_Shift_2021_Debian_ISO"
+    ],
+    "details": [
+      [
+        200,
+        16726
+      ],
+      [
+        200,
+        16408
+      ],
+      [
+        200,
+        16645
+      ],
+      [
+        200,
+        16563
+      ],
+      [
+        200,
+        16705
+      ],
+      [
+        200,
+        16417
+      ],
+      [
+        200,
+        18157
+      ],
+      [
+        200,
+        17541
+      ],
+      [
+        200,
+        17941
+      ],
+      [
+        200,
+        25019
+      ]
+    ]
+  },
+  "empty": {
+    "url": "https://toorgle.com/search/?q=zzzqqqnone&page=1",
+    "links": [],
+    "details": []
+  }
+}

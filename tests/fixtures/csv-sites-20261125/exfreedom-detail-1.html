@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="[x86] Ubuntu 12.04 Classic Remix | [Ex]Freedomist.com">
+
+	<link rel="stylesheet" href="/css/mvp.css">
+	<link rel="icon" href="/images/favicon.ico" type="image/x-icon">
+	<script type="text/javascript" src="/js/local.js"></script>
+	<style>
+		#header {
+			text-align: center;
+		}
+
+		#config-img {
+			height: 500px;
+		}
+
+		#footer {
+			text-align: center;
+			border-top: solid black 2px;
+			margin-top: 3em;
+			margin-bottom: 1em;
+		}
+
+		#status {
+			position: absolute;
+			right: 0;
+			top: 2em;
+		}
+
+		.code {
+			background-color: rgba(0, 0, 0, 0.1);
+			border-radius: 5px;
+		}
+
+		body {
+			max-width: 50em;
+			margin: auto;
+		}
+
+		.toast {
+			background-color: #e6ffec;
+			color: #006618;
+			border-radius: 5px;
+			padding: 1rem 2rem;
+			margin: 0.5rem;
+		}
+	</style>
+	<script>
+		function copy(that) {
+			const container_t = document.getElementById("container-notify");
+			const notif_t = document.createElement("div");
+			notif_t.classList.add("toast");
+			notif_t.innerText = "Text has been copied";
+			container_t.appendChild(notif_t);
+			setTimeout(() => {
+				notif_t.remove();
+			}, 3000);
+
+			var inp = document.createElement('input');
+			document.body.appendChild(inp)
+			inp.value = that.textContent
+			inp.select();
+			document.execCommand('copy', false);
+			inp.remove();
+		}
+	</script>
+	<title>[x86] Ubuntu 12.04 Classic Remix | [Ex]Freedomist.com</title>
+</head>
+
+<body>
+	<div id="header">
+		<section>
+			<a href="/"><img src="/images/tmp/downloader_logoc.jpg" width="42%"
+					alt="Lowload Search Engines logo"></a>
+		</section>
+	</div>
+	<div id="body" style="margin-bottom: 15%;">
+		<small>по запросу <code>ubuntu</code></small>
+		<h2>[rutracker] [x86] Ubuntu 12.04 Classic Remix</h2>
+		<br>
+		<section>
+			<p><b>Категория:</b>
+				Операционные системы (Linux, Unix)
+				
+				&nbsp;|&nbsp;✅ (проверено)
+				</p>
+			<p><b>INFOHASH</b>: <code onclick="copy(this)" id="infohash">C723C1DFFC6BEE1553CD209695D74DFEF65D3436</code></p>
+			<p><b>1.09 GB</b>
+				| <span style="color: green;" title="seeders">
+					5
+				</span>
+				/ <span style="color: red;" title="leechers">0</span></p>
+			<p>
+				<b><a href="https://download.exfreedomist.com/files/C723C1DFFC6BEE1553CD209695D74DFEF65D3436" target="_blank">Список файлов</a></b>
+				| <a href="https://download.exfreedomist.com/r/RLOKSRUFCFNTU7W3YMWUJVJQGM">Открыть
+					<b>magnet</b></a>
+			</p>
+			<p>
+			<pre><code onclick="copy(this)" id="magnet-link">magnet:?xt=urn:btih:C723C1DFFC6BEE1553CD209695D74DFEF65D3436&tr=http%3A%2F%2Fbt2.t-ru.org%2Fann%3Fmagnet</code></pre>
+			</p>
+			<p align="center">
+				<small>↑ кликните на ссылку, чтобы скопировать ↑</small>
+			</p>
+			<div id="container-notify"></div>
+		</section>
+	</div>
+	<div id="footer">
+		<section>
+			<p align="center">
+				<a href="https://exfreedomist.com/a/about">О проекте</a>
+				| <i><a href="https://t.me/freedomist_news">Telegram</a></i>
+				| <a href="https://exfreedomist.com/a/donate" target="_blank">❤️ Поддержать </a>
+			</p>
+		</section>
+		<section>
+			<a href="https://exfreedomist.com/"><img src="/images/tmp/exfreedomist-com.png" width="30%"
+					alt="Lowload Search Engines logo"></a>
+		</section>
+	</div>
+</body>
+
+</html>

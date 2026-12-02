@@ -1,0 +1,1082 @@
+
+
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        
+        <meta name="description" content="Web de la Biblioteca Digital del Proyecto Scriptorium. Más libros, más libres" />
+        <meta name="keywords" content="Epublibre, EPL, libros, libres, EPUB, biblioteca, Scriptorium" />
+		<meta name="author" content="Epublibre" />
+		<title>epublibre - catálogo</title>
+        <meta name="robots" content="noindex, nofollow"/><meta name="googlebot" content="noindex, nofollow"/>        
+		<link rel="shortcut icon" href="https://epublibre.org/img/favicon2.ico">
+        <link rel="stylesheet" href="https://epublibre.org/css/bootstrap.css">
+		
+		<link href="https://epublibre.org/css/jquery.rating.css" rel="stylesheet">
+		<link rel="stylesheet" href="https://epublibre.org/css/base.css">
+        <link rel="stylesheet" href="https://epublibre.org/css/sprites.css">
+        <script src="https://epublibre.org/js/jquery-1.7.2.min.js"></script>
+		<script src="https://epublibre.org/js/bootstrap.js"></script>
+        
+		<script type="text/javascript">
+		
+		function loadjscssfile(filename, filetype){
+			if (filetype=="js"){ 
+				var fileref=document.createElement('script');
+				fileref.setAttribute("type","text/javascript");
+				fileref.setAttribute("src", filename);
+			}
+			else if (filetype=="css"){
+				var fileref=document.createElement("link");
+				fileref.setAttribute("rel", "stylesheet");
+				fileref.setAttribute("type", "text/css");
+				fileref.setAttribute("href", filename);
+			}
+			if (typeof fileref!="undefined")
+				document.getElementsByTagName("head")[0].appendChild(fileref);
+		}
+		
+		
+		if (document.all && document.documentMode) {
+			loadjscssfile("https://epublibre.org/css/ie.css", "css");
+		}
+		</script>
+    </head>
+
+    <body>
+		
+		<div class="container">
+			
+			
+			
+<div class="row">
+	<div class="span12">
+		<div class="ali_derecha pad_t negrita">
+			<a href="https://www.ePublibre.org/acceso/solicitar" class="no_subrayar"><i class="icon-star icon-white"></i> solicitud de acceso</a>&nbsp; &nbsp; &nbsp;<a href="https://www.ePublibre.org/acceso/login" class="no_subrayar" id="acceder"><i class="icon-user icon-white"></i> acceder</a>		</div>
+	</div>
+</div>
+<script type="text/javascript">
+//	var elemento = document.getElementById('dot').target='_self';
+//	elemento.target='_self';
+	function goIn() {
+		window.open('inicio/index','_self');
+	}	
+</script>
+
+
+    <style>
+        marquee {
+			color: white;
+            font-family: "Tahoma";
+            font-size: 1.5em;
+			text-shadow: -1px -1px #000, 1px 1px #000, -1px 1px #000, 1px -1px #000, ;
+			-webkit-text-fill-color: white;
+			-webkit-text-stroke: 1px black;
+        }
+    </style>
+
+
+
+
+
+<div class="row">
+
+	
+	<div class="span2" style="position:relative;">
+        <a href="https://epublibre.org/inicio/index"><img class="sprite logo" src="https://epublibre.org/img/vacio.png" alt="epublibre" align="top"/></a>	</div>
+	<div class="span2 txt_pequena txt_blanco pad_t_15">
+		más libros, más libres
+	</div>
+	
+	
+	
+	<div class="span6">
+	<div class="menu ali_derecha">
+		<a href="https://epublibre.org/catalogo/novedades">novedades</a>&nbsp;&nbsp;<a href="https://epublibre.org/catalogo/index">catálogo</a>&nbsp;&nbsp;<a href="https://epublibre.org/catalogo_col/index">colecciones</a>&nbsp;&nbsp;<a href="https://epublibre.org/directorio/index">directorio</a>&nbsp;&nbsp;<a href="https://epublibre.org/manual/index">manuales</a>&nbsp;&nbsp;	</div>
+</div>	
+	
+    
+    <div class="span2 margen_b_5">
+        <div class="pad_t">
+            <form action="https://epublibre.org/catalogo/index" method="post" accept-charset="utf-8"><div style="display:none">
+<input type="hidden" name="csrf_test_name" value="524330539d9dba70548ce44731cbbaff" />
+</div>            <div class="input-append">
+                <input class="input-small busca_inverse" id="bus" name="bus" type="text" placeholder="título, autor, colección" autocomplete="off" onblur="javascript:cambiar2();" onfocus="javascript:cambiar();"/>
+                <button id="buscador_btn" class="btn btn-small btn-inverse" type="submit"  onblur="javascript:cambiar2();" onfocus="javascript:cambiar();"><i id="buscador_icon" class="icon-search icon-white"></i></button>
+            </div>
+            </form>        </div>
+    </div>
+    
+	
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script type="text/javascript">
+	function cambiar() {
+		document.getElementById('buscador_btn').className = 'btn btn-small btn-primary';
+		document.getElementById('buscador_icon').className = 'icon-search';
+	}
+	function cambiar2() {
+		document.getElementById('buscador_btn').className = 'btn btn-small btn-inverse';
+		document.getElementById('buscador_icon').className = 'icon-search icon-white';
+	}
+</script>
+
+			
+			
+			
+			<style>
+.nombre-portada-autores-cat{position: absolute;bottom: -2px;left: -2px;width: 71px;font-size: 0.7em;color: white;z-index: 1;background-color: rgba(0,0,0,0.4);overflow: hidden;line-height: 1.2em;padding: 2px;}
+</style>
+
+
+
+<div class="well_black pad_bus">
+	<div class="row">
+	
+		
+		<div class="span3" style="width:175px;">
+			<div class="input-append">
+				<input class="busca_inverse" style="width:150px;" value="Tolkien" id="searchinput" name="searchinput" data-provide="typeahead" type="text" autocomplete="off" placeholder="título, autor, colección" onblur="javascript:cambiarB2();" onfocus="javascript:cambiarB();"/>
+				<button id="searchbtn" class="btn btn-small btn-inverse" type="submit"  onblur="javascript:cambiarB2();" onfocus="javascript:cambiarB();"><i id="searchicon" class="icon-search icon-white"></i></button>
+			</div>
+		</div>
+		
+		
+		
+		<div class="span3" style="width:190px;">
+			<input type="hidden" id="txt_orden" value="nuevo">
+			<div class="btn-group">
+				<button id="or_titulo" class="btn btn-small btn-inverse" style="width:180px;">
+					                                        					                                        					                    orden: recientes en la web                    				</button>
+				<button class="btn btn-small btn-inverse dropdown-toggle" data-toggle="dropdown">
+					<span class="caret"></span>
+				</button>
+				<ul id="orden" class="dropdown-menu" style="width:180px;">
+					<li><a id="or_alfabetico" href="alfabetico">alfabéticamente</a></li>
+                                            <li><a id="or_agradecido" href="agradecido">más agradecidos</a></li>
+                        <li><a id="or_descargado" href="descargado">más descargados</a></li>
+                        <li><a id="or_leido" href="leido">más leídos</a></li>
+                        <li><a id="or_valorado" href="valorado">mejor valorados</a></li>
+                                        <li><a id="or_paginas" href="paginas">número de páginas</a></li>
+					<li><a id="or_publicado" href="publicado">recientes en el mercado</a></li>
+                    <li><a class="disabled-link" id="or_nuevo" href="nuevo">recientes en la web</a></li>
+                    <li><a id="or_coleccion" href="coleccion">según colecciones</a></li>
+				</ul>
+			</div>
+		</div>
+		
+		
+		
+		<div class="span2">
+			<input type="hidden" id="txt_filtro" value="todos">
+			<div class="btn-group">
+				<button id="fi_titulo" class="btn btn-small btn-inverse" style="width:130px;">
+					tipo: todos															                    									</button>
+				<button class="btn btn-small btn-inverse dropdown-toggle" data-toggle="dropdown">
+					<span class="caret"></span>
+				</button>
+				<ul id="filtro" class="dropdown-menu" style="width:130px;">
+					<li><a class="disabled-link" id="fi_1" href="todos">todos</a></li>
+					<li><a id="fi_3" href="disponibles">disponibles</a></li>
+					<li><a id="fi_4" href="novedades">novedades</a></li>
+					<li><a id="fi_5" href="actualizados">actualizados</a></li>
+                    <li><a id="fi_6" href="verificados">verificados</a></li>
+					<li><a id="fi_7" href="proximamente">próximamente</a></li>
+				</ul>
+			</div>
+		</div>
+		
+        
+        
+		<div class="span2" style="width:160px;">
+			<input type="hidden" id="txt_filtro2" value="sin">
+			<div class="btn-group">
+				<button id="fi_titulo2" class="btn btn-small btn-inverse" style="width:150px;">
+					filtro: sin filtro                                                                                                                        										                    				</button>
+				<button class="btn btn-small btn-inverse dropdown-toggle" data-toggle="dropdown">
+					<span class="caret"></span>
+				</button>
+				<ul id="filtro2" class="dropdown-menu" style="width:150px;">
+					<li><a class="disabled-link" id="f2_sin" href="sin">sin filtro</a></li>
+                    <li><a id="f2_idiomas" href="idiomas">aprendizaje idiomas</a></li>
+                    <li><a id="f2_amigos" href="amigos">autores amigos</a></li>
+                    <li><a id="f2_lectura" href="lectura">club de lectura</a></li>
+                    <li><a id="f2_descatalogado" href="descatalogado">descatalogados</a></li>
+                    <li><a id="f2_anotada" href="anotada">edición anotada</a></li>
+                    <li><a id="f2_ocr" href="ocr">OCR de epublibre</a></li>
+                    <li><a id="f2_recopilacion" href="recopilacion">recopilaciones</a></li>
+                    <li><a id="f2_traduccion" href="traduccion">traducción no oficial</a></li>
+                    <li><a id="f2_ilustrada" href="ilustrada">versión ilustrada</a></li>
+				</ul>
+			</div>
+		</div>
+		
+        
+        
+		<div class="span2">
+			<input type="hidden" id="txt_filtro_idioma" value="todos">
+			<div class="btn-group">
+				<button id="fi_titulo_idioma" class="btn btn-small btn-inverse" style="width:130px;">
+					idioma: todos				</button>
+				<button class="btn btn-small btn-inverse dropdown-toggle" data-toggle="dropdown">
+					<span class="caret"></span>
+				</button>
+				<ul id="filtro_idioma" class="dropdown-menu" style="width:130px;">
+					<li><a class="disabled-link" id="fid_todos" href="todos">todos</a></li>
+                    <li><a id="fid_1" href="1">español</a></li><li><a id="fid_2" href="2">catalán</a></li><li><a id="fid_3" href="3">euskera</a></li><li><a id="fid_4" href="4">gallego</a></li><li><a id="fid_5" href="5">inglés</a></li><li><a id="fid_6" href="6">francés</a></li><li><a id="fid_7" href="7">alemán</a></li><li><a id="fid_8" href="8">sueco</a></li><li><a id="fid_9" href="9">mandarín</a></li><li><a id="fid_10" href="10">italiano</a></li><li><a id="fid_11" href="11">portugués</a></li><li><a id="fid_12" href="12">esperanto</a></li>				</ul>
+			</div>
+		</div>
+		
+		
+		
+		<div class="pull-right">
+			<span id="loading"></span>
+		</div>
+		
+		
+	</div>
+</div>
+
+
+<div class="pull-right txt_pequena txt_blanco" style="margin-top:-20px;">
+    Filtrar por <a href="https://epublibre.org/directorio/index/generos">géneros</a>
+</div>
+
+
+
+<div class="row pad_l_20" id="contenido_autores" style="margin-right:0px;">
+            <div style="margin-bottom:20px;">
+            <div class="row margen_b_10">
+                <div class="span12 aviso">
+                    Se han encontrado 3 autores                </div>
+            </div>
+                            
+                <div class="span2 ali_centro txt_blanco lista-cat">
+                    <a id="stk" href="https://epublibre.org/autor/index/7616" class="negrita popover-autor" rel="popover" title="Baillie Tolkien" data-content='<div class="ali_centro txt_pequena">Editora</div>'>
+                        <div id="catalog_aut" class="catalog-aut borde-catalogo">
+                            <div class="texto-portada texto-autor">
+                                <h3>Baillie Tolkien</h3>
+                            </div>
+                            <div class="portada-autores-cat">
+                                <img id="catalog_aut" src="https://images.epublibre.org/autores/7616.jpg" alt="" height="100" width="67"/>
+								<div class="nombre-portada-autores-cat">Baillie Tolkien</div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                
+                            
+                <div class="span2 ali_centro txt_blanco lista-cat">
+                    <a id="stk" href="https://epublibre.org/autor/index/2627" class="negrita popover-autor" rel="popover" title="Christopher Tolkien" data-content='<div class="ali_centro txt_pequena">Comentarista</div>'>
+                        <div id="catalog_aut" class="catalog-aut borde-catalogo">
+                            <div class="texto-portada texto-autor">
+                                <h3>Christopher Tolkien</h3>
+                            </div>
+                            <div class="portada-autores-cat">
+                                <img id="catalog_aut" src="https://images.epublibre.org/autores/2627.jpg" alt="" height="100" width="67"/>
+								<div class="nombre-portada-autores-cat">Christopher Tolkien</div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                
+                            
+                <div class="span2 ali_centro txt_blanco lista-cat">
+                    <a id="stk" href="https://epublibre.org/autor/index/379" class="negrita popover-autor" rel="popover" title="J. R. R. Tolkien" data-content='<div class="ali_centro txt_pequena">Escritor</div>'>
+                        <div id="catalog_aut" class="catalog-aut borde-catalogo">
+                            <div class="texto-portada texto-autor">
+                                <h3>J. R. R. Tolkien</h3>
+                            </div>
+                            <div class="portada-autores-cat">
+                                <img id="catalog_aut" src="https://images.epublibre.org/autores/379.jpg" alt="" height="100" width="67"/>
+								<div class="nombre-portada-autores-cat">J. R. R. Tolkien</div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                
+                        <div style="clear:both;"></div>
+        </div>
+    </div>
+
+
+<div class="row pad_l_20" id="contenido" style="margin-right:0px;">
+            <div style="margin-bottom:20px;">
+            
+            <div class="row">
+                <div class="span12 aviso">
+                    Se han encontrado 41 libros en la web                </div>
+            </div>
+            
+            <div class="row">
+                                    
+                    <div class="span2 pad_t_20 ali_centro txt_blanco" style="height:201px;width:138px">
+                        <div class="borde-catalogo portada-catalogo txt_pequena">
+                            <a id="stk" href="https://epublibre.org/libro/detalle/16651" class="negrita popover-libro" rel="popover" title="Tolkien: Atlas de la Tierra Media" data-content='<div class="txt_pequena"><div class="pull-right sprite idioma_1"></div><img class="sprite user_silhouette" src="https://epublibre.org/img/vacio.png" /> Karen Wynn Fonstad<br/><div class="row-fluid"><div class="span3"><img class="sprite icon-revision" src="https://epublibre.org/img/vacio.png" /> 1.1</div><div class="span3"><img class="sprite icon-paginas" src="https://epublibre.org/img/vacio.png" /> 274</div><div class="pull-left pop-puntuacion"><img class="sprite icon-star" src="https://epublibre.org/img/vacio.png" /> 9 (17)</div><div class="pull-left"><img class="sprite icon-thumb-up" src="https://epublibre.org/img/vacio.png" /> 166</div></div>'>
+                                <div class="texto-portada">
+                                    <h2>Karen Wynn Fonstad<br></h2>
+                                    <h1>Tolkien: Atlas de la Tierra Media</h1>
+                                </div>
+                                <div class="portada-catalogo">
+                                    <img id="catalog" src="https://images.epublibre.org/libros/16651.jpg" alt="" height="201" width="132"/>
+                                </div>
+                                <div class="etiqueta6"><img class="sprite estado-2" src="https://epublibre.org/img/vacio.png"/></div>
+                            </a>
+                        </div>
+                    </div>
+                    
+                                    
+                    <div class="span2 pad_t_20 ali_centro txt_blanco" style="height:201px;width:138px">
+                        <div class="borde-catalogo portada-catalogo txt_pequena">
+                            <a id="stk" href="https://epublibre.org/libro/detalle/15917" class="negrita popover-libro" rel="popover" title="Tolkien: Enciclopedia ilustrada" data-content='<div class="txt_pequena"><div class="pull-right sprite idioma_1"></div><img class="sprite user_silhouette" src="https://epublibre.org/img/vacio.png" /> David Day<br/><div class="row-fluid"><div class="span3"><img class="sprite icon-revision" src="https://epublibre.org/img/vacio.png" /> 1.1</div><div class="span3"><img class="sprite icon-paginas" src="https://epublibre.org/img/vacio.png" /> 253</div><div class="pull-left pop-puntuacion"><img class="sprite icon-star" src="https://epublibre.org/img/vacio.png" /> 9 (22)</div><div class="pull-left"><img class="sprite icon-thumb-up" src="https://epublibre.org/img/vacio.png" /> 220</div></div>'>
+                                <div class="texto-portada">
+                                    <h2>David Day<br></h2>
+                                    <h1>Tolkien: Enciclopedia ilustrada</h1>
+                                </div>
+                                <div class="portada-catalogo">
+                                    <img id="catalog" src="https://images.epublibre.org/libros/15917.jpg" alt="" height="201" width="132"/>
+                                </div>
+                                <div class="etiqueta6"><img class="sprite estado-2" src="https://epublibre.org/img/vacio.png"/></div>
+                            </a>
+                        </div>
+                    </div>
+                    
+                                    
+                    <div class="span2 pad_t_20 ali_centro txt_blanco" style="height:201px;width:138px">
+                        <div class="borde-catalogo portada-catalogo txt_pequena">
+                            <a id="stk" href="https://epublibre.org/libro/detalle/16095" class="negrita popover-libro" rel="popover" title="El Anillo de Tolkien" data-content='<div class="txt_pequena"><div class="pull-right sprite idioma_1"></div><img class="sprite user_silhouette" src="https://epublibre.org/img/vacio.png" /> David Day<br/><div class="row-fluid"><div class="span3"><img class="sprite icon-revision" src="https://epublibre.org/img/vacio.png" /> 1.3</div><div class="span3"><img class="sprite icon-paginas" src="https://epublibre.org/img/vacio.png" /> 173</div><div class="pull-left pop-puntuacion"><img class="sprite icon-star" src="https://epublibre.org/img/vacio.png" /> 9 (9)</div><div class="pull-left"><img class="sprite icon-thumb-up" src="https://epublibre.org/img/vacio.png" /> 139</div></div>'>
+                                <div class="texto-portada">
+                                    <h2>David Day<br></h2>
+                                    <h1>El Anillo de Tolkien</h1>
+                                </div>
+                                <div class="portada-catalogo">
+                                    <img id="catalog" src="https://images.epublibre.org/libros/16095.jpg" alt="" height="201" width="132"/>
+                                </div>
+                                <div class="etiqueta6"><img class="sprite estado-3" src="https://epublibre.org/img/vacio.png"/></div>
+                            </a>
+                        </div>
+                    </div>
+                    
+                                    
+                    <div class="span2 pad_t_20 ali_centro txt_blanco" style="height:201px;width:138px">
+                        <div class="borde-catalogo portada-catalogo txt_pequena">
+                            <a id="stk" href="https://epublibre.org/libro/detalle/31130" class="negrita popover-libro" rel="popover" title="Tolkien y la Gran Guerra. El origen de la Tierra Media" data-content='<div class="txt_pequena"><div class="pull-right sprite idioma_1"></div><img class="sprite user_silhouette" src="https://epublibre.org/img/vacio.png" /> John Garth<br/><div class="row-fluid"><div class="span3"><img class="sprite icon-revision" src="https://epublibre.org/img/vacio.png" /> 1.3</div><div class="span3"><img class="sprite icon-paginas" src="https://epublibre.org/img/vacio.png" /> 406</div><div class="pull-left pop-puntuacion"><img class="sprite icon-star" src="https://epublibre.org/img/vacio.png" /> 9 (12)</div><div class="pull-left"><img class="sprite icon-thumb-up" src="https://epublibre.org/img/vacio.png" /> 154</div></div>'>
+                                <div class="texto-portada">
+                                    <h2>John Garth<br></h2>
+                                    <h1>Tolkien y la Gran Guerra. El origen de la Tierra Media</h1>
+                                </div>
+                                <div class="portada-catalogo">
+                                    <img id="catalog" src="https://images.epublibre.org/libros/31130.jpg" alt="" height="201" width="132"/>
+                                </div>
+                                <div class="etiqueta6"><img class="sprite estado-2" src="https://epublibre.org/img/vacio.png"/></div>
+                            </a>
+                        </div>
+                    </div>
+                    
+                                    
+                    <div class="span2 pad_t_20 ali_centro txt_blanco" style="height:201px;width:138px">
+                        <div class="borde-catalogo portada-catalogo txt_pequena">
+                            <a id="stk" href="https://epublibre.org/libro/detalle/31129" class="negrita popover-libro" rel="popover" title="J. R. R. Tolkien. Mitopoeia y mitología, reflexiones bajo la luz refractada" data-content='<div class="txt_pequena"><div class="pull-right sprite idioma_1"></div><img class="sprite user_silhouette" src="https://epublibre.org/img/vacio.png" /> Eduardo Segura Fernández<br/><div class="row-fluid"><div class="span3"><img class="sprite icon-revision" src="https://epublibre.org/img/vacio.png" /> 1.1</div><div class="span3"><img class="sprite icon-paginas" src="https://epublibre.org/img/vacio.png" /> 220</div><div class="pull-left pop-puntuacion"><img class="sprite icon-star" src="https://epublibre.org/img/vacio.png" /> 10 (4)</div><div class="pull-left"><img class="sprite icon-thumb-up" src="https://epublibre.org/img/vacio.png" /> 112</div></div>'>
+                                <div class="texto-portada">
+                                    <h2>Eduardo Segura Fernández<br></h2>
+                                    <h1>J. R. R. Tolkien. Mitopoeia y mitología, reflexiones bajo la luz refractada</h1>
+                                </div>
+                                <div class="portada-catalogo">
+                                    <img id="catalog" src="https://images.epublibre.org/libros/31129.jpg" alt="" height="201" width="132"/>
+                                </div>
+                                <div class="etiqueta6"><img class="sprite estado-2" src="https://epublibre.org/img/vacio.png"/></div>
+                            </a>
+                        </div>
+                    </div>
+                    
+                                    
+                    <div class="span2 pad_t_20 ali_centro txt_blanco" style="height:201px;width:138px">
+                        <div class="borde-catalogo portada-catalogo txt_pequena">
+                            <a id="stk" href="https://epublibre.org/libro/detalle/31646" class="negrita popover-libro" rel="popover" title="Tolkien. El autor y su obra" data-content='<div class="txt_pequena"><div class="pull-right sprite idioma_1"></div><img class="sprite user_silhouette" src="https://epublibre.org/img/vacio.png" /> Julio César Santoyo<br/><div class="row-fluid"><div class="span3"><img class="sprite icon-revision" src="https://epublibre.org/img/vacio.png" /> 1.1</div><div class="span3"><img class="sprite icon-paginas" src="https://epublibre.org/img/vacio.png" /> 125</div><div class="pull-left pop-puntuacion"><img class="sprite icon-star" src="https://epublibre.org/img/vacio.png" /> 10 (7)</div><div class="pull-left"><img class="sprite icon-thumb-up" src="https://epublibre.org/img/vacio.png" /> 108</div></div>'>
+                                <div class="texto-portada">
+                                    <h2>Julio César Santoyo<br></h2>
+                                    <h1>Tolkien. El autor y su obra</h1>
+                                </div>
+                                <div class="portada-catalogo">
+                                    <img id="catalog" src="https://images.epublibre.org/libros/31646.jpg" alt="" height="201" width="132"/>
+                                </div>
+                                <div class="etiqueta6"><img class="sprite estado-2" src="https://epublibre.org/img/vacio.png"/></div>
+                            </a>
+                        </div>
+                    </div>
+                    
+                                    
+                    <div class="span2 pad_t_20 ali_centro txt_blanco" style="height:201px;width:138px">
+                        <div class="borde-catalogo portada-catalogo txt_pequena">
+                            <a id="stk" href="https://epublibre.org/libro/detalle/32008" class="negrita popover-libro" rel="popover" title="Greg y Tim Hildebrandt. La Era Tolkien" data-content='<div class="txt_pequena"><div class="pull-right sprite idioma_1"></div><img class="sprite user_silhouette" src="https://epublibre.org/img/vacio.png" /> Gregory Hildebrandt Jr.<br/><div class="row-fluid"><div class="span3"><img class="sprite icon-revision" src="https://epublibre.org/img/vacio.png" /> 1.2</div><div class="span3"><img class="sprite icon-paginas" src="https://epublibre.org/img/vacio.png" /> 133</div><div class="pull-left pop-puntuacion"><img class="sprite icon-star" src="https://epublibre.org/img/vacio.png" /> 9 (6)</div><div class="pull-left"><img class="sprite icon-thumb-up" src="https://epublibre.org/img/vacio.png" /> 98</div></div>'>
+                                <div class="texto-portada">
+                                    <h2>Gregory Hildebrandt Jr.<br></h2>
+                                    <h1>Greg y Tim Hildebrandt. La Era Tolkien</h1>
+                                </div>
+                                <div class="portada-catalogo">
+                                    <img id="catalog" src="https://images.epublibre.org/libros/32008.jpg" alt="" height="201" width="132"/>
+                                </div>
+                                <div class="etiqueta6"><img class="sprite estado-2" src="https://epublibre.org/img/vacio.png"/></div>
+                            </a>
+                        </div>
+                    </div>
+                    
+                                    
+                    <div class="span2 pad_t_20 ali_centro txt_blanco" style="height:201px;width:138px">
+                        <div class="borde-catalogo portada-catalogo txt_pequena">
+                            <a id="stk" href="https://epublibre.org/libro/detalle/31906" class="negrita popover-libro" rel="popover" title="Reinos de Tolkien. Imágenes de la Tierra Media" data-content='<div class="txt_pequena"><div class="pull-right sprite idioma_1"></div><img class="sprite user_silhouette" src="https://epublibre.org/img/vacio.png" /> AA. VV.<br/><div class="row-fluid"><div class="span3"><img class="sprite icon-revision" src="https://epublibre.org/img/vacio.png" /> 1.3</div><div class="span3"><img class="sprite icon-paginas" src="https://epublibre.org/img/vacio.png" /> 95</div><div class="pull-left pop-puntuacion"><img class="sprite icon-star" src="https://epublibre.org/img/vacio.png" /> 8 (14)</div><div class="pull-left"><img class="sprite icon-thumb-up" src="https://epublibre.org/img/vacio.png" /> 157</div></div>'>
+                                <div class="texto-portada">
+                                    <h2>AA. VV.<br></h2>
+                                    <h1>Reinos de Tolkien. Imágenes de la Tierra Media</h1>
+                                </div>
+                                <div class="portada-catalogo">
+                                    <img id="catalog" src="https://images.epublibre.org/libros/31906.jpg" alt="" height="201" width="132"/>
+                                </div>
+                                <div class="etiqueta6"><img class="sprite estado-2" src="https://epublibre.org/img/vacio.png"/></div>
+                            </a>
+                        </div>
+                    </div>
+                    
+                                    
+                    <div class="span2 pad_t_20 ali_centro txt_blanco" style="height:201px;width:138px">
+                        <div class="borde-catalogo portada-catalogo txt_pequena">
+                            <a id="stk" href="https://epublibre.org/libro/detalle/31644" class="negrita popover-libro" rel="popover" title="Tolkien, biografía" data-content='<div class="txt_pequena"><div class="pull-right sprite idioma_1"></div><img class="sprite user_silhouette" src="https://epublibre.org/img/vacio.png" /> Michael White<br/><div class="row-fluid"><div class="span3"><img class="sprite icon-revision" src="https://epublibre.org/img/vacio.png" /> 1.2</div><div class="span3"><img class="sprite icon-paginas" src="https://epublibre.org/img/vacio.png" /> 230</div><div class="pull-left pop-puntuacion"><img class="sprite icon-star" src="https://epublibre.org/img/vacio.png" /> 9 (10)</div><div class="pull-left"><img class="sprite icon-thumb-up" src="https://epublibre.org/img/vacio.png" /> 128</div></div>'>
+                                <div class="texto-portada">
+                                    <h2>Michael White<br></h2>
+                                    <h1>Tolkien, biografía</h1>
+                                </div>
+                                <div class="portada-catalogo">
+                                    <img id="catalog" src="https://images.epublibre.org/libros/31644.jpg" alt="" height="201" width="132"/>
+                                </div>
+                                <div class="etiqueta6"><img class="sprite estado-2" src="https://epublibre.org/img/vacio.png"/></div>
+                            </a>
+                        </div>
+                    </div>
+                    
+                                    
+                    <div class="span2 pad_t_20 ali_centro txt_blanco" style="height:201px;width:138px">
+                        <div class="borde-catalogo portada-catalogo txt_pequena">
+                            <a id="stk" href="https://epublibre.org/libro/detalle/16082" class="negrita popover-libro" rel="popover" title="J. R. R. Tolkien: Una biografía" data-content='<div class="txt_pequena"><div class="pull-right sprite idioma_1"></div><img class="sprite user_silhouette" src="https://epublibre.org/img/vacio.png" /> Humphrey Carpenter<br/><div class="row-fluid"><div class="span3"><img class="sprite icon-revision" src="https://epublibre.org/img/vacio.png" /> 1.4</div><div class="span3"><img class="sprite icon-paginas" src="https://epublibre.org/img/vacio.png" /> 261</div><div class="pull-left pop-puntuacion"><img class="sprite icon-star" src="https://epublibre.org/img/vacio.png" /> 9 (25)</div><div class="pull-left"><img class="sprite icon-thumb-up" src="https://epublibre.org/img/vacio.png" /> 138</div></div>'>
+                                <div class="texto-portada">
+                                    <h2>Humphrey Carpenter<br></h2>
+                                    <h1>J. R. R. Tolkien: Una biografía</h1>
+                                </div>
+                                <div class="portada-catalogo">
+                                    <img id="catalog" src="https://images.epublibre.org/libros/16082.jpg" alt="" height="201" width="132"/>
+                                </div>
+                                <div class="etiqueta6"><img class="sprite estado-2" src="https://epublibre.org/img/vacio.png"/></div>
+                            </a>
+                        </div>
+                    </div>
+                    
+                                    
+                    <div class="span2 pad_t_20 ali_centro txt_blanco" style="height:201px;width:138px">
+                        <div class="borde-catalogo portada-catalogo txt_pequena">
+                            <a id="stk" href="https://epublibre.org/libro/detalle/31131" class="negrita popover-libro" rel="popover" title="J. R. R. Tolkien. Más preguntas en busca de respuesta" data-content='<div class="txt_pequena"><div class="pull-right sprite idioma_1"></div><img class="sprite user_silhouette" src="https://epublibre.org/img/vacio.png" /> Juan Manuel Villa Álvarez<br/><div class="row-fluid"><div class="span3"><img class="sprite icon-revision" src="https://epublibre.org/img/vacio.png" /> 1.1</div><div class="span3"><img class="sprite icon-paginas" src="https://epublibre.org/img/vacio.png" /> 217</div><div class="pull-left pop-puntuacion"><img class="sprite icon-star" src="https://epublibre.org/img/vacio.png" /> 10 (3)</div><div class="pull-left"><img class="sprite icon-thumb-up" src="https://epublibre.org/img/vacio.png" /> 68</div></div>'>
+                                <div class="texto-portada">
+                                    <h2>Juan Manuel Villa Álvarez<br></h2>
+                                    <h1>J. R. R. Tolkien. Más preguntas en busca de respuesta</h1>
+                                </div>
+                                <div class="portada-catalogo">
+                                    <img id="catalog" src="https://images.epublibre.org/libros/31131.jpg" alt="" height="201" width="132"/>
+                                </div>
+                                <div class="etiqueta6"><img class="sprite estado-2" src="https://epublibre.org/img/vacio.png"/></div>
+                            </a>
+                        </div>
+                    </div>
+                    
+                                    
+                    <div class="span2 pad_t_20 ali_centro txt_blanco" style="height:201px;width:138px">
+                        <div class="borde-catalogo portada-catalogo txt_pequena">
+                            <a id="stk" href="https://epublibre.org/libro/detalle/31565" class="negrita popover-libro" rel="popover" title="Homenaje a Tolkien, 19 Relatos Fantasticos Tomo II" data-content='<div class="txt_pequena"><div class="pull-right sprite idioma_1"></div><img class="sprite user_silhouette" src="https://epublibre.org/img/vacio.png" /> AA. VV.<br/><div class="row-fluid"><div class="span3"><img class="sprite icon-revision" src="https://epublibre.org/img/vacio.png" /> 1.0</div><div class="span3"><img class="sprite icon-paginas" src="https://epublibre.org/img/vacio.png" /> 221</div><div class="pull-left pop-puntuacion"><img class="sprite icon-star" src="https://epublibre.org/img/vacio.png" /> 8 (9)</div><div class="pull-left"><img class="sprite icon-thumb-up" src="https://epublibre.org/img/vacio.png" /> 97</div></div>'>
+                                <div class="texto-portada">
+                                    <h2>AA. VV.<br></h2>
+                                    <h1>Homenaje a Tolkien, 19 Relatos Fantasticos Tomo II</h1>
+                                </div>
+                                <div class="portada-catalogo">
+                                    <img id="catalog" src="https://images.epublibre.org/libros/31565.jpg" alt="" height="201" width="132"/>
+                                </div>
+                                <div class="etiqueta6"><img class="sprite estado-2" src="https://epublibre.org/img/vacio.png"/></div>
+                            </a>
+                        </div>
+                    </div>
+                    
+                                    
+                    <div class="span2 pad_t_20 ali_centro txt_blanco" style="height:201px;width:138px">
+                        <div class="borde-catalogo portada-catalogo txt_pequena">
+                            <a id="stk" href="https://epublibre.org/libro/detalle/31564" class="negrita popover-libro" rel="popover" title="Homenaje a Tolkien, 19 Relatos Fantasticos Tomo I" data-content='<div class="txt_pequena"><div class="pull-right sprite idioma_1"></div><img class="sprite user_silhouette" src="https://epublibre.org/img/vacio.png" /> AA. VV.<br/><div class="row-fluid"><div class="span3"><img class="sprite icon-revision" src="https://epublibre.org/img/vacio.png" /> 1.0</div><div class="span3"><img class="sprite icon-paginas" src="https://epublibre.org/img/vacio.png" /> 229</div><div class="pull-left pop-puntuacion"><img class="sprite icon-star" src="https://epublibre.org/img/vacio.png" /> 8 (10)</div><div class="pull-left"><img class="sprite icon-thumb-up" src="https://epublibre.org/img/vacio.png" /> 99</div></div>'>
+                                <div class="texto-portada">
+                                    <h2>AA. VV.<br></h2>
+                                    <h1>Homenaje a Tolkien, 19 Relatos Fantasticos Tomo I</h1>
+                                </div>
+                                <div class="portada-catalogo">
+                                    <img id="catalog" src="https://images.epublibre.org/libros/31564.jpg" alt="" height="201" width="132"/>
+                                </div>
+                                <div class="etiqueta6"><img class="sprite estado-2" src="https://epublibre.org/img/vacio.png"/></div>
+                            </a>
+                        </div>
+                    </div>
+                    
+                                    
+                    <div class="span2 pad_t_20 ali_centro txt_blanco" style="height:201px;width:138px">
+                        <div class="borde-catalogo portada-catalogo txt_pequena">
+                            <a id="stk" href="https://epublibre.org/libro/detalle/31562" class="negrita popover-libro" rel="popover" title="Los Inklings. C. S. Lewis, J. R .R. Tolkien, Charles Williams y sus amigos" data-content='<div class="txt_pequena"><div class="pull-right sprite idioma_1"></div><img class="sprite user_silhouette" src="https://epublibre.org/img/vacio.png" /> Humphrey Carpenter<br/><div class="row-fluid"><div class="span3"><img class="sprite icon-revision" src="https://epublibre.org/img/vacio.png" /> 1.0</div><div class="span3"><img class="sprite icon-paginas" src="https://epublibre.org/img/vacio.png" /> 330</div><div class="pull-left pop-puntuacion"><img class="sprite icon-star" src="https://epublibre.org/img/vacio.png" /> 10 (8)</div><div class="pull-left"><img class="sprite icon-thumb-up" src="https://epublibre.org/img/vacio.png" /> 105</div></div>'>
+                                <div class="texto-portada">
+                                    <h2>Humphrey Carpenter<br></h2>
+                                    <h1>Los Inklings. C. S. Lewis, J. R .R. Tolkien, Charles Williams y sus amigos</h1>
+                                </div>
+                                <div class="portada-catalogo">
+                                    <img id="catalog" src="https://images.epublibre.org/libros/31562.jpg" alt="" height="201" width="132"/>
+                                </div>
+                                <div class="etiqueta6"><img class="sprite estado-2" src="https://epublibre.org/img/vacio.png"/></div>
+                            </a>
+                        </div>
+                    </div>
+                    
+                                    
+                    <div class="span2 pad_t_20 ali_centro txt_blanco" style="height:201px;width:138px">
+                        <div class="borde-catalogo portada-catalogo txt_pequena">
+                            <a id="stk" href="https://epublibre.org/libro/detalle/31645" class="negrita popover-libro" rel="popover" title="J. R. R. Tolkien, arquitecto de la Tierra Media" data-content='<div class="txt_pequena"><div class="pull-right sprite idioma_1"></div><img class="sprite user_silhouette" src="https://epublibre.org/img/vacio.png" /> Daniel Grotta<br/><div class="row-fluid"><div class="span3"><img class="sprite icon-revision" src="https://epublibre.org/img/vacio.png" /> 1.0</div><div class="span3"><img class="sprite icon-paginas" src="https://epublibre.org/img/vacio.png" /> 233</div><div class="pull-left pop-puntuacion"><img class="sprite icon-star" src="https://epublibre.org/img/vacio.png" /> 10 (7)</div><div class="pull-left"><img class="sprite icon-thumb-up" src="https://epublibre.org/img/vacio.png" /> 93</div></div>'>
+                                <div class="texto-portada">
+                                    <h2>Daniel Grotta<br></h2>
+                                    <h1>J. R. R. Tolkien, arquitecto de la Tierra Media</h1>
+                                </div>
+                                <div class="portada-catalogo">
+                                    <img id="catalog" src="https://images.epublibre.org/libros/31645.jpg" alt="" height="201" width="132"/>
+                                </div>
+                                <div class="etiqueta6"><img class="sprite estado-2" src="https://epublibre.org/img/vacio.png"/></div>
+                            </a>
+                        </div>
+                    </div>
+                    
+                                    
+                    <div class="span2 pad_t_20 ali_centro txt_blanco" style="height:201px;width:138px">
+                        <div class="borde-catalogo portada-catalogo txt_pequena">
+                            <a id="stk" href="https://epublibre.org/libro/detalle/31174" class="negrita popover-libro" rel="popover" title="El mundo de Tolkien" data-content='<div class="txt_pequena"><div class="pull-right sprite idioma_1"></div><img class="sprite user_silhouette" src="https://epublibre.org/img/vacio.png" /> David Day<br/><div class="row-fluid"><div class="span3"><img class="sprite icon-revision" src="https://epublibre.org/img/vacio.png" /> 1.0</div><div class="span3"><img class="sprite icon-paginas" src="https://epublibre.org/img/vacio.png" /> 163</div><div class="pull-left pop-puntuacion"><img class="sprite icon-star" src="https://epublibre.org/img/vacio.png" /> 9 (11)</div><div class="pull-left"><img class="sprite icon-thumb-up" src="https://epublibre.org/img/vacio.png" /> 120</div></div>'>
+                                <div class="texto-portada">
+                                    <h2>David Day<br></h2>
+                                    <h1>El mundo de Tolkien</h1>
+                                </div>
+                                <div class="portada-catalogo">
+                                    <img id="catalog" src="https://images.epublibre.org/libros/31174.jpg" alt="" height="201" width="132"/>
+                                </div>
+                                <div class="etiqueta6"><img class="sprite estado-2" src="https://epublibre.org/img/vacio.png"/></div>
+                            </a>
+                        </div>
+                    </div>
+                    
+                                    
+                    <div class="span2 pad_t_20 ali_centro txt_blanco" style="height:201px;width:138px">
+                        <div class="borde-catalogo portada-catalogo txt_pequena">
+                            <a id="stk" href="https://epublibre.org/libro/detalle/31173" class="negrita popover-libro" rel="popover" title="Tolkien. El origen de El Señor de los Anillos" data-content='<div class="txt_pequena"><div class="pull-right sprite idioma_1"></div><img class="sprite user_silhouette" src="https://epublibre.org/img/vacio.png" /> Lin Carter<br/><div class="row-fluid"><div class="span3"><img class="sprite icon-revision" src="https://epublibre.org/img/vacio.png" /> 1.0</div><div class="span3"><img class="sprite icon-paginas" src="https://epublibre.org/img/vacio.png" /> 190</div><div class="pull-left pop-puntuacion"><img class="sprite icon-star" src="https://epublibre.org/img/vacio.png" /> 9 (8)</div><div class="pull-left"><img class="sprite icon-thumb-up" src="https://epublibre.org/img/vacio.png" /> 107</div></div>'>
+                                <div class="texto-portada">
+                                    <h2>Lin Carter<br></h2>
+                                    <h1>Tolkien. El origen de El Señor de los Anillos</h1>
+                                </div>
+                                <div class="portada-catalogo">
+                                    <img id="catalog" src="https://images.epublibre.org/libros/31173.jpg" alt="" height="201" width="132"/>
+                                </div>
+                                <div class="etiqueta6"><img class="sprite estado-2" src="https://epublibre.org/img/vacio.png"/></div>
+                            </a>
+                        </div>
+                    </div>
+                    
+                                    
+                    <div class="span2 pad_t_20 ali_centro txt_blanco" style="height:201px;width:138px">
+                        <div class="borde-catalogo portada-catalogo txt_pequena">
+                            <a id="stk" href="https://epublibre.org/libro/detalle/31066" class="negrita popover-libro" rel="popover" title="J. R. R. Tolkien. Preguntas frecuentes (y no tan frecuentes)" data-content='<div class="txt_pequena"><div class="pull-right sprite idioma_1"></div><img class="sprite user_silhouette" src="https://epublibre.org/img/vacio.png" /> Juan Manuel Villa Álvarez<br/><div class="row-fluid"><div class="span3"><img class="sprite icon-revision" src="https://epublibre.org/img/vacio.png" /> 1.1</div><div class="span3"><img class="sprite icon-paginas" src="https://epublibre.org/img/vacio.png" /> 318</div><div class="pull-left pop-puntuacion"><img class="sprite icon-star" src="https://epublibre.org/img/vacio.png" /> 9 (7)</div><div class="pull-left"><img class="sprite icon-thumb-up" src="https://epublibre.org/img/vacio.png" /> 101</div></div>'>
+                                <div class="texto-portada">
+                                    <h2>Juan Manuel Villa Álvarez<br></h2>
+                                    <h1>J. R. R. Tolkien. Preguntas frecuentes (y no tan frecuentes)</h1>
+                                </div>
+                                <div class="portada-catalogo">
+                                    <img id="catalog" src="https://images.epublibre.org/libros/31066.jpg" alt="" height="201" width="132"/>
+                                </div>
+                                <div class="etiqueta6"><img class="sprite estado-2" src="https://epublibre.org/img/vacio.png"/></div>
+                            </a>
+                        </div>
+                    </div>
+                    
+                            </div>
+        </div>
+    </div>
+
+
+
+<div class="row">
+	<div class="span12" id="paginador">
+		<div class="pagination pagination-centered"><ul><li class="active" id="pagina"><a href="#">1</a></li><li id="pagina"><a href="https://epublibre.org/catalogo/index/18">2</a></li><li id="pagina"><a href="https://epublibre.org/catalogo/index/36">3</a></li><li id="pagina"><a href="https://epublibre.org/catalogo/index/18">Siguiente</a></li></ul></div>	</div>
+</div>
+
+
+<br/>
+
+
+
+<script src="https://epublibre.org/js/bootstrap-typeahead.js"></script>
+<script type="text/javascript">
+	
+    function popovers() {
+        $('.popover-libro').popover({trigger:'hover',html:true,placement:'top'});
+        $('.popover-autor').popover({
+            trigger: 'hover', html: true, placement:'top',
+            template: '<div class="popover popover-pequeno"><div class="arrow"></div><div class="popover-inner"><h3 class="popover-title"></h3><div class="popover-content"><p></p></div></div></div>'
+        });
+    }
+    popovers();
+    
+    
+	
+	function cambiarB() {
+		document.getElementById('searchbtn').className = 'btn btn-small btn-primary';
+		document.getElementById('searchicon').className = 'icon-search';
+	}
+	function cambiarB2() {
+		document.getElementById('searchbtn').className = 'btn btn-small btn-inverse';
+		document.getElementById('searchicon').className = 'icon-search icon-white';
+	}
+	
+	
+	
+	$("#orden a").live('click', function(event) {
+		event.preventDefault();
+	});
+	$("#filtro a").live('click', function(event) {
+		event.preventDefault();
+	});
+    $("#filtro2 a").live('click', function(event) {
+		event.preventDefault();
+	});
+    $("#filtro_idioma a").live('click', function(event) {
+		event.preventDefault();
+	});
+	
+	
+	
+	$("#filtro a").live('click', function() {
+        var seleccionado = $("#filtro .disabled-link").attr("href");
+		var u = $(this).attr("href");
+        if (u == seleccionado)
+            return(false);
+        $("#loading").html('<img alt="" height="31" width="31" src="https://epublibre.org//img/ajaxL4.gif" />');
+        $('[rel=popover]').popover('hide');
+        $("#filtro .disabled-link").removeClass("disabled-link");
+		if (u=='todos'){
+			document.getElementById("fi_1").setAttribute("class", "disabled-link");
+		}
+        if (u=='disponibles'){
+			document.getElementById("fi_3").setAttribute("class", "disabled-link");
+		}
+		if (u=='novedades'){
+			document.getElementById("fi_4").setAttribute("class", "disabled-link");
+		}
+		if (u=='actualizados'){
+			document.getElementById("fi_5").setAttribute("class", "disabled-link");
+		}
+        if (u=='verificados'){
+			document.getElementById("fi_6").setAttribute("class", "disabled-link");
+		}
+		if (u=='proximamente'){
+			document.getElementById("fi_7").setAttribute("class", "disabled-link");
+		}
+		var txt = $.trim(document.getElementById('searchinput').value);
+		document.getElementById('txt_filtro').value = u;
+		var orden = document.getElementById('txt_orden').value;
+        var filtro2 = document.getElementById('txt_filtro2').value;
+        var filtro_idioma = document.getElementById('txt_filtro_idioma').value;
+		txt = encodeURIComponent(txt);
+		if (txt=='')
+			txt = '--';
+		var url = "https://epublibre.org/catalogo/index/0/" + orden + "/" + u + "/" + filtro2 + "/" + filtro_idioma + "/" + txt +"/ajax";
+		$('#contenido').html('<div style="height:350px;"></div>');
+        $('#contenido_autores').html('<div style="height:0px;"></div>');
+        $('#paginador').html('<div style="height:0px;"></div>');
+		$.ajax({
+			cache: false,
+			type: "POST",
+			url: url,
+			dataType: 'json',
+			success: function(e) {
+                $('#contenido_autores').html(e.autores);
+                
+				$('#contenido').html(e.contenido);
+				$('#paginador').html(e.paginacion);
+				$('#loading').addClass('nomostrar');
+				$("#loading").html('');
+				if (u=='todos') $("#fi_titulo").html('tipo: todos');
+                if (u=='disponibles') $("#fi_titulo").html('tipo: disponibles');
+				if (u=='novedades') $("#fi_titulo").html('tipo: novedades');
+				if (u=='actualizados') $("#fi_titulo").html('tipo: actualizados');
+                if (u=='verificados') $("#fi_titulo").html('tipo: verificados');
+				if (u=='proximamente') $("#fi_titulo").html('tipo: próximamente');
+                var url_url = "https://epublibre.org/catalogo/index/0/"  + orden + "/" + u + "/" + filtro2 + "/" +filtro_idioma;
+                if (txt!='--')
+                    url_url = url_url + "/" + txt;
+                var stateObj = { foo: "index" };
+                history.replaceState(stateObj, "catalogo", url_url);
+                popovers();
+			}
+		});
+	});
+	
+    
+    
+	$("#filtro2 a").live('click', function() {
+        var seleccionado = $("#filtro2 .disabled-link").attr("href");
+		var u = $(this).attr("href");
+        if (u == seleccionado)
+            return(false);
+        $("#loading").html('<img alt="" height="31" width="31" src="https://epublibre.org//img/ajaxL4.gif" />');
+        $('[rel=popover]').popover('hide');
+        $("#filtro2 .disabled-link").removeClass("disabled-link");
+        document.getElementById("f2_" + u).setAttribute("class", "disabled-link");
+		var txt = $.trim(document.getElementById('searchinput').value);
+		document.getElementById('txt_filtro2').value = u;
+		var orden = document.getElementById('txt_orden').value;
+        var filtro = document.getElementById('txt_filtro').value;
+        var filtro_idioma = document.getElementById('txt_filtro_idioma').value;
+		txt = encodeURIComponent(txt);
+		if (txt=='')
+			txt = '--';
+		var url = "https://epublibre.org/catalogo/index/0/" + orden + "/" + filtro + "/" + u + "/" + filtro_idioma + "/" + txt +"/ajax";
+		$('#contenido').html('<div style="height:400px;"></div>');
+        $('#contenido_autores').html('<div style="height:0px;"></div>');
+        $('#paginador').html('<div style="height:0px;"></div>');
+		$.ajax({
+			cache: false,
+			type: "POST",
+			url: url,
+			dataType: 'json',
+			success: function(e) {
+                $('#contenido_autores').html(e.autores);
+                
+				$('#contenido').html(e.contenido);
+				$('#paginador').html(e.paginacion);
+				$('#loading').addClass('nomostrar');
+				$("#loading").html('');
+				if (u=='sin') $("#fi_titulo2").html('filtro: sin filtro');
+                if (u=='idiomas') $("#fi_titulo2").html('filtro: aprendizaje idiomas');
+				if (u=='amigos') $("#fi_titulo2").html('filtro: autores amigos');
+                if (u=='ocr') $("#fi_titulo2").html('filtro: OCR de epublibre');
+                if (u=='lectura') $("#fi_titulo2").html('filtro: club de lectura');
+                if (u=='anotada') $("#fi_titulo2").html('filtro: edición anotada');
+                if (u=='descatalogado') $("#fi_titulo2").html('filtro: descatalogados');
+				if (u=='recopilacion') $("#fi_titulo2").html('filtro: recopilaciones');
+				if (u=='traduccion') $("#fi_titulo2").html('filtro: traduc. no oficial');
+                if (u=='ilustrada') $("#fi_titulo2").html('filtro: versión ilustrada');
+                var url_url = "https://epublibre.org/catalogo/index/0/"  + orden + "/" + filtro + "/" + u + "/" + filtro_idioma;
+                if (txt!='--')
+                    url_url = url_url + "/" + txt;
+                var stateObj = { foo: "index" };
+                history.replaceState(stateObj, "catalogo", url_url);
+                popovers();
+			}
+		});
+	});
+	
+    
+    
+	$("#filtro_idioma a").live('click', function() {
+        var seleccionado = $("#filtro_idioma .disabled-link").attr("href");
+		var filtro_idioma = $(this).attr("href");
+        if (filtro_idioma == seleccionado)
+            return(false);
+        $("#loading").html('<img alt="" height="31" width="31" src="https://epublibre.org//img/ajaxL4.gif" />');
+        $('[rel=popover]').popover('hide');
+        var idioma_txt = $(this).text();
+        $("#filtro_idioma .disabled-link").removeClass("disabled-link");
+        document.getElementById("fid_"+filtro_idioma).setAttribute("class", "disabled-link");
+		var txt = $.trim(document.getElementById('searchinput').value);
+		document.getElementById('txt_filtro_idioma').value = filtro_idioma;
+		var orden = document.getElementById('txt_orden').value;
+        var filtro = document.getElementById('txt_filtro').value;
+        var filtro2 = document.getElementById('txt_filtro2').value;
+		txt = encodeURIComponent(txt);
+		if (txt=='')
+			txt = '--';
+		var url = "https://epublibre.org/catalogo/index/0/" + orden + "/" + filtro + "/" + filtro2 + "/" + filtro_idioma + "/" + txt + "/ajax";
+		$('#contenido').html('<div style="height:400px;"></div>');
+        $('#contenido_autores').html('<div style="height:0px;"></div>');
+        $('#paginador').html('<div style="height:0px;"></div>');
+		$.ajax({
+			cache: false,
+			type: "POST",
+			url: url,
+			dataType: 'json',
+			success: function(e) {
+                $('#contenido_autores').html(e.autores);
+                
+				$('#contenido').html(e.contenido);
+				$('#paginador').html(e.paginacion);
+				$('#loading').addClass('nomostrar');
+				$("#loading").html('');
+                $("#fi_titulo_idioma").html('idioma: '+idioma_txt);
+                var url_url = "https://epublibre.org/catalogo/index/0/"  + orden + "/" + filtro + "/"+ filtro2 + "/" + filtro_idioma;
+                if (txt!='--')
+                    url_url = url_url + "/" + txt;
+                var stateObj = { foo: "index" };
+                history.replaceState(stateObj, "catalogo", url_url);
+                popovers();
+			}
+		});
+	});
+	
+	
+	
+	$("#orden a").live('click', function() {
+        var seleccionado = $("#orden .disabled-link").attr("href");
+		var u = $(this).attr("href");
+        if (u == seleccionado)
+            return(false);
+        $("#loading").html('<img alt="" height="31" width="31" src="https://epublibre.org//img/ajaxL4.gif" />');
+        $('[rel=popover]').popover('hide');
+        $("#orden .disabled-link").removeClass("disabled-link");
+        document.getElementById("or_"+u).setAttribute("class", "disabled-link");
+		var txt = $.trim(document.getElementById('searchinput').value);
+		document.getElementById('txt_orden').value = u;
+		var filtro = document.getElementById('txt_filtro').value;
+        var filtro2 = document.getElementById('txt_filtro2').value;
+        var filtro_idioma = document.getElementById('txt_filtro_idioma').value;
+		txt = encodeURIComponent(txt);
+		if (txt=='')
+			txt = '--';
+		var url = "https://epublibre.org/catalogo/index/0/" + u + "/" + filtro + "/" + filtro2 + "/" + filtro_idioma + "/" + txt + "/ajax";
+		$('#contenido').html('<div style="height:400px;"></div>');
+        $('#contenido_autores').html('<div style="height:0px;"></div>');
+        $('#paginador').html('<div style="height:0px;"></div>');
+		$.ajax({
+			cache: false,
+			type: "POST",
+			url: url,
+			dataType: 'json',
+			success: function(e) {
+                $('#contenido_autores').html(e.autores);
+                
+				$('#contenido').html(e.contenido);
+				$('#paginador').html(e.paginacion);
+				$('#loading').addClass('nomostrar');
+				$("#loading").html('');
+				if (u=='alfabetico') $("#or_titulo").html('orden: alfabéticamente');
+                if (u=='coleccion') $("#or_titulo").html('orden: según colecciones');
+                if (u=='agradecido') $("#or_titulo").html('orden: más agradecidos');
+                if (u=='descargado') $("#or_titulo").html('orden: más descargados');
+				if (u=='leido') $("#or_titulo").html('orden: más leído');
+                if (u=='valorado') $("#or_titulo").html('orden: mejor valorados');
+				if (u=='paginas') $("#or_titulo").html('orden: número de páginas');
+				if (u=='publicado') $("#or_titulo").html('orden: recientes en el mercado');
+                if (u=='nuevo') $("#or_titulo").html('orden: recientes en la web');
+                var url_url = "https://epublibre.org/catalogo/index/0/"  + u + "/" + filtro + "/" + filtro2 + "/" + filtro_idioma;
+                if (txt!='--')
+                    url_url = url_url + "/" + txt;
+                var stateObj = { foo: "index" };
+                history.replaceState(stateObj, "catalogo", url_url);
+                popovers();
+			}
+		});
+	});
+	
+	
+	
+	$("#searchbtn").live('click', function() {
+        var txt = $.trim(document.getElementById('searchinput').value);
+        txt = encodeURIComponent(txt);
+        if (txt=='')
+            txt = '--';
+		$("#loading").html('<img alt="" height="31" width="31" src="https://epublibre.org//img/ajaxL4.gif" />');
+        $('[rel=popover]').popover('hide');
+		var filtro = document.getElementById('txt_filtro').value;
+        var filtro2 = document.getElementById('txt_filtro2').value;
+        var filtro_idioma = document.getElementById('txt_filtro_idioma').value;
+		var orden = document.getElementById('txt_orden').value;
+		var url = "https://epublibre.org/catalogo/index/0/" + orden + "/" + filtro + "/" + filtro2 + "/" + filtro_idioma + "/" + txt + "/ajax";
+		$('#contenido').html('<div style="height:400px;"></div>');
+        $('#contenido_autores').html('<div style="height:0px;"></div>');
+        $('#paginador').html('<div style="height:0px;"></div>');
+		$.ajax({
+			cache: false,
+			type: "POST",
+			url: url,
+			dataType: 'json',
+			success: function(e) {
+                $('#contenido_autores').html(e.autores);
+				$('#contenido').html(e.contenido);
+				$('#paginador').html(e.paginacion);
+				$('#loading').addClass('nomostrar');
+				$("#loading").html('');
+                var url_url = "https://epublibre.org/catalogo/index/0/"  + orden + "/" + filtro + "/" + filtro2 + "/" + filtro_idioma;
+                if (txt!='--')
+                    url_url = url_url + "/" + txt;
+                var stateObj = { foo: "index" };
+                history.replaceState(stateObj, "catalogo", url_url);
+                popovers();
+			}
+		});
+	});
+	
+	
+	
+	$("#pagina a").live('click', function(event) {
+		event.preventDefault();
+	});
+	
+	
+	
+	$("#pagina a").live('click', function() {
+		var url = $(this).attr("href");
+		var n = url.lenght;
+		if (url.substring(n-1,n)=='#')
+			exit;
+		if (url.lastIndexOf("/")==url.length-1) {url = url + "0"};
+        var num_pag = url.substring(url.lastIndexOf("/")+1,url.length);
+		var txt = $.trim(document.getElementById('searchinput').value);
+        var filtro = document.getElementById('txt_filtro').value;
+        var filtro2 = document.getElementById('txt_filtro2').value;
+		var orden = document.getElementById('txt_orden').value;
+        var filtro_idioma = document.getElementById('txt_filtro_idioma').value;
+		txt = encodeURIComponent(txt);
+		if (txt=='')
+			txt = '--';
+		url = url + "/" + orden + "/" + filtro + "/" + filtro2 + "/" + filtro_idioma + "/" + txt + "/ajax";
+        var tamano = $("#contenido").css("height").replace(/[^0-9]+/,"");
+        var temp = '<div class="ali_centro" style="height:'+tamano+'px;"><img alt="" src="https://epublibre.org/img/ajaxL4.gif" ';
+        temp+= 'style="margin-top:'+(tamano-100)/2+'px;width:100px;height:100px;" /></div>';
+        $('[rel=popover]').popover('hide');
+		$('#contenido').html(temp);
+        $('#contenido_autores').html('<div style="height:0px;"></div>');
+		$.ajax({
+			cache: false,
+			type: "POST",
+			url: url,
+			dataType: 'json',
+			success: function(e) {
+                $('#contenido_autores').html(e.autores);
+				$('#contenido').html(e.contenido);
+				$('#paginador').html(e.paginacion);
+                var url_url = "https://epublibre.org/catalogo/index/" + num_pag +"/"  + orden + "/" + filtro + "/" + filtro2 + "/" + filtro_idioma;
+                if (txt!='--')
+                    url_url = url_url + "/" + txt;
+                var stateObj = { foo: "index" };
+                history.replaceState(stateObj, "catalogo", url_url);
+                popovers();
+			}
+		});
+	});
+	
+    
+    var typeautor = 0;
+	
+	
+	$('#searchinput').typeahead({
+        items: 99,
+		source: function(typeahead,query) {
+			if (query.length>2){
+                typeautor++;
+                var buscando = typeautor;
+				$("#loading").html('<img alt="" height="31" width="31" src="https://epublibre.org//img/ajaxL4.gif" />');
+				query = encodeURIComponent(query);
+				$.ajax({
+					url: "https://epublibre.org/catalogo/buscar/" + query + "/" + 15 + "/ajax",
+					dataType: "json",
+					type: "POST",
+					cache: false,
+					success: function(data) {
+                        if (buscando==typeautor) {
+                            var return_list = [];
+                            var x = 0;
+                            if(null!= data[0]) {
+                                i = data[0].length;
+                                while (i--) {
+                                    return_list[x] = {id: "T::"+data[0][i].epl_id, value: removenull('<img id="cat" src="' + data[0][i].portada_EPL + '" height="45px" width="30px"/> ' + data[0][i].titulo)};
+                                    x++;
+                                }
+                            }
+                            if(null!= data[1]) {
+                                j = data[1].length;
+                                while (j--) {
+                                    return_list[x] = {id: "A::"+data[1][j].id, value: removenull('<img id="cat" src="' + data[1][j].foto + '" height="45px" width="30px"/> ' + data[1][j].nombre)};
+                                    x++;
+                                }
+                            }
+                            typeahead.process(return_list);
+                            typeautor = 0;
+                        }
+						$("#loading").html('');
+					}
+				});
+			};
+		},
+		onselect: function(obj) {
+			var id = obj.id;
+			var p = id.split('::');
+			if (p[0]=='T')
+				window.location = "https://epublibre.org/libro/detalle/" + p[1];
+			else
+				window.location = "https://epublibre.org/autor/index/" + p[1];
+		}
+	});
+	
+	
+	
+	function removenull(str) {
+		var new_str = str;
+		if (str == '') {
+			new_str = str.replace('', "N/A");
+		}
+		else if (str == null) {
+			new_str = "N/A";
+		}
+		return new_str;
+	};
+	
+    
+    
+    $("img").error(function() {
+        $(this).css("display", "none");
+    });
+    
+	
+</script>
+
+			
+			
+			
+			<div class="row">
+	<div class="span12 foot">
+		<div>
+			<div class="pull-left pad negrita">
+				&copy; 2013 - epublibre | proyecto scriptorium
+			</div>
+		</div>
+		<div style="clear:both;"></div>
+	</div>
+</div>			
+			
+		</div>
+		
+		<script type="text/javascript">
+		
+			
+			$('body').on('touchstart.dropdown', '.dropdown-menu', function (e) { e.stopPropagation(); });
+            
+			
+			
+			$("[rel=tooltip]").tooltip({'selector': '','placement':'top'});
+			
+			
+		</script>
+		
+    </body>
+</html>

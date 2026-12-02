@@ -1,0 +1,7 @@
+{
+  "manifest_url": "https://index.jtorrent.net/data/v4/releases/v4-20261026T020009Z/manifest.json",
+  "manifest_release": "v4-20261026T020009Z",
+  "doc_count": 1146732,
+  "token_count": 766655,
+  "note": "reduced fixture keeps only buckets/shards needed for ubuntu, debian, one piece, empty; postings and doc bytes copied verbatim from release"
+}

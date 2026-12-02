@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="debian | [Ex]Freedomist.com">
+
+    <link rel="stylesheet" href="/css/mvp.css">
+    <link rel="stylesheet" href="/css/search.css">
+    <link rel="icon" href="/images/favicon.ico" type="image/x-icon">
+    <script type="text/javascript" src="/js/local.js"></script>
+    <style>
+        #header {
+            text-align: center;
+            max-width: 100em;
+        }
+
+        #config-img {
+            height: 500px;
+        }
+
+        #footer {
+            text-align: center;
+            margin-top: 3em;
+            margin-bottom: 1em;
+        }
+
+        #status {
+            position: absolute;
+            right: 0;
+            top: 2em;
+        }
+
+        .code {
+            background-color: rgba(0, 0, 0, 0.1);
+            border-radius: 5px;
+        }
+
+        .btn-link {
+            border: none;
+            outline: none;
+            background: none;
+            cursor: pointer;
+            color: #0000EE;
+            padding: 0;
+            text-decoration: underline;
+            font-size: inherit;
+        }
+
+        body {
+            max-width: 65em;
+            margin: auto;
+            overflow-y: scroll;
+            overflow-x: hidden;
+        }
+
+        mark {
+            background-color: #FFFFC5
+        }
+
+        .magnet {
+            font-size: 14pt;
+        }
+
+        .wrapper {
+            overflow: hidden;
+        }
+
+        #m-submit {
+            background-color: gray;
+            border-color: gray;
+            border-radius: 0px;
+        }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/2.2.4/jquery.min.js"></script>
+    <script>
+        $(function () {
+            $('#order_by').change(function () {
+                document.getElementById('search-form').submit();
+            });
+        });
+    </script>
+    <title>debian | [Ex]Freedomist.com</title>
+</head>
+
+<body>
+    <div id="header">
+        <section>
+            <a href="/"><img src="/images/tmp/downloader_logoc.jpg" width="40%"
+                    alt="Lowload Search Engines logo"></a>
+        </section>
+    </div>
+    <div id="body">
+        <section>
+            <table style="border: none;">
+                <tr>
+                    <form action="/" method="post" id="search-form">
+                        <div class="wrapper">
+                            <div class="search-bar">
+                                <div class="icon"><img src="/assets/search.png" width="25px"
+                                        height="25px"></i></div>
+                                
+                                <input required type="text" name="query" size="60" value="debian"
+                                    placeholder="Что ищем?.." autocomplete="off">
+                                
+                                <div class="autocom-box"></div>
+                            </div>
+                            <input type="hidden" name="offset" value="0" hidden="">
+                            <select name="order_by" id="order_by" title="Сортировка">
+                                
+                                <option selected value="d">по популярности</option>
+                                
+
+                                
+                                <option value="s">по сидам</option>
+                                
+
+                                
+                                <option value="z">по размеру&#8595;</option>
+                                
+
+                                
+                                <option value="r">по размеру&#8593;</option>
+                                
+
+                                
+                                <option value="t">по свежести</option>
+                                
+
+                                
+                                <option value="l">по названию</option>
+                                
+                            </select>
+                            <button type="submit" id="m-submit" title="Искать!">Искать</button>
+                        </div>
+                    </form>
+                </tr>
+            </table>
+        </section>
+        <br>
+        <section>
+            <small>по запросу</small> <code>debian</code>
+        </section>
+        <section>
+            <h4><b>751</b> раздач:</h4>
+            
+            <p>
+                <small>
+                    N.B.: ссылки на страницы с magnet-ссылками являются одноразовыми и живут недолго.
+                </small>
+            </p>
+            
+            
+            <hr>
+            <p>
+                <b>#1: </b><span style="background-color: gray; color: white"><b>[rutracker]</b></span> <i class="result">Mac OS; Linux, FreeBSD и прочие *NIX</i>
+                <br>
+                <a href="/magnet?key=cc9fefea&token=internal-open-search" class="magnet result"
+                    target="_blank">Для профессионалов - Негус К., Каэн Ф. - Ubuntu и Debian Linux для продвинутых. Более 1000 незаменимых команд [2011, DjVu, RUS]</a>
+                <br>
+                
+                ✅ (проверено) |&nbsp;
+                
+                <b>3.4 MB</b> | 2024-07-11 | <span style="color: green">S.: 11</span> / <span style="color: red">L.: 1</span>
+                
+            </p>
+            
+            <hr>
+            <p>
+                <b>#2: </b><span style="background-color: gray; color: white"><b>[rutracker]</b></span> <i class="result">Программное обеспечение (Linux, Unix)</i>
+                <br>
+                <a href="/magnet?key=d786b370&token=internal-open-search" class="magnet result"
+                    target="_blank">Подборка словарей Lingvo для Stardict в формате Debian/Ubuntu</a>
+                <br>
+                
+                ✅ (проверено) |&nbsp;
+                
+                <b>1.09 GB</b> | 2017-03-10 | <span style="color: green">S.: 6</span> / <span style="color: red">L.: 1</span>
+                
+            </p>
+            
+            <hr>
+            <p>
+                <b>#3: </b><span style="background-color: gray; color: white"><b>[nnmclub]</b></span> <i class="result">Сборки ОС Linux</i>
+                <br>
+                <a href="/magnet?key=88d71502&token=internal-open-search" class="magnet result"
+                    target="_blank">Debian 8 Xfce Custom v7 2016.11.07 [x86] 1xDVD (Обновляемая авторская раздача)</a>
+                <br>
+                
+                <b>2.31 GB</b> | 2020-02-06 | <span style="color: green">S.: 0</span> / <span style="color: red">L.: 0</span>
+                
+            </p>
+            
+            <hr>
+            <p>
+                <b>#4: </b><span style="background-color: gray; color: white"><b>[rutracker]</b></span> <i class="result">ОС и программы семейства UNIX</i>
+                <br>
+                <a href="/magnet?key=6ae35622&token=internal-open-search" class="magnet result"
+                    target="_blank">[Специалист] Linux (CentOS/Debian). Уровень 1 + Уровень 2 [2017]</a>
+                <br>
+                
+                ✅ (проверено) |&nbsp;
+                
+                <b>2.74 GB</b> | 2021-08-22 | <span style="color: green">S.: 14</span> / <span style="color: red">L.: 1</span>
+                
+            </p>
+            
+            <hr>
+            <p>
+                <b>#5: </b><span style="background-color: gray; color: white"><b>[rutracker]</b></span> <i class="result">Операционные системы (Linux, Unix)</i>
+                <br>
+                <a href="/magnet?key=371aeb07&token=internal-open-search" class="magnet result"
+                    target="_blank">[x86] Debian-FINAL-aleks200059 x86 squeeze</a>
+                <br>
+                
+                ✅ (проверено) |&nbsp;
+                
+                <b>1.46 GB</b> | 2013-04-09 | <span style="color: green">S.: 1</span> / <span style="color: red">L.: 0</span>
+                
+            </p>
+            
+            <hr>
+            <p>
+                <b>#6: </b><span style="background-color: gray; color: white"><b>[rutracker]</b></span> <i class="result">Mac OS; Linux, FreeBSD и прочие *NIX</i>
+                <br>
+                <a href="/magnet?key=2f330eee&token=internal-open-search" class="magnet result"
+                    target="_blank">Hertzog Raphaël, Mas Roland - The Debian Administrator&#39;s Handbook / Настольная книга администратора Debian 8 [2015, PDF/EPUB/MOBI, RUS]</a>
+                <br>
+                
+                ✅ (проверено) |&nbsp;
+                
+                <b>25.1 MB</b> | 2019-07-11 | <span style="color: green">S.: 14</span> / <span style="color: red">L.: 3</span>
+                
+            </p>
+            
+            <hr>
+            <p>
+                <b>#7: </b><span style="background-color: gray; color: white"><b>[nnmclub]</b></span> <i class="result">IT, Компьютерные видеокурсы</i>
+                <br>
+                <a href="/magnet?key=7c350b05&token=internal-open-search" class="magnet result"
+                    target="_blank">Специалист | Linux (CentOS/Debian). Уровень 1 + Уровень 2 (2017) PCRec [H.264]</a>
+                <br>
+                
+                <b>2.74 GB</b> | 2020-03-21 | <span style="color: green">S.: 28</span> / <span style="color: red">L.: 0</span>
+                
+            </p>
+            
+            <hr>
+            <p>
+                <b>#8: </b><span style="background-color: gray; color: white"><b>[rutracker]</b></span> <i class="result">Тематические коллекции (подборки)</i>
+                <br>
+                <a href="/magnet?key=c368fb62&token=internal-open-search" class="magnet result"
+                    target="_blank">Подборка книг по ОС Debian Linux[RUS,ENG]</a>
+                <br>
+                
+                ✅ (проверено) |&nbsp;
+                
+                <b>840.9 MB</b> | 2018-10-07 | <span style="color: green">S.: 11</span> / <span style="color: red">L.: 2</span>
+                
+            </p>
+            
+            <hr>
+            <p>
+                <b>#9: </b><span style="background-color: gray; color: white"><b>[rutracker]</b></span> <i class="result">Операционные системы (Linux, Unix)</i>
+                <br>
+                <a href="/magnet?key=fcddd9c6&token=internal-open-search" class="magnet result"
+                    target="_blank">[x86] Aleks-Linux v 3.6 debian-7-based</a>
+                <br>
+                
+                ✅ (проверено) |&nbsp;
+                
+                <b>1.9 GB</b> | 2013-03-16 | <span style="color: green">S.: 4</span> / <span style="color: red">L.: 0</span>
+                
+            </p>
+            
+            <hr>
+            <p>
+                <b>#10: </b><span style="background-color: gray; color: white"><b>[rutracker]</b></span> <i class="result">Операционные системы (Linux, Unix)</i>
+                <br>
+                <a href="/magnet?key=041f2fa9&token=internal-open-search" class="magnet result"
+                    target="_blank">[amd64] Debian 8 Jessie XFCE + домашний медиа-сервер Plex, Emby, Subsonic и FreeNAS OpenMediaVault + Kodi IPTV 200 каналов</a>
+                <br>
+                
+                ✅ (проверено) |&nbsp;
+                
+                <b>3.63 GB</b> | 2020-05-10 | <span style="color: green">S.: 7</span> / <span style="color: red">L.: 0</span>
+                
+            </p>
+            
+            <hr>
+            <p>
+                <b>#11: </b><span style="background-color: gray; color: white"><b>[nnmclub]</b></span> <i class="result">Сборки ОС Linux</i>
+                <br>
+                <a href="/magnet?key=091ad6fb&token=internal-open-search" class="magnet result"
+                    target="_blank">Debian 9 Xfce Custom v2 2018.02.19 [amd64] 1xDVD</a>
+                <br>
+                
+                <b>2.38 GB</b> | 2019-10-10 | <span style="color: green">S.: 1</span> / <span style="color: red">L.: 0</span>
+                
+            </p>
+            
+            <hr>
+            <p>
+                <b>#12: </b><span style="background-color: gray; color: white"><b>[rutracker]</b></span> <i class="result">Операционные системы (Linux, Unix)</i>
+                <br>
+                <a href="/magnet?key=829ed4e3&token=internal-open-search" class="magnet result"
+                    target="_blank">[i686] Linux Mint Debian (MATE) Исправленная сборка (201204)</a>
+                <br>
+                
+                ✅ (проверено) |&nbsp;
+                
+                <b>2.51 GB</b> | 2017-04-18 | <span style="color: green">S.: 4</span> / <span style="color: red">L.: 1</span>
+                
+            </p>
+            
+            <hr>
+            <p>
+                <b>#13: </b><span style="background-color: gray; color: white"><b>[rutracker]</b></span> <i class="result">Mac OS; Linux, FreeBSD и прочие *NIX</i>
+                <br>
+                <a href="/magnet?key=93858ff6&token=internal-open-search" class="magnet result"
+                    target="_blank">Negus C. - Ubuntu Linux Toolbox: 1000+ Commands for Ubuntu and Debian Power Users [2013, PDF/EPUB, ENG]</a>
+                <br>
+                
+                ✅ (проверено) |&nbsp;
+                
+                <b>7.4 MB</b> | 2014-05-17 | <span style="color: green">S.: 14</span> / <span style="color: red">L.: 0</span>
+                
+            </p>
+            
+            <hr>
+            <p>
+                <b>#14: </b><span style="background-color: gray; color: white"><b>[rutracker]</b></span> <i class="result">Операционные системы (Linux, Unix)</i>
+                <br>
+                <a href="/magnet?key=5322c275&token=internal-open-search" class="magnet result"
+                    target="_blank">[x86] Debian-Speed-Linux-(Standard)-aleks200059 Sgueeze</a>
+                <br>
+                
+                ✅ (проверено) |&nbsp;
+                
+                <b>670.7 MB</b> | 2013-04-07 | <span style="color: green">S.: 5</span> / <span style="color: red">L.: 0</span>
+                
+            </p>
+            
+            <hr>
+            <p>
+                <b>#15: </b><span style="background-color: gray; color: white"><b>[rutracker]</b></span> <i class="result">Операционные системы (Linux, Unix)</i>
+                <br>
+                <a href="/magnet?key=a312b4f2&token=internal-open-search" class="magnet result"
+                    target="_blank">Debian 9 Xfce Custom v5 2019.06.25 [amd64] 1 DVD</a>
+                <br>
+                
+                ✅ (проверено) |&nbsp;
+                
+                <b>2.48 GB</b> | 2025-04-05 | <span style="color: green">S.: 7</span> / <span style="color: red">L.: 0</span>
+                
+            </p>
+            
+            <hr>
+            <p>
+                <b>#16: </b><span style="background-color: gray; color: white"><b>[nnmclub]</b></span> <i class="result">IT, Компьютерные видеокурсы</i>
+                <br>
+                <a href="/magnet?key=4104d969&token=internal-open-search" class="magnet result"
+                    target="_blank">Специалист, Соколов Михаил | Linux. Уровень 1. Основы администрирования систем Debian, Ubuntu, CentOS (2020) PCRec</a>
+                <br>
+                
+                <b>1.8 GB</b> | 2023-08-04 | <span style="color: green">S.: 80</span> / <span style="color: red">L.: 1</span>
+                
+            </p>
+            
+            <hr>
+            <p>
+                <b>#17: </b><span style="background-color: gray; color: white"><b>[rutracker]</b></span> <i class="result">Операционные системы (Linux, Unix)</i>
+                <br>
+                <a href="/magnet?key=db33f518&token=internal-open-search" class="magnet result"
+                    target="_blank">[amd64] Astra Linux Orel 2.12.22 Debian 9 2.12.22</a>
+                <br>
+                
+                ✅ (проверено) |&nbsp;
+                
+                <b>2.35 GB</b> | 2022-11-07 | <span style="color: green">S.: 5</span> / <span style="color: red">L.: 0</span>
+                
+            </p>
+            
+            <hr>
+            <p>
+                <b>#18: </b><span style="background-color: gray; color: white"><b>[rutracker]</b></span> <i class="result">Операционные системы (Linux, Unix)</i>
+                <br>
+                <a href="/magnet?key=ab59a579&token=internal-open-search" class="magnet result"
+                    target="_blank">[x86] Debian 5.06 Lenny Live CD Rus + VirtualBox от aleks200059 LiveCD Rus</a>
+                <br>
+                
+                ✅ (проверено) |&nbsp;
+                
+                <b>867 MB</b> | 2022-08-24 | <span style="color: green">S.: 5</span> / <span style="color: red">L.: 0</span>
+                
+            </p>
+            
+            <hr>
+            <p>
+                <b>#19: </b><span style="background-color: gray; color: white"><b>[rutracker]</b></span> <i class="result">Программное обеспечение (Linux, Unix)</i>
+                <br>
+                <a href="/magnet?key=1fce7579&token=internal-open-search" class="magnet result"
+                    target="_blank">CISCO Packet Tracer 5.3.2 (Ubuntu, Debian, Linux) (2011)</a>
+                <br>
+                
+                ✅ (проверено) |&nbsp;
+                
+                <b>66.3 MB</b> | 2014-06-25 | <span style="color: green">S.: 5</span> / <span style="color: red">L.: 0</span>
+                
+            </p>
+            
+            <hr>
+            <p>
+                <b>#20: </b><span style="background-color: gray; color: white"><b>[rutracker]</b></span> <i class="result">Операционные системы (Linux, Unix)</i>
+                <br>
+                <a href="/magnet?key=bfb5d8ce&token=internal-open-search" class="magnet result"
+                    target="_blank">[x86] Debian 7.1 {Aleks-Linux Динозавр} + просмотр 200 русских ТВ каналов через KODI IPTV</a>
+                <br>
+                
+                ✅ (проверено) |&nbsp;
+                
+                <b>2.1 GB</b> | 2020-11-28 | <span style="color: green">S.: 3</span> / <span style="color: red">L.: 0</span>
+                
+            </p>
+            
+        </section>
+        <section>
+            
+             <form type="noborder" action="/" method="post">
+                <input type="hidden" name="query" value="debian">
+                <input type="hidden" name="offset" value="20">
+                <input type="hidden" name="order_by" value="d">
+                <button type="submit" class="btn-link" style="margin: 1px">Следующие 20</button>
+                </form>
+                
+        </section>
+    </div>
+    <div id="footer">
+        <section>
+            <p align="center">
+                <a href="https://exfreedomist.com/a/about">О проекте</a>
+                | <i><a href="https://t.me/freedomist_news">Telegram</a></i>
+            </p>
+        </section>
+        <section>
+            <a href="https://exfreedomist.com/"><img src="/images/tmp/exfreedomist-com.png" width="20%"
+                    alt="Lowload Search Engines logo"></a>
+        </section>
+    </div>
+</body>
+<script src="/js/ssugg.js?ver=0.0.7"></script>
+<script>
+    setTimeout(() => {
+        console.log("Search results has been expired.");
+        var l = document.getElementsByClassName("magnet");
+        const l_len = l.length;
+        console.log(l_len);
+        for (let i = l_len - 1; i > -1; i--) {
+            var new_l = document.createElement('span');
+            console.log(l, i, l[i]);
+            new_l.setAttribute("style", "color: gray");
+            new_l.setAttribute("title", "время жизни ссылки истекло");
+            new_l.innerHTML = l[i].innerHTML;
+            l[i].parentNode.replaceChild(new_l, l[i]);
+        }
+    }, "897000");
+</script>
+<script>
+    const searchWords = ['debian'];
+
+    function escapeRegExp(string) {
+        return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function highlightWords() {
+        const elements = document.querySelectorAll('.result');
+
+        elements.forEach(element => {
+            let htmlContent = element.innerHTML;
+            searchWords.forEach(word => {
+                // const pattern = new RegExp(`(\\b${escapeRegExp(word)}\\b)`, 'gi');
+                const pattern = new RegExp(`(${escapeRegExp(word)})`, 'gi');
+
+                htmlContent = htmlContent.replace(pattern, '<mark>\$1</mark>');
+            });
+            element.innerHTML = htmlContent;
+        });
+    }
+
+    highlightWords();
+</script>
+
+</html>

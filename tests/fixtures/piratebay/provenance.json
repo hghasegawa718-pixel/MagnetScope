@@ -1,0 +1,25 @@
+{
+  "source": "The Pirate Bay public apibay.org JSON search API",
+  "observed_date": "2026-11-16",
+  "protocol_reference": "https://github.com/Jackett/Jackett/blob/master/src/Jackett.Common/Definitions/thepiratebay.yml",
+  "fixtures": {
+    "page1.json": {
+      "request": "https://apibay.org/q.php?q=Big%20Buck%20Bunny&cat=",
+      "status": 200,
+      "bytes": 6082,
+      "sha256": "004d432f3782cb2f4f008df9a3a01cd90acb7d6d98951503cc279db215140581",
+      "entries": 22,
+      "valid_btih": 22
+    },
+    "empty.json": {
+      "request": "https://apibay.org/q.php?q=magnetscope-no-such-result-20261116-9f31c7&cat=",
+      "status": 200,
+      "bytes": 239,
+      "sha256": "0453e0ca92a6d9a9788bdc71ca06925e3ec5412b1a73302876ac9c5f6fccd3ed",
+      "sentinel": {
+        "id": "0",
+        "name": "No results returned"
+      }
+    }
+  }
+}

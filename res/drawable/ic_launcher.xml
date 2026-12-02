@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Deep teal rounded tile background -->
+    <path
+        android:fillColor="#006E6A"
+        android:pathData="M24,6 L84,6 C93.94,6 102,14.06 102,24 L102,84 C102,93.94 93.94,102 84,102 L24,102 C14.06,102 6,93.94 6,84 L6,24 C6,14.06 14.06,6 24,6 Z" />
+    <!-- Subtle concentric scope ring -->
+    <path
+        android:strokeColor="#33FFFFFF"
+        android:strokeWidth="2.5"
+        android:fillColor="#00000000"
+        android:pathData="M54,18 A36,36 0 1,0 54,90 A36,36 0 1,0 54,18 Z" />
+    <!-- Scope crosshair ticks -->
+    <path
+        android:strokeColor="#55B2DFDB"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:pathData="M54,14 L54,22 M54,86 L54,94 M14,54 L22,54 M86,54 L94,54" />
+    <!-- Crisp white U-magnet body -->
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="10"
+        android:strokeLineCap="butt"
+        android:fillColor="#00000000"
+        android:pathData="M36,34 L36,56 C36,65.94 44.06,74 54,74 C63.94,74 72,65.94 72,56 L72,34" />
+    <!-- Mint-accent magnet poles -->
+    <path
+        android:fillColor="#80CBC4"
+        android:pathData="M31,26 L41,26 L41,36 L31,36 Z M67,26 L77,26 L77,36 L67,36 Z" />
+</vector>

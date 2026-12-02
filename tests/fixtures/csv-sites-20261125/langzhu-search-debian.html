@@ -1,0 +1,170 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge,Chrome=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<title>debian</title>
+<link rel="stylesheet" href="/style/search.css">
+</head>
+<body>
+<div class="header">
+<a href="/" class="home-btn">首页</a>
+<div class="search-container">
+<form action="/search" method="get" id="searchForm" onsubmit="var kw=document.getElementById('searchKw').value.trim();if(!kw){return false;}">
+<div class="input-group">
+<input class="search-input" type="text" name="kw" id="searchKw" value="debian">
+<button class="search-btn" type="submit">搜索</button>
+</div>
+</form>
+</div>
+</div>
+
+<div class="nav">
+<a class=" active" href="/search/debian_ctime_1.html">时间</a>
+<a class="" href="/search/debian_length_1.html">大小</a>
+<a class="" href="/search/debian_click_1.html">热度</a>
+</div>
+
+<div class="info">搜索结果</div>
+
+<div class="container">
+
+
+<div class="result">
+<h3><a href="/a724e48c7e2bdecb6b968f9fb5195d669211f3a7.html" target="_blank">Linux Mint vs... Linux Mint (<span class="highlight">Debian</span> Edition) 2160p.mp4</a></h3>
+<div class="result-info">
+<span>时间：2026-06-18</span>
+<span>大小：999.64 MB</span>
+</div>
+</div>
+
+<div class="result">
+<h3><a href="/6ea973d10f61263e38f7b02c515d6ecb1c601285.html" target="_blank"><span class="highlight">Debian</span> 12 Long Term Review 1080p.mp4</a></h3>
+<div class="result-info">
+<span>时间：2023-11-23</span>
+<span>大小：559.62 MB</span>
+</div>
+</div>
+
+<div class="result">
+<h3><a href="/3f172b1222045eefd56cfa032e09ff738da69fb2.html" target="_blank">[[Специалист] Linux. Уровень 1. Основы администрирования систем <span class="highlight">Debian</span>, Ubuntu, CentOS (2020)</a></h3>
+<div class="result-info">
+<span>时间：2023-02-07</span>
+<span>大小：1.80 GB</span>
+</div>
+</div>
+
+<div class="result">
+<h3><a href="/fa9a682f7a7bf27a9b17e238adb7369d36bd0934.html" target="_blank">[<span class="highlight">Debian</span>] Sakura Trick [BD 1080p Hi10] [FLAC]</a></h3>
+<div class="result-info">
+<span>时间：2023-01-16</span>
+<span>大小：16.23 GB</span>
+</div>
+</div>
+
+<div class="result">
+<h3><a href="/1b2fbb2788be51d6df7de7542d570b9e688a4dba.html" target="_blank"><span class="highlight">Debian</span> or Yocto Project? Which is the best for your Embedded Linux project? - Chris Simmonds 360p.mp4</a></h3>
+<div class="result-info">
+<span>时间：2020-08-20</span>
+<span>大小：37.24 MB</span>
+</div>
+</div>
+
+<div class="result">
+<h3><a href="/7cbc8a55ec0e1f6b9b6a55147aaa4ec8c01c142c.html" target="_blank"><span class="highlight">Debian</span>-gnome-(new-X kernel PAE)-Soft-aleks200059</a></h3>
+<div class="result-info">
+<span>时间：2020-05-08</span>
+<span>大小：3.14 GB</span>
+</div>
+</div>
+
+<div class="result">
+<h3><a href="/6aea72537a51b27ec10d08d6a409905603e0a994.html" target="_blank"><span class="highlight">Debian</span>-Gnome-Openbox-aleks200059-Speed-System</a></h3>
+<div class="result-info">
+<span>时间：2020-04-24</span>
+<span>大小：1.68 GB</span>
+</div>
+</div>
+
+<div class="result">
+<h3><a href="/d07616f054a047e539a8d7cb24449c2695e1fce6.html" target="_blank">Специалист - Linux. Основы администрирования систем <span class="highlight">Debian</span>, CentOS, Gentoo (2018)</a></h3>
+<div class="result-info">
+<span>时间：2020-02-15</span>
+<span>大小：7.01 GB</span>
+</div>
+</div>
+
+<div class="result">
+<h3><a href="/3d02109bae354b200a9a45c99859e5c75ccf0a85.html" target="_blank">[Специалист] Linux (CentOS,<span class="highlight">Debian</span>) (2017)</a></h3>
+<div class="result-info">
+<span>时间：2020-02-03</span>
+<span>大小：2.04 GB</span>
+</div>
+</div>
+
+<div class="result">
+<h3><a href="/ae8cb331f15bfe5e393f2121f9916fd6f4f515fb.html" target="_blank"><span class="highlight">Debian</span>-Antimif-aleks200059</a></h3>
+<div class="result-info">
+<span>时间：2020-01-14</span>
+<span>大小：1.15 GB</span>
+</div>
+</div>
+
+
+</div>
+
+<div class="container">
+
+<ul class="pagination" id="paginationWrap">
+</ul>
+
+</div>
+
+<script>
+const kw = "debian";
+const orderby = "ctime";
+const page = Number("1");
+const pages = Number("4");
+const preUrl = `/search/${kw}_${orderby}_`;
+
+function renderPagination(){
+  const wrap = document.getElementById('paginationWrap');
+  let html = '';
+
+  if(page > 1){
+    html += `<li><a href="${preUrl}${page-1}.html">上页</a></li>`;
+  }
+
+  let startPage;
+  if(page <= 3){
+    startPage = 1;
+  }else if(page >= pages - 2){
+    startPage = pages - 4;
+  }else{
+    startPage = page - 2;
+  }
+  if(startPage < 1) startPage = 1;
+  let endPage = startPage + 4;
+  if(endPage > pages) endPage = pages;
+
+  for(let p = startPage; p <= endPage; p++){
+    if(p === page){
+      html += `<li><a href="${preUrl}${p}.html" style="color:red;font-weight:bold;">${p}</a></li>`;
+    }else{
+      html += `<li><a href="${preUrl}${p}.html">${p}</a></li>`;
+    }
+  }
+
+  if(page < pages){
+    html += `<li><a href="${preUrl}${page+1}.html">下页</a></li>`;
+  }
+
+  wrap.innerHTML = html;
+}
+renderPagination();
+</script>
+<script src="/style/css.js"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a5fde559eaceb5e2',t:'MTc5NTU4MDc5Mw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a5fde559eaceb5e2',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

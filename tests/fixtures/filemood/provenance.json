@@ -1,0 +1,27 @@
+{
+  "source": "https://filemood.com",
+  "positive_url": "https://filemood.com/result?q=ubuntu%20in%3Atitle",
+  "observed_at": "2026-11-16",
+  "positive": {
+    "path": "positive.html",
+    "bytes": 45775,
+    "sha256": "912edd48daa04bf38db1e89e54fab6ec6f45a5f651ff877efe69852d022913d4",
+    "result_rows": 20,
+    "unique_hashes": 20
+  },
+  "cross_check": {
+    "filemood_title": "ubuntu-26.04-desktop-amd64.iso",
+    "filemood_detail_hash": "dafc8c076ca2f3ed376eeae7c76a0d6be2415c45",
+    "linuxtracker_original_fixture": "../linuxtracker/ubuntu-original.torrent",
+    "result": "match"
+  },
+  "current_restriction": {
+    "observed_at": "2026-11-17",
+    "status": 429,
+    "meaning": "The search and matching detail request were rate limited; no page bytes were reinterpreted as an empty result."
+  },
+  "limitations": [
+    "Only page one is enabled because page two has not been observed under the current contract.",
+    "A 429 response is a source failure, not a successful empty search."
+  ]
+}

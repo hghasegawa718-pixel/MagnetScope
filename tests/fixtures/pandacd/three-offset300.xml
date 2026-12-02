@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:torznab="http://torznab.com/schemas/2015/feed">
+<channel>
+  <title>PandaCD</title>
+  <description>Free music with Creative Commons and artist-permitted content</description>
+  <link>https://pandacd.io</link>
+  <response offset="300" total="340" />
+  <item>
+    <title>Stefan Kartenberg - Music for film: folk editions Vol. 4 [2021] [FLAC Lossless]</title>
+    <guid>https://pandacd.io/release/2438-music-for-film-folk-editions-vol-4/#t6690</guid>
+    <link>https://pandacd.io/release/2438-music-for-film-folk-editions-vol-4/</link>
+    <comments>https://pandacd.io/release/2438-music-for-film-folk-editions-vol-4/#thread</comments>
+    <pubDate>Sun, 19 Apr 2026 18:00:56 +0000</pubDate>
+    <enclosure url="https://pandacd.io/index.php?p=release&amp;action=download&amp;id=6690" length="341872180" type="application/x-bittorrent" />
+    <torznab:attr name="category" value="3040" />
+    <torznab:attr name="category" value="3000" />
+    <torznab:attr name="size" value="341872180" />
+    <torznab:attr name="files" value="15" />
+    <torznab:attr name="grabs" value="0" />
+    <torznab:attr name="seeders" value="1" />
+    <torznab:attr name="leechers" value="0" />
+    <torznab:attr name="peers" value="1" />
+    <torznab:attr name="infohash" value="ABFEADCB99381FD9E0EFB85EF334278F634F8997" />
+    <torznab:attr name="downloadvolumefactor" value="0" />
+    <torznab:attr name="uploadvolumefactor" value="1" />
+    <torznab:attr name="artist" value="Stefan Kartenberg" />
+    <torznab:attr name="album" value="Music for film: folk editions Vol. 4" />
+    <torznab:attr name="year" value="2021" />
+    <torznab:attr name="genre" value="folk, indie, guitar, film, alternative.rock, strings, peaceful, love, travel, cheerful" />
+  </item><item>
+    <title>Stefan Kartenberg - Music for film: folk editions Vol. 4 [2021] [MP3 V0 (VBR)]</title>
+    <guid>https://pandacd.io/release/2438-music-for-film-folk-editions-vol-4/#t6691</guid>
+    <link>https://pandacd.io/release/2438-music-for-film-folk-editions-vol-4/</link>
+    <comments>https://pandacd.io/release/2438-music-for-film-folk-editions-vol-4/#thread</comments>
+    <pubDate>Sun, 19 Apr 2026 18:00:58 +0000</pubDate>
+    <enclosure url="https://pandacd.io/index.php?p=release&amp;action=download&amp;id=6691" length="105263998" type="application/x-bittorrent" />
+    <torznab:attr name="category" value="3010" />
+    <torznab:attr name="category" value="3000" />
+    <torznab:attr name="size" value="105263998" />
+    <torznab:attr name="files" value="15" />
+    <torznab:attr name="grabs" value="0" />
+    <torznab:attr name="seeders" value="1" />
+    <torznab:attr name="leechers" value="0" />
+    <torznab:attr name="peers" value="1" />
+    <torznab:attr name="infohash" value="2C93CE05B9319BD850560D67356681342FE5A29C" />
+    <torznab:attr name="downloadvolumefactor" value="0" />
+    <torznab:attr name="uploadvolumefactor" value="1" />
+    <torznab:attr name="artist" value="Stefan Kartenberg" />
+    <torznab:attr name="album" value="Music for film: folk editions Vol. 4" />
+    <torznab:attr name="year" value="2021" />
+    <torznab:attr name="genre" value="folk, indie, guitar, film, alternative.rock, strings, peaceful, love, travel, cheerful" />
+  </item><item>
+    <title>Stefan Kartenberg - Music for film: folk editions Vol. 4 [2021] [Opus 128 (VBR)]</title>
+    <guid>https://pandacd.io/release/2438-music-for-film-folk-editions-vol-4/#t6692</guid>
+    <link>https://pandacd.io/release/2438-music-for-film-folk-editions-vol-4/</link>
+    <comments>https://pandacd.io/release/2438-music-for-film-folk-editions-vol-4/#thread</comments>
+    <pubDate>Sun, 19 Apr 2026 18:01:00 +0000</pubDate>
+    <enclosure url="https://pandacd.io/index.php?p=release&amp;action=download&amp;id=6692" length="55531370" type="application/x-bittorrent" />
+    <torznab:attr name="category" value="3010" />
+    <torznab:attr name="category" value="3000" />
+    <torznab:attr name="size" value="55531370" />
+    <torznab:attr name="files" value="15" />
+    <torznab:attr name="grabs" value="0" />
+    <torznab:attr name="seeders" value="1" />
+    <torznab:attr name="leechers" value="0" />
+    <torznab:attr name="peers" value="1" />
+    <torznab:attr name="infohash" value="E2D5678CEA3F190E8A33576AFA32DD104CB90FB0" />
+    <torznab:attr name="downloadvolumefactor" value="0" />
+    <torznab:attr name="uploadvolumefactor" value="1" />
+    <torznab:attr name="artist" value="Stefan Kartenberg" />
+    <torznab:attr name="album" value="Music for film: folk editions Vol. 4" />
+    <torznab:attr name="year" value="2021" />
+    <torznab:attr name="genre" value="folk, indie, guitar, film, alternative.rock, strings, peaceful, love, travel, cheerful" />
+  </item></channel>
+</rss>

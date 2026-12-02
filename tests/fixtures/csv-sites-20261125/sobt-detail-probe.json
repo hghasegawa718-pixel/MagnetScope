@@ -1,0 +1,101 @@
+[
+  {
+    "page": 1,
+    "idx": 0,
+    "url": "https://sobt11.vip/doc/bJlJX.html",
+    "status": 200,
+    "bytes": 3218,
+    "btih": [
+      "689E858510C82A5C8043884165257EA34B5EC416"
+    ],
+    "file": "tests\\fixtures\\csv-sites-20261125\\sobt-detail-p1-0.html"
+  },
+  {
+    "page": 1,
+    "idx": 1,
+    "url": "https://sobt11.vip/doc/kQMzE.html",
+    "status": 200,
+    "bytes": 3949,
+    "btih": [
+      "CCEB93630B954C16499FDD0E34DD9991B9187626"
+    ],
+    "file": "tests\\fixtures\\csv-sites-20261125\\sobt-detail-p1-1.html"
+  },
+  {
+    "page": 1,
+    "idx": 2,
+    "url": "https://sobt11.vip/doc/Y9PMg.html",
+    "status": 200,
+    "bytes": 9888,
+    "btih": [
+      "7C7DCA2AC0D7D5C3526FB21FD52B260E6967719E"
+    ],
+    "file": "tests\\fixtures\\csv-sites-20261125\\sobt-detail-p1-2.html"
+  },
+  {
+    "page": 2,
+    "idx": 0,
+    "url": "https://sobt11.vip/doc/dRJPZ.html",
+    "status": 200,
+    "bytes": 5102,
+    "btih": [
+      "8C6517CB64E6D3E936005DE2A7FE3C76FBD258EE"
+    ],
+    "file": "tests\\fixtures\\csv-sites-20261125\\sobt-detail-p2-0.html"
+  },
+  {
+    "page": 2,
+    "idx": 1,
+    "url": "https://sobt11.vip/doc/nqdY8.html",
+    "status": 200,
+    "bytes": 4668,
+    "btih": [
+      "05341204CC7E28AB77770A3504731BD96967B6F8"
+    ],
+    "file": "tests\\fixtures\\csv-sites-20261125\\sobt-detail-p2-1.html"
+  },
+  {
+    "page": 2,
+    "idx": 2,
+    "url": "https://sobt11.vip/doc/PB8px.html",
+    "status": 200,
+    "bytes": 3183,
+    "btih": [
+      "65F32DFE8F7583AC13FB88104C777CD070C97B83"
+    ],
+    "file": "tests\\fixtures\\csv-sites-20261125\\sobt-detail-p2-2.html"
+  },
+  {
+    "page": 3,
+    "idx": 0,
+    "url": "https://sobt11.vip/doc/x7pPB.html",
+    "status": 200,
+    "bytes": 3231,
+    "btih": [
+      "1B5D67A69384CFB1AB0CF99745AC6DFFFC9F27F9"
+    ],
+    "file": "tests\\fixtures\\csv-sites-20261125\\sobt-detail-p3-0.html"
+  },
+  {
+    "page": 3,
+    "idx": 1,
+    "url": "https://sobt11.vip/doc/9dmmv.html",
+    "status": 200,
+    "bytes": 3263,
+    "btih": [
+      "CE589FD112B0F2067FB948D86FBDA56E18C70CAB"
+    ],
+    "file": "tests\\fixtures\\csv-sites-20261125\\sobt-detail-p3-1.html"
+  },
+  {
+    "page": 3,
+    "idx": 2,
+    "url": "https://sobt11.vip/doc/nXW7j.html",
+    "status": 200,
+    "bytes": 3263,
+    "btih": [
+      "166806B686A5DE2CB9F174BA2866CED395AEF694"
+    ],
+    "file": "tests\\fixtures\\csv-sites-20261125\\sobt-detail-p3-2.html"
+  }
+]

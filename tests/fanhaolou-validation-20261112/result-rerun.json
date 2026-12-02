@@ -1,0 +1,8 @@
+{
+  "network_used": false,
+  "tests_exit": 0,
+  "javac_exit": 0,
+  "Android_VM_ADB_used": false,
+  "scope": "FanhaolouSource and dedicated tests only",
+  "previous_failure": "Synthetic DOM mutation parsed BOM before production normalization; test helper corrected, original failure log retained"
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://eztv.yt/api/get-torrents?limit=20&page=1",
+    "bytes": 16924,
+    "sha256": "3f3bdf4f3b7d31460087d173efa44e8a196c3b98dd4d6b2b839cab6bf2bed426",
+    "count": 20,
+    "total": 1104423,
+    "first": "Vienna Game S01E01 720p HEVC x265-MeGusta EZTV"
+  },
+  {
+    "url": "https://eztv.yt/api/get-torrents?limit=20&page=2",
+    "bytes": 16775,
+    "sha256": "e80d8c8dfdffbc531babf86bfe5b4c40a18f682e83faf87faa3a64c030a3dfa5",
+    "count": 20,
+    "total": 1104423,
+    "first": "The Kardashians S08E07 720p HEVC x265-MeGusta EZTV"
+  }
+]

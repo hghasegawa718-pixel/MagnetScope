@@ -1,0 +1,41 @@
+PASS observed ASCII UTF8hex route
+PASS UTF8 bytes encoded rather than UTF16 code units
+PASS supplementary character follows captured legacy form encoder, not standard4byteUTF8
+PASS query punctuation stays inside encoded path segment
+PASS missing query rejected
+PASS blank query rejected
+PASS control characters rejected instead of ambiguous unpadded hex
+PASS unpaired high surrogate not replaced with question mark
+PASS unpaired low surrogate rejected
+PASS actual page1 has10 unique rows despite advertised18
+PASS same contract with or without observed BOM
+PASS all10 observed result hashes retained in order and normalized to lowercase
+PASS detail-verified first hash
+PASS highlight markup stripped
+PASS no speed/download claim
+PASS station fields labeled as reported metadata
+PASS source attribution retained
+PASS actual detail magnet matches observed result path hash
+PASS page base cannot redirect observed root-relative detail path
+PASS duplicate hash card does not create an extra result
+PASS actual explicit0 and no cards accepted
+PASS hyphenated nonexistent query is actual broad results, not guessed empty
+PASS actual homepage searchform is not an empty result page
+PASS challenge not empty
+PASS zero count with cards rejected
+PASS positive count without cards rejected
+PASS unverified detail route rejected
+PASS nonhex detail identity rejected rather than synthesized
+PASS matching cards with wrong site title rejected
+PASS ambiguous multiple result containers rejected
+PASS multiple result summaries are not silently selected
+PASS missing result title prevents silently truncated success
+PASS unrelated hash link outside results cannot manufacture a hit
+PASS production search uses one observed normal form GET and parsed real response
+PASS invalid page rejected before request
+PASS page2 not pretended supported
+PASS page2 no request
+PASS HTTP failure propagated
+PASS no hidden retry
+PASS cancellation preserved without fallback or retry
+ALL 40 FANHAOLOU CHECKS PASSED

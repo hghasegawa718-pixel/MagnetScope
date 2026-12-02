@@ -1,0 +1,122 @@
+[
+  {
+    "file": "direct-ubuntu.html",
+    "original_file": "work/bthub-audit/direct-ubuntu.html",
+    "original_sha256": "0ad112c072a2cf1a92d66dbcffd823e91a9338b58ddf31b34c5a14d949c3456d",
+    "extraction": ".search-item, .search-statu",
+    "fixture_sha256": "96fcbb0f27134797544345141252c3e027fef04ab521717c8f9748be393f1af0",
+    "execution": "Offline parser input only. Scripts/iframes removed; release CONFIG reduced to data declaration."
+  },
+  {
+    "file": "direct-bbb.html",
+    "original_file": "work/bthub-audit/direct-bbb.html",
+    "original_sha256": "fb81e8e813589c9e2ef4f886d21841d2bc4e0e1a48e8185bf80fd0249f2ae6d4",
+    "extraction": ".search-item, .search-statu",
+    "fixture_sha256": "5d4a31bc8fc3cc782ff8002e0f22fdca8b92509a09906b262afdca61499aa7dc",
+    "execution": "Offline parser input only. Scripts/iframes removed; release CONFIG reduced to data declaration."
+  },
+  {
+    "file": "extra-bitsearch.html",
+    "original_file": "work/bthub-audit/extra-bitsearch.html",
+    "original_sha256": "df920acdcb00d0f9146935f74ea1086cf81d55aadcf1eb96ad86bfd4460e5bad",
+    "extraction": ".torrent-results",
+    "fixture_sha256": "4d3f45c07bb00e98233f71290715d47d55566403ba7a54f5cf056e3bc6f09b28",
+    "execution": "Offline parser input only. Scripts/iframes removed; release CONFIG reduced to data declaration."
+  },
+  {
+    "file": "extra-nyaa.html",
+    "original_file": "work/bthub-audit/extra-nyaa.html",
+    "original_sha256": "3e7ed01fd1472bbf63d9b69c7014e82b6707622c7435d0d730d6d3c88e07ee3a",
+    "extraction": "full original data response",
+    "fixture_sha256": "b52c86b7ab7bfadde1d87c6f1fb8300d897bfcfdb731f02f1d4fb050c4abd9f2",
+    "execution": "Offline parser input only. Scripts/iframes removed; release CONFIG reduced to data declaration."
+  },
+  {
+    "file": "extra-archive-metadata.html",
+    "original_file": "work/bthub-audit/extra-archive-metadata.html",
+    "original_sha256": "6eb126fb609fd6585ac7f9478800cebec1455253c4f6c9a8ee8fac6cd7bb1c2c",
+    "extraction": "full original data response",
+    "fixture_sha256": "6eb126fb609fd6585ac7f9478800cebec1455253c4f6c9a8ee8fac6cd7bb1c2c",
+    "execution": "Offline parser input only. Scripts/iframes removed; release CONFIG reduced to data declaration."
+  },
+  {
+    "file": "bitsearch-empty.html",
+    "original_file": "work/app-test/bitsearch-empty.html",
+    "original_sha256": "217fd45a2b898720ad286bc8af439dd679ed480e0befef3c8b339c10276b9f85",
+    "extraction": ".torrent-results, p.text-gray-900",
+    "fixture_sha256": "b7a11b8cbe03e124987f6e2d03e901c99482eda0c26cdadad9b56712ab5e3482",
+    "execution": "Offline parser input only. Scripts/iframes removed; release CONFIG reduced to data declaration."
+  },
+  {
+    "file": "F004-2.html",
+    "original_file": "work/navigation-research/F004-2.html",
+    "original_sha256": "57358a5a9cf2171b684a438983f14dbfa485ace1f124e1b90fbda955414c3399",
+    "extraction": "table.table-darker.caption-top",
+    "fixture_sha256": "30601c86a602ca377848fb970d30a4d98dda8fb2d0f54fa1196b6e57a9fb3ec8",
+    "execution": "Offline parser input only. Scripts/iframes removed; release CONFIG reduced to data declaration."
+  },
+  {
+    "file": "F004-3.html",
+    "original_file": "work/navigation-research/F004-3.html",
+    "original_sha256": "3c3ab05983a3bbefb02fe080cb3ac1c964a6ae3a2f78981ac15f3e75e8043408",
+    "extraction": "table.table-darker.caption-top",
+    "fixture_sha256": "6b4bbc6900d8c4b76dd3b083ef8a499528f60b232729c76f2dd4b8f9411ed86e",
+    "execution": "Offline parser input only. Scripts/iframes removed; release CONFIG reduced to data declaration."
+  },
+  {
+    "file": "F004-0.html",
+    "original_file": "work/navigation-research/F004-0.html",
+    "original_sha256": "95a3c878c63aea85673e1de318de4035963f35f47dec21cb74652fe855793703",
+    "extraction": "title",
+    "fixture_sha256": "a10d76ced99057e88a00c503ec928ec7db3693331697ec73add97436aba56190",
+    "execution": "Offline parser input only. Scripts/iframes removed; release CONFIG reduced to data declaration."
+  },
+  {
+    "file": "A007-31.html",
+    "original_file": "work/navigation-research/A007-31.html",
+    "original_sha256": "2feb7c4262a176579e407ca76ad1b7e04b5aab3b20170ba4a70fcc9a5106d44f",
+    "extraction": "CONFIG",
+    "fixture_sha256": "37eece1c24cb38a25d0a8d778668727251b4c5fab9ac3555fc6ff62f1425463f",
+    "execution": "Offline parser input only. Scripts/iframes removed; release CONFIG reduced to data declaration."
+  },
+  {
+    "file": "A010-0.html",
+    "original_file": "work/navigation-research/A010-0.html",
+    "original_sha256": "660671282403248febb514484db11ecde8c78d174e932250cc8e22aad506f10c",
+    "extraction": "article.resource, form.search, p.sub",
+    "fixture_sha256": "6b443a1d0e3334b0fb857c7223a7aed169119ad4ae73e39cd1d6af0be5308c74",
+    "execution": "Offline parser input only. Scripts/iframes removed; release CONFIG reduced to data declaration."
+  },
+  {
+    "file": "A010-8.html",
+    "original_file": "work/navigation-research/A010-8.html",
+    "original_sha256": "ee40b907a5c7923d70b2226116bd84254ea470ca77e2e9598a922cbbc1ce1595",
+    "extraction": "article.resource, form.search, p.sub",
+    "fixture_sha256": "8c468376fee1e89ae3cf97660ae274cba241d5c896872cb1e6361a7f2236d236",
+    "execution": "Offline parser input only. Scripts/iframes removed; release CONFIG reduced to data declaration."
+  },
+  {
+    "file": "A011-2.html",
+    "original_file": "work/navigation-research/A011-2.html",
+    "original_sha256": "47b018332a50736a6cf2a6fd49e4cc62831adfb2ac1b1fc006feaa4e872dd950",
+    "extraction": "article.resource, form.search, p.sub",
+    "fixture_sha256": "b2474a826b5cd086c55828a56a0918fc550f80beeca06c0d8b7631003c832f55",
+    "execution": "Offline parser input only. Scripts/iframes removed; release CONFIG reduced to data declaration."
+  },
+  {
+    "file": "A011-3.html",
+    "original_file": "work/navigation-research/A011-3.html",
+    "original_sha256": "8f3e8b3e35616212e4f3683f47651e0acbf6e144c6ca8690b6482d206b4bb96e",
+    "extraction": "article.resource, form.search, p.sub",
+    "fixture_sha256": "eaa277f69fe0f24758c2881e605dac0cc69bff0d3535a5e747ee89e09b1e629a",
+    "execution": "Offline parser input only. Scripts/iframes removed; release CONFIG reduced to data declaration."
+  },
+  {
+    "file": "A011-0.html",
+    "original_file": "work/navigation-research/A011-0.html",
+    "original_sha256": "f3fd95e44df0477bab5118262955768a4566ce4b48580e8eaa8bd7ef0c06c13f",
+    "extraction": "a[href^=\"magnet:\"]",
+    "fixture_sha256": "17a1d44fc3c8f150d408a0c46bd0c14d3d8a75e2de7483bf0a6ab1ca65670614",
+    "execution": "Offline parser input only. Scripts/iframes removed; release CONFIG reduced to data declaration."
+  }
+]

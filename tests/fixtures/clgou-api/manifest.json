@@ -1,0 +1,68 @@
+{
+  "searches": {
+    "nezha-p1": {
+      "file": "fixture-nezha-p1.json",
+      "count": 10000,
+      "hashes": [
+        "a178adf9a9cb671fd50ae62c97f3e34cc8508d52",
+        "bcdaf6a298218e3da20ef0baadd555ba9e35f4a7",
+        "be92d95d6fa4d4b1e052cd9c052b455b25052c98",
+        "2c1c5cf9ea5221741317593a2fb4f2a4bec730c8",
+        "08eb8514be9357ec8ce48929464d5c8d2a7cdf08",
+        "c30b2974f6fe57019c56048202f28b0d5e9b4787",
+        "338960fee8e72e8066eba83ab98c231bb2f07ebd",
+        "238fbe4854dbc09c83665943308d5f2fbedc40bf",
+        "ad891d93300bca92e1ae4148b947877749dcff57",
+        "4be655621969195f35762fb16a0124154f6e20e8"
+      ]
+    },
+    "nezha-p2": {
+      "file": "fixture-nezha-p2.json",
+      "count": 10000,
+      "hashes": [
+        "c9ad73f664c0f301cd6a5bfa7df5884bf4e3ae35",
+        "56822c312dee3949a1f5bbe5f92f748071fb8b38",
+        "35da92daf279f9273a95d66fdfc41f667d9166d1",
+        "5ac2832887ca6eeba0d47df34d9098f85976f0a5",
+        "4ebc6ffb0627419690077c6998a39c62292e802c",
+        "663688e0707e24249da4fc184d3551c575b06be1",
+        "ece9ed95852255cef3121f63790bba19bece3e7e",
+        "8c0a39bea1ac95110e5f371975503e43cefceefb",
+        "f5e2a160962be12bd58b6039120e0058785b6663",
+        "86777e68aec7df7be938f1a2b76ac4b6533b3b52"
+      ]
+    },
+    "ghost-p1": {
+      "file": "fixture-ghost-p1.json",
+      "count": 59,
+      "hashes": [
+        "7c47e05c6065a2bc8e7a822d7b1c8e13a75e11ed",
+        "418befa49b317df93d1739e2397f9eb719ada567",
+        "19e0757e9e6d4f876b90b7179bba997503f6184c",
+        "f2d2777778560d6b082b4273862f64e20ea988bf",
+        "693199b23a80257dd00119dd4ba0b301ec06f52d",
+        "a0c0357cf543c2e6bcc4ca6fcd61f530c4bab9a5",
+        "b1c9b66c5229f99ab5ab584c7cc6153741057737",
+        "61718ce588fb5454545c4693b62a658ce0312867",
+        "e578062fb61ac483b8d9dfd6aad8e1f4e1647199",
+        "7ec36aaab68162228eab67016ae7328aa4574d43"
+      ]
+    },
+    "ghost-p2": {
+      "file": "fixture-ghost-p2.json",
+      "count": 59,
+      "hashes": [
+        "4baa6d4070d36503afcbb79a26c90b499fee6c69",
+        "b6f24e5185ff3b577a94e34f9c95f0257fa7d8ec",
+        "d9031c5791fe385a892e5c302b6573a8777c596d",
+        "13f62ac1c2b9c34f2a3373364527030f81d5e6ad",
+        "24a06ede44432e9f468fd691ef2fcc0a19842f20",
+        "ce0acdce7ba4a34c2db0b7f16f4f6aca7a2d8d17",
+        "8bd12f01cacd6d04aa918a1ce14642618dd71301",
+        "e63ba2fec1d1faa3c533060561b24cf5116f696e",
+        "e697f82c71f7c59ce286dc5fbb5fa90b0a9ac3b7",
+        "d1fd545007aeb26a1bf0d7a2b44e22d54d5838d5"
+      ]
+    }
+  }
+}

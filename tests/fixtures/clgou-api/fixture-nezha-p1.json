@@ -1,0 +1,134 @@
+{
+  "code": "SUCCESS",
+  "keywords": "哪吒2.mp4 哪吒2好看还是我好看.mp4 我是哪吒2之英雄归来.mp4",
+  "data": {
+    "count": 10000,
+    "limit": 1000,
+    "list": [
+      {
+        "sname": "哪吒2.mp4",
+        "name": "哪吒2.mp4",
+        "hash": "a178adf9a9cb671fd50ae62c97f3e34cc8508d52",
+        "idx": 0,
+        "size": 3253934453,
+        "size_format": "3.03 GB",
+        "files": 1,
+        "hot": 8132,
+        "created_at": "2026-11-26",
+        "_score": 34.912228
+      },
+      {
+        "sname": "哪吒2好看还是我好看.mp4",
+        "name": "哪吒2好看还是我好看.mp4",
+        "hash": "bcdaf6a298218e3da20ef0baadd555ba9e35f4a7",
+        "idx": 59,
+        "size": 11957847,
+        "size_format": "11.4 MB",
+        "files": 50,
+        "hot": 1204,
+        "created_at": "2026-11-25",
+        "_score": 30.196754
+      },
+      {
+        "sname": "我是哪吒2之英雄归来.mp4",
+        "name": "我是哪吒2之英雄归来.mp4",
+        "hash": "be92d95d6fa4d4b1e052cd9c052b455b25052c98",
+        "idx": 3,
+        "size": 1447364987,
+        "size_format": "1.35 GB",
+        "files": 1,
+        "hot": 5898,
+        "created_at": "2026-11-26",
+        "_score": 29.210419
+      },
+      {
+        "sname": "网黄哪吒2电影院自慰.mp4",
+        "name": "网黄哪吒2电影院*.mp4",
+        "hash": "2c1c5cf9ea5221741317593a2fb4f2a4bec730c8",
+        "idx": 10,
+        "size": 35872696,
+        "size_format": "34.21 MB",
+        "files": 2,
+        "hot": 3651,
+        "created_at": "2026-11-26",
+        "_score": 28.286476
+      },
+      {
+        "sname": "少女哪吒.Nezha.2015.720P.WEB-DL.X264.AAC.2KBT.mkv",
+        "name": "少女哪吒.Nezha.2015.720P.WEB-DL.X264.AAC.2KBT.mkv",
+        "hash": "08eb8514be9357ec8ce48929464d5c8d2a7cdf08",
+        "idx": 0,
+        "size": 2222447004,
+        "size_format": "2.07 GB",
+        "files": 1,
+        "hot": 2776,
+        "created_at": "2026-11-25",
+        "_score": 25.834955
+      },
+      {
+        "sname": "国产网红.推特_噗噗_被肏哭的小哪吒_2.mp4",
+        "name": "国产网红.推特_噗噗_被*哭的小哪吒_2.mp4",
+        "hash": "c30b2974f6fe57019c56048202f28b0d5e9b4787",
+        "idx": 0,
+        "size": 835050576,
+        "size_format": "796.37 MB",
+        "files": 1,
+        "hot": 5894,
+        "created_at": "2026-11-26",
+        "_score": 24.423788
+      },
+      {
+        "sname": "我是哪吒2之英雄归来.2023.HD1080P.国语中字.mp4",
+        "name": "我是哪吒2之英雄归来.2023.HD1080P.国语中字.mp4",
+        "hash": "338960fee8e72e8066eba83ab98c231bb2f07ebd",
+        "idx": 0,
+        "size": 1339107267,
+        "size_format": "1.25 GB",
+        "files": 2,
+        "hot": 4830,
+        "created_at": "2026-11-14",
+        "_score": 23.158798
+      },
+      {
+        "sname": "哪吒2 AI修复超清版 【更多精彩资源尽在 www.cdz423.com】.mp4",
+        "name": "哪吒2 AI修复超清版 【更多精彩资源尽在 www.cdz423.com】.mp4",
+        "hash": "238fbe4854dbc09c83665943308d5f2fbedc40bf",
+        "idx": 0,
+        "size": 15480774929,
+        "size_format": "14.42 GB",
+        "files": 1,
+        "hot": 7289,
+        "created_at": "2026-11-23",
+        "_score": 23.158798
+      },
+      {
+        "sname": "[我是哪吒2之英雄归来].I.Am.Nezha.2.2023.2160p.WEB-DL.HEVC.DDP5.1.3Audios-NukeHD.mp4",
+        "name": "[我是哪吒2之英雄归来].I.Am.Nezha.2.2023.2160p.WEB-DL.HEVC.DDP5.1.3Audios-NukeHD.mp4",
+        "hash": "ad891d93300bca92e1ae4148b947877749dcff57",
+        "idx": 0,
+        "size": 1684907951,
+        "size_format": "1.57 GB",
+        "files": 3,
+        "hot": 5341,
+        "created_at": "2026-11-23",
+        "_score": 20.985027
+      },
+      {
+        "sname": "[电影天堂www.dytt89.com]我是哪吒2之英雄归来-2023_HD国语中字.mp4",
+        "name": "[电影天堂www.dytt89.com]我是哪吒2之英雄归来-2023_HD国语中字.mp4",
+        "hash": "4be655621969195f35762fb16a0124154f6e20e8",
+        "idx": 0,
+        "size": 1971498351,
+        "size_format": "1.84 GB",
+        "files": 1,
+        "hot": 7360,
+        "created_at": "2026-11-18",
+        "_score": 20.503885
+      }
+    ],
+    "page": "1",
+    "size": 10
+  },
+  "tendstamp": 54,
+  "request_id": "d9af3ced-51ac-54fc-17ff-42df2c315437"
+}

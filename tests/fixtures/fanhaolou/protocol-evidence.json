@@ -1,0 +1,24 @@
+{
+  "public_script_file": "work/error-repair-continuation/round3/bthub-user-priority/C304-0.html",
+  "script_SHA256": "dcd720578d7535dd3ad340a80a6fcf82ff7f5981403c8af6079296a9f888003c",
+  "script_HTTP_status": 200,
+  "form_locator": "mysubmit at lines379-386 calls str2hex(utf16to8(value)) then /search/{hex}-1-id-s.html",
+  "encoder_locator": "utf16to8 lines86-104; str2hex lines300-307",
+  "encoding": "legacy UTF-16-unit encoder; BMP printable text agrees with UTF-8; supplementary character surrogate units become two3-byte sequences",
+  "vectors": {
+    "Big Buck Bunny": "426967204275636b2042756e6e79",
+    "中文": "e4b8ade69687",
+    "😀": "eda0bdedb880"
+  },
+  "positive_route_observed": "/search/426967204275636b2042756e6e79-1-id.html",
+  "normal_form_route_observed_in_script": "/search/{hex}-1-id-s.html",
+  "normal_form_s_route_HTTP_observed_for": [
+    "hyphenated-wide.html",
+    "empty.html"
+  ],
+  "detail_sample_hash": "dd8255ecdc7ca55fb0bbf81323d87062db1f6d1c",
+  "detail_binding": "first positive result hash and two observed detail magnet hrefs agree",
+  "pagination": "first page only; actual positive links show page2 but page2 response not verified",
+  "live_Unicode_backend_acceptance": "not measured; vectors establish captured form encoder compatibility, not backend result quality",
+  "new_network_request": false
+}

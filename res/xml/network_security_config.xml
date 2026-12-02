@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Unified global trust anchors for API 24+: ISRG X1/X2/YE/YR, GTS Root R4, Sectigo E46, USERTrust ECC. -->
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="@raw/gts_root_r4" />
+            <certificates src="@raw/gts_root_r4_cross_globalsign" />
+            <certificates src="@raw/isrg_root_x1" />
+            <certificates src="@raw/isrg_root_x2" />
+            <certificates src="@raw/isrg_root_ye" />
+            <certificates src="@raw/isrg_root_yr" />
+            <certificates src="@raw/sectigo_e46_root" />
+            <certificates src="@raw/usertrust_ecc_root" />
+        </trust-anchors>
+    </base-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <domain>10.0.2.2</domain>
+        <domain>127.0.0.1</domain>
+        <domain>localhost</domain>
+        <domain>eclso.fun</domain>
+        <domain>ebb.la</domain>
+        <domain>new-rutor.org</domain>
+        <domain>m0m0m0m.mnmnmnmnmn.com</domain>
+        <domain>m0m0m1m.mnmnmnmnmn.com</domain>
+    </domain-config>
+</network-security-config>

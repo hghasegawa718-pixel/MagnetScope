@@ -1,0 +1,35 @@
+{
+  "status": "dedicated_offline_validation_passed",
+  "checks": 40,
+  "raw_HTTP_source_pins_verified": true,
+  "HTML_fixtures": 5,
+  "source_raw_files_unchanged": true,
+  "fixture_executable_content_removed": true,
+  "network_requests_this_task": 0,
+  "Android_VM_ADB_actions": 0,
+  "shared_runner_and_registration_changed_by_this_task": false,
+  "first_test_failure": "Synthetic DOM mutation passed a leading BOM to jsoup before production BOM normalization; corrected the test document helper, kept first failure log",
+  "unverified": [
+    "current live availability",
+    "Android runtime/TLS/UI",
+    "page2 result parsing",
+    "live supplementary Unicode query behavior",
+    "metadata and content availability for result hashes"
+  ],
+  "files_SHA256": {
+    "src/org/magnetscope/app/FanhaolouSource.java": "ae23a8502c7a5a7b8c337b89afbb2df44fd521bee4686c11875be865f7d61216",
+    "tests/FanhaolouTest.java": "e9ed04145ddc8842c3c52100242b1ddb60d751557d047fd75759b74b5f69b86c",
+    "tests/fixtures/fanhaolou/detail.html": "6590739190e9c95350eb60b87f1f4bcec159ff8c76e3800bc53fa9901e66f0fd",
+    "tests/fixtures/fanhaolou/empty.html": "2135c2e249c4ce2672d514664cc3e1551f29544ba43ab9e012420fdd9b5e46d9",
+    "tests/fixtures/fanhaolou/expected-btih.txt": "d2a0f05c0bec14042bfada5ab6022e2dc469a520870b072be723b781f40ff77d",
+    "tests/fixtures/fanhaolou/homepage.html": "9db1b5bcdbf2c51570ad46bd25f2bd221d62a0472481a3a4de473d924043b646",
+    "tests/fixtures/fanhaolou/hyphenated-wide.html": "a48e10e294c5fcf268ab4892140d1fb63d5cd3db7dfbdfd8b156b29d2f826ea6",
+    "tests/fixtures/fanhaolou/positive.html": "7c4a1e2ce4b827898fc859ce4dcb638adaa331bba81de879ad0119c1e8097d63",
+    "tests/fixtures/fanhaolou/protocol-evidence.json": "a5049dd4cdb46fea26799c9f0fded7d1fd3941e293955054e184e19cda3d47cc",
+    "tests/fixtures/fanhaolou/provenance.json": "9c828c72d75938036a26bf7b768db5942adf51d4bfcb512623a5d834b80fe9c8",
+    "tests/fixtures/fanhaolou/README.md": "a7228b2e15315a3c5d3cb5d5123981912d56940a30ad6f2026ebbcf8b40c2c54",
+    "tests/fanhaolou-validation-20261112/tests-rerun.txt": "de938d4db00e315e19daa5245e95da98f1150bd66f3b5d5aa6130ac8bb05b9df",
+    "tests/fanhaolou-validation-20261112/javac-rerun.txt": "0dc51cd2ed515f0f53d5d42e8d14f85ad25a2019b815bdcbd43a12e9be78802d",
+    "tests/fanhaolou-validation-20261112/result-rerun.json": "d6064bcd370cbd4fc714e26bd96b7cb2c1d0a9f1c3bef0bf2a607a94338f3c99"
+  }
+}

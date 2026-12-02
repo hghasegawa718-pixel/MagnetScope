@@ -1,0 +1,238 @@
+{
+  "base": "https://clg38.xyz",
+  "searches": {
+    "ubuntu-p1": {
+      "file": "search-ubuntu-p1.html",
+      "btihs": [
+        "7a1073bc39e6b0b01e3730227b8ffea6aeac5d59",
+        "7c7dca2ac0d7d5c3526fb21fd52b260e6967719e",
+        "689e858510c82a5c8043884165257ea34b5ec416",
+        "cb8c0c9b486ae6bd257f5fdf41bd8cf8dcd893e9",
+        "e3811b9539cacff680e418124272177c47477157",
+        "fa19c4bd3daf847d74ecae51f959645a52d4a900",
+        "ebd272639a27d4e547d580db6f2576ee277c1d9f",
+        "3cf6aff59afadb17f0bd4a68269c7fd4510334b3",
+        "9126f4415624662189e4f88e66f3f7e7dbd4eb1c",
+        "f59516924f28d068fccb41c35eedfec7a70026f6",
+        "2a501e132638eb2217615588a30a2bc0c924603c",
+        "c88831d8ac9b1f95cf143b75aa5aadfdc8d56475"
+      ]
+    },
+    "ubuntu-p2": {
+      "file": "search-ubuntu-p2.html",
+      "btihs": [
+        "701cc234972e23766754aeb08eb19fe102fb81e1",
+        "698c4806ee6ac635633b082d576488c41b850e70",
+        "aa3750aeb2edefebfd2be1213c8609f70171209c",
+        "e69d3ba625a24af1fbcef68840aa0d21fcc1c313",
+        "789923b52bf8da8367449754baa6e71d436a0639",
+        "87647567e3aa8e1fbb4f172bcb746dabd438bd0a",
+        "ff810f349661b21ea54103a2b5d94c36e5d2f054",
+        "cf7da7ab4d4e6125567bd979994f13bb1f23dddd",
+        "ee55335f2acde309fa645fab11c04750d7e45fa1",
+        "b518d2b3224700eeafd2edc74cc49db778adb5e1",
+        "b31f62fc9b0b25d1299e2778df19a3e750cb6eb3",
+        "0c950f6204c543e6c82af40524ba0f521c48efd0"
+      ]
+    },
+    "debian-p1": {
+      "file": "search-debian-p1.html",
+      "btihs": [
+        "cede3d00a7501bf588090729110f6a4fe319ed2c",
+        "c7f7828db57e41c62b1bfe87bc2f0c5f8cb738ba",
+        "05cf896467ca8f6a6315bf2312f122e8a5d41283",
+        "40f90995a1c16a1bf454d09907f57700f3e8bd64",
+        "5e73a86037fa97175aad63cc8802ce7f645fea46",
+        "cb07f0f9e78cdd42422e81ac2fb38a2d7cd958a1",
+        "71ec6c039b3ada0f6107f691bc215d4ab7319c27",
+        "28683ac2c90a5f6ac111ef0284d300711abdbb6b",
+        "15d225ad6462186bc2b718fce0b07b3c29a2f875",
+        "559a2efc9fd97a4a08219d41ef925a9695b9c0d9",
+        "16bf1738e2a6301e2f20822d869b86880b93820b",
+        "c82ab746b0b7830c644504af309fca13c7966624"
+      ]
+    }
+  },
+  "details": {
+    "https://clg38.xyz/information/piihhpbz42ylahrxgarhxd76u2xkyxkz": {
+      "file": "detail-ubuntu-p1-00.html",
+      "btih": "7a1073bc39e6b0b01e3730227b8ffea6aeac5d59",
+      "title": "ubuntu-14.04-desktop-i386.iso"
+    },
+    "https://clg38.xyz/information/pr64ukwa27k4gutpwip5kkzgbzuwo4m6": {
+      "file": "detail-ubuntu-p1-01.html",
+      "btih": "7c7dca2ac0d7d5c3526fb21fd52b260e6967719e",
+      "title": "Infiniteskills - Learning Ubuntu Linux"
+    },
+    "https://clg38.xyz/information/ncpilbiqzavfzacdrbawkjl6unfv5raw": {
+      "file": "detail-ubuntu-p1-02.html",
+      "btih": "689e858510c82a5c8043884165257ea34b5ec416",
+      "title": "ubuntu-12.04-server"
+    },
+    "https://clg38.xyz/information/zogazg2inltl2jl7l7pudpmm7donre7j": {
+      "file": "detail-ubuntu-p1-03.html",
+      "btih": "cb8c0c9b486ae6bd257f5fdf41bd8cf8dcd893e9",
+      "title": "CBT Nuggets - Ubuntu"
+    },
+    "https://clg38.xyz/information/4oarxfjzzlh7nahedajee4qxprduo4kx": {
+      "file": "detail-ubuntu-p1-04.html",
+      "btih": "e3811b9539cacff680e418124272177c47477157",
+      "title": "ubuntu-13.10-desktop-amd64.iso"
+    },
+    "https://clg38.xyz/information/7im4jpj5v6ch25hmvzi7swleljjnjkia": {
+      "file": "detail-ubuntu-p1-05.html",
+      "btih": "fa19c4bd3daf847d74ecae51f959645a52d4a900",
+      "title": "Win 8.1 Enter x64 Update 3 ( No Metro-Mix-Ico-Ubuntu-Aero ) 4.6.15.  by  Bella..iso"
+    },
+    "https://clg38.xyz/information/5pjhey42e7kokr6vqdnw6jlw5ytxyhm7": {
+      "file": "detail-ubuntu-p1-06.html",
+      "btih": "ebd272639a27d4e547d580db6f2576ee277c1d9f",
+      "title": "A Live TV OS 1.0 - Ubuntu Linux Live TV Streaming OS"
+    },
+    "https://clg38.xyz/information/ht3k75m27lnrp4f5jjucnhd72riqgnft": {
+      "file": "detail-ubuntu-p1-07.html",
+      "btih": "3cf6aff59afadb17f0bd4a68269c7fd4510334b3",
+      "title": "ubuntu-18.04-server-arm64.iso"
+    },
+    "https://clg38.xyz/information/setpiqkwertcdcpe7chgn47x47n5j2y4": {
+      "file": "detail-ubuntu-p1-08.html",
+      "btih": "9126f4415624662189e4f88e66f3f7e7dbd4eb1c",
+      "title": "Lynda - Linux Foundation Cert Prep - HTTP Services (Ubuntu)"
+    },
+    "https://clg38.xyz/information/6wkrnespfdigr7glihbv53p6y6tqajxw": {
+      "file": "detail-ubuntu-p1-09.html",
+      "btih": "f59516924f28d068fccb41c35eedfec7a70026f6",
+      "title": "ubuntu-mate-15.04-desktop-powerpc.iso"
+    },
+    "https://clg38.xyz/information/fjib4ezghdvsef3bkwekgcrlydesiyb4": {
+      "file": "detail-ubuntu-p1-10.html",
+      "btih": "2a501e132638eb2217615588a30a2bc0c924603c",
+      "title": "The Ultimate Ubuntu Handbook - A complete guide to Ubuntu 24.04 [ReadFling]"
+    },
+    "https://clg38.xyz/information/zceddwfmtmpzltyuhn22uwvn7xenkzdv": {
+      "file": "detail-ubuntu-p1-11.html",
+      "btih": "c88831d8ac9b1f95cf143b75aa5aadfdc8d56475",
+      "title": "Комягин В.Б., Резников Ф.А. - Устанавливаем и настраиваем Ubuntu Server 2012-2015 и офисные ПК с Ubuntu - 2015.pdf"
+    },
+    "https://clg38.xyz/information/oaomenexfyrxmz2uv2yi5mm74ebpxapb": {
+      "file": "detail-ubuntu-p2-00.html",
+      "btih": "701cc234972e23766754aeb08eb19fe102fb81e1",
+      "title": "ubuntu-18.04-desktop-amd64.iso"
+    },
+    "https://clg38.xyz/information/nggeqbxonlddkyz3bawvozeiyqnykdtq": {
+      "file": "detail-ubuntu-p2-01.html",
+      "btih": "698c4806ee6ac635633b082d576488c41b850e70",
+      "title": "ubuntu-18.04-desktop-amd64.iso"
+    },
+    "https://clg38.xyz/information/vi3vblvs5xx6x7jl4eqtzbqj64axcie4": {
+      "file": "detail-ubuntu-p2-02.html",
+      "btih": "aa3750aeb2edefebfd2be1213c8609f70171209c",
+      "title": "ubuntu-ja-15.10-desktop-amd64.iso"
+    },
+    "https://clg38.xyz/information/42otxjrfujfpd66o62eebkqneh6mdqyt": {
+      "file": "detail-ubuntu-p2-03.html",
+      "btih": "e69d3ba625a24af1fbcef68840aa0d21fcc1c313",
+      "title": "Ubuntu 18.04"
+    },
+    "https://clg38.xyz/information/pcmshnjl7dnigz2es5klvjxhdvbwubrz": {
+      "file": "detail-ubuntu-p2-04.html",
+      "btih": "789923b52bf8da8367449754baa6e71d436a0639",
+      "title": "ubuntu-14.04.5-desktop-amd64.iso"
+    },
+    "https://clg38.xyz/information/q5shkz7dvkhb7o2pc4v4w5dnvpkdrpik": {
+      "file": "detail-ubuntu-p2-05.html",
+      "btih": "87647567e3aa8e1fbb4f172bcb746dabd438bd0a",
+      "title": "ubuntu-18.04-desktop-amd64.iso.torrent"
+    },
+    "https://clg38.xyz/information/76aq6newmgzb5jkbaorllwkmg3s5f4cu": {
+      "file": "detail-ubuntu-p2-06.html",
+      "btih": "ff810f349661b21ea54103a2b5d94c36e5d2f054",
+      "title": "ubuntu.vdi"
+    },
+    "https://clg38.xyz/information/z562pk2njzqskvt33f4zstytxmpshxo5": {
+      "file": "detail-ubuntu-p2-07.html",
+      "btih": "cf7da7ab4d4e6125567bd979994f13bb1f23dddd",
+      "title": "ubuntu-18.04.2-desktop-amd64.iso"
+    },
+    "https://clg38.xyz/information/5zktgxzkzxrqt6tel6vrdqchkdl6ix5b": {
+      "file": "detail-ubuntu-p2-08.html",
+      "btih": "ee55335f2acde309fa645fab11c04750d7e45fa1",
+      "title": "ubuntu-16.04.6-desktop-amd64.iso"
+    },
+    "https://clg38.xyz/information/wumnfmzci4ao5l6s5xduzre5w54k3npb": {
+      "file": "detail-ubuntu-p2-09.html",
+      "btih": "b518d2b3224700eeafd2edc74cc49db778adb5e1",
+      "title": "ubuntu-mate-14.04.1-dev.34508-desktop-powerpc.iso"
+    },
+    "https://clg38.xyz/information/wmpwf7e3bms5ckm6e54n6gnd45imw3vt": {
+      "file": "detail-ubuntu-p2-10.html",
+      "btih": "b31f62fc9b0b25d1299e2778df19a3e750cb6eb3",
+      "title": "Ubuntu 64-bit 18.04.2 LTS.rar"
+    },
+    "https://clg38.xyz/information/bskq6yqeyvb6nsbk6qcsjoqpkioer36q": {
+      "file": "detail-ubuntu-p2-11.html",
+      "btih": "0c950f6204c543e6c82af40524ba0f521c48efd0",
+      "title": "ubuntu-mate-18.04.3-desktop-i386.iso"
+    },
+    "https://clg38.xyz/information/z3pd2afhkan7lcaja4urcd3kj7rrt3jm": {
+      "file": "detail-debian-p1-00.html",
+      "btih": "cede3d00a7501bf588090729110f6a4fe319ed2c",
+      "title": "debian-8.8.0-amd64-CD-8.iso"
+    },
+    "https://clg38.xyz/information/y73yfdnvpza4mky372d3ylyml6gloof2": {
+      "file": "detail-debian-p1-01.html",
+      "btih": "c7f7828db57e41c62b1bfe87bc2f0c5f8cb738ba",
+      "title": "debian-9.1.0-amd64-DVD-1.iso"
+    },
+    "https://clg38.xyz/information/axhyszdhzkhwuyyvx4rrf4jc5cs5ieud": {
+      "file": "detail-debian-p1-02.html",
+      "btih": "05cf896467ca8f6a6315bf2312f122e8a5d41283",
+      "title": "Aleksey Grebeshkov - Debian Linux Server Setup Essentials for Webhosting and More"
+    },
+    "https://clg38.xyz/information/id4qtfnbyfvbx5cu2cmqp5lxadz6rple": {
+      "file": "detail-debian-p1-03.html",
+      "btih": "40f90995a1c16a1bf454d09907f57700f3e8bd64",
+      "title": "debian-8.7.1-amd64-DVD-1.iso"
+    },
+    "https://clg38.xyz/information/lzz2qybx7klrowvnmpgiqawop5sf72sg": {
+      "file": "detail-debian-p1-04.html",
+      "btih": "5e73a86037fa97175aad63cc8802ce7f645fea46",
+      "title": "debian-8.7.1-armel-kde-CD-1.iso"
+    },
+    "https://clg38.xyz/information/zmd7b6phrtoueqroqgwc7m4kfv6nswfb": {
+      "file": "detail-debian-p1-05.html",
+      "btih": "cb07f0f9e78cdd42422e81ac2fb38a2d7cd958a1",
+      "title": "debian-503-arm-DVD-1.iso"
+    },
+    "https://clg38.xyz/information/ohwgya43hlna6yih62i3yik5jk3tdhbh": {
+      "file": "detail-debian-p1-06.html",
+      "btih": "71ec6c039b3ada0f6107f691bc215d4ab7319c27",
+      "title": "debian-live-13.0.0-amd64-debian-junior.iso"
+    },
+    "https://clg38.xyz/information/fbudvqwjbjpwvqir54bijuyaoenl3o3l": {
+      "file": "detail-debian-p1-07.html",
+      "btih": "28683ac2c90a5f6ac111ef0284d300711abdbb6b",
+      "title": "debian-live-13.1.0-amd64-debian-junior.iso"
+    },
+    "https://clg38.xyz/information/cxjclllemimgxqvxdd6obmd3hqu2f6dv": {
+      "file": "detail-debian-p1-08.html",
+      "btih": "15d225ad6462186bc2b718fce0b07b3c29a2f875",
+      "title": "debian-live-13.2.0-amd64-debian-junior.iso"
+    },
+    "https://clg38.xyz/information/kwnc57e73f5eucbbtva67es2s2k3tqgz": {
+      "file": "detail-debian-p1-09.html",
+      "btih": "559a2efc9fd97a4a08219d41ef925a9695b9c0d9",
+      "title": "debian-live-13.3.0-amd64-debian-junior.iso"
+    },
+    "https://clg38.xyz/information/c27roohcuyyb4lzaqiwyng4grafzhaql": {
+      "file": "detail-debian-p1-10.html",
+      "btih": "16bf1738e2a6301e2f20822d869b86880b93820b",
+      "title": "debian-live-13.4.0-amd64-debian-junior.iso"
+    },
+    "https://clg38.xyz/information/zavlorvqw6bqyzcfasxtbh6kcpdzmzre": {
+      "file": "detail-debian-p1-11.html",
+      "btih": "c82ab746b0b7830c644504af309fca13c7966624",
+      "title": "debian-live-13.5.0-amd64-debian-junior.iso"
+    }
+  }
+}

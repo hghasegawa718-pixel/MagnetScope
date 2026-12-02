@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:torznab="http://torznab.com/schemas/2015/feed">
+<channel>
+  <title>PandaCD</title>
+  <description>Free music with Creative Commons and artist-permitted content</description>
+  <link>https://pandacd.io</link>
+  <response offset="100" total="340" />
+  <item>
+    <title>Film Sounds - Music for Film [2014] [FLAC Lossless]</title>
+    <guid>https://pandacd.io/release/11904-music-for-film/#t35071</guid>
+    <link>https://pandacd.io/release/11904-music-for-film/</link>
+    <comments>https://pandacd.io/release/11904-music-for-film/#thread</comments>
+    <pubDate>Sun, 07 Jun 2026 11:50:42 +0000</pubDate>
+    <enclosure url="https://pandacd.io/index.php?p=release&amp;action=download&amp;id=35071" length="31911333" type="application/x-bittorrent" />
+    <torznab:attr name="category" value="3040" />
+    <torznab:attr name="category" value="3000" />
+    <torznab:attr name="size" value="31911333" />
+    <torznab:attr name="files" value="5" />
+    <torznab:attr name="grabs" value="0" />
+    <torznab:attr name="seeders" value="1" />
+    <torznab:attr name="leechers" value="0" />
+    <torznab:attr name="peers" value="1" />
+    <torznab:attr name="infohash" value="36A5653EFABF97EDC887577E4D38682DAEFCC403" />
+    <torznab:attr name="downloadvolumefactor" value="0" />
+    <torznab:attr name="uploadvolumefactor" value="1" />
+    <torznab:attr name="artist" value="Film Sounds" />
+    <torznab:attr name="album" value="Music for Film" />
+    <torznab:attr name="year" value="2014" />
+    <torznab:attr name="genre" value="science.fiction, scoretrack" />
+  </item><item>
+    <title>Film Sounds - Music for Film [2014] [MP3 V0 (VBR)]</title>
+    <guid>https://pandacd.io/release/11904-music-for-film/#t35072</guid>
+    <link>https://pandacd.io/release/11904-music-for-film/</link>
+    <comments>https://pandacd.io/release/11904-music-for-film/#thread</comments>
+    <pubDate>Sun, 07 Jun 2026 11:50:44 +0000</pubDate>
+    <enclosure url="https://pandacd.io/index.php?p=release&amp;action=download&amp;id=35072" length="12229115" type="application/x-bittorrent" />
+    <torznab:attr name="category" value="3010" />
+    <torznab:attr name="category" value="3000" />
+    <torznab:attr name="size" value="12229115" />
+    <torznab:attr name="files" value="5" />
+    <torznab:attr name="grabs" value="1" />
+    <torznab:attr name="seeders" value="1" />
+    <torznab:attr name="leechers" value="0" />
+    <torznab:attr name="peers" value="1" />
+    <torznab:attr name="infohash" value="5555EA147B1BDBCB13A31AE1C47300EFC429169E" />
+    <torznab:attr name="downloadvolumefactor" value="0" />
+    <torznab:attr name="uploadvolumefactor" value="1" />
+    <torznab:attr name="artist" value="Film Sounds" />
+    <torznab:attr name="album" value="Music for Film" />
+    <torznab:attr name="year" value="2014" />
+    <torznab:attr name="genre" value="science.fiction, scoretrack" />
+  </item><item>
+    <title>Film Sounds - Music for Film [2014] [Opus 128 (VBR)]</title>
+    <guid>https://pandacd.io/release/11904-music-for-film/#t35073</guid>
+    <link>https://pandacd.io/release/11904-music-for-film/</link>
+    <comments>https://pandacd.io/release/11904-music-for-film/#thread</comments>
+    <pubDate>Sun, 07 Jun 2026 11:50:45 +0000</pubDate>
+    <enclosure url="https://pandacd.io/index.php?p=release&amp;action=download&amp;id=35073" length="6884203" type="application/x-bittorrent" />
+    <torznab:attr name="category" value="3010" />
+    <torznab:attr name="category" value="3000" />
+    <torznab:attr name="size" value="6884203" />
+    <torznab:attr name="files" value="5" />
+    <torznab:attr name="grabs" value="0" />
+    <torznab:attr name="seeders" value="1" />
+    <torznab:attr name="leechers" value="0" />
+    <torznab:attr name="peers" value="1" />
+    <torznab:attr name="infohash" value="DF7CA0EC6CC1387D4BABA7673A2E8983C3A1F56E" />
+    <torznab:attr name="downloadvolumefactor" value="0" />
+    <torznab:attr name="uploadvolumefactor" value="1" />
+    <torznab:attr name="artist" value="Film Sounds" />
+    <torznab:attr name="album" value="Music for Film" />
+    <torznab:attr name="year" value="2014" />
+    <torznab:attr name="genre" value="science.fiction, scoretrack" />
+  </item></channel>
+</rss>

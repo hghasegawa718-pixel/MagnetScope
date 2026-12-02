@@ -1,0 +1,26 @@
+[
+  {
+    "hash": "543c7712b8188b06bffa72f780307f5a3cb4e200",
+    "magnet": "magnet:?xt=urn:btih:543c7712b8188b06bffa72f780307f5a3cb4e200&dn=xubuntu-26.10-desktop-amd64.iso",
+    "title": "xubuntu-26.10-desktop-amd64.iso",
+    "size": 5282123776,
+    "files": 1,
+    "created_at": 1794348872
+  },
+  {
+    "hash": "7751f52345b9a0b4bc03782611b9e676d63ce294",
+    "magnet": "magnet:?xt=urn:btih:7751f52345b9a0b4bc03782611b9e676d63ce294&dn=kubuntu-26.04.1-desktop-amd64.iso",
+    "title": "kubuntu-26.04.1-desktop-amd64.iso",
+    "size": 5072990208,
+    "files": 1,
+    "created_at": 1794314535
+  },
+  {
+    "hash": "d62152914a7ee56bf374c144d0a16cb5c859c983",
+    "magnet": "magnet:?xt=urn:btih:d62152914a7ee56bf374c144d0a16cb5c859c983&dn=OBS-Studio-32.1.1-Ubuntu-24.04-x86_64.deb",
+    "title": "OBS-Studio-32.1.1-Ubuntu-24.04-x86_64.deb",
+    "size": 134236436,
+    "files": 1,
+    "created_at": 1793378158
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "status": "ok",
+  "solution": {
+    "response": "[{\"url\": \"https://eztv.wf/ep/2298212/x/\", \"status\": 200, \"hits\": [{\"magnet\": \"magnet:?xt=urn:btih:445626ac49f35298b353d5bc5bd5aa8bedcd96d7&dn=x\", \"title\": \"The Toxic Avenger S28E02\"}]}, {\"url\": \"https://eztv.wf/ep/2250052/x/\", \"status\": 200, \"hits\": [{\"magnet\": \"magnet:?xt=urn:btih:a44ae7331e61e75708fe97691d3f835544645900&dn=x\", \"title\": \"What If S02E08 What if the Avengers Assembled in 1602\"}]}, {\"url\": \"https://eztv.wf/ep/1758003/x/\", \"status\": 200, \"hits\": [{\"magnet\": \"magnet:?xt=urn:btih:fd33b0dd7db9022a810decb6fff17df016595dcb&dn=x\", \"title\": \"Avengers Assemble S01E02 720p WEB H264-BRAVERY\"}]}]",
+    "url": "",
+    "cookies": [],
+    "userAgent": "probe",
+    "elapsedMs": 2400
+  }
+}

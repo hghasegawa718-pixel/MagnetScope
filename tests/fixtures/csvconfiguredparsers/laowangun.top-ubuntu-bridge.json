@@ -1,0 +1,31 @@
+{
+  "status": "ok",
+  "response": [
+    {
+      "magnet": "magnet:?xt=urn:btih:4C6C0944B5353E04A7147FE6B8B952F0A6E68D14",
+      "title": "Windows 7 and Ubuntu's Beautiful Wallpapers",
+      "href": "/detail/69011/J6m9HBKrFWId57-ckBbIyARcZHG"
+    },
+    {
+      "magnet": "magnet:?xt=urn:btih:8B9D7BA9C1871610287750CAA4CE90E40EE1E286",
+      "title": "Ubuntu Desktop",
+      "href": "/detail/3AF2B/YvrxgS675X0eTr3AfCwGv0xXueO"
+    },
+    {
+      "magnet": "magnet:?xt=urn:btih:79EBBF0D0828EBFE09BFF753F1D510220041A041",
+      "title": "Ubuntu 10-10 32-Bit",
+      "href": "/detail/1061A/UUk-3GWew-u9l-TJyTKG8W11e44"
+    },
+    {
+      "magnet": "magnet:?xt=urn:btih:3B01DDC5E0159B4456294EB9C6F1322BF93328F5",
+      "title": "Ubuntu 64-bit",
+      "href": "/detail/9D4A1/Em7TnU0LcqHMAKwvnl4oA-apAFK"
+    },
+    {
+      "magnet": "magnet:?xt=urn:btih:B9C5CE366E6AEE9C679F0C2582A5E637B6F825B6",
+      "title": "ubuntu-8.04-dvd-i386",
+      "href": "/detail/534B1/kSNEDcvgxfnddmmbWgNcDxRu9RO"
+    }
+  ],
+  "elapsedMs": 23650
+}

@@ -1,0 +1,7 @@
+{
+  "scope": "FanhaolouSource and dedicated tests only",
+  "tests_exit": 1,
+  "javac_exit": 0,
+  "network_used": false,
+  "Android_VM_ADB_used": false
+}

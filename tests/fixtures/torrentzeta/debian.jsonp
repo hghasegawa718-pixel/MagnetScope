@@ -1,0 +1,277 @@
+/*O_o*/
+google.search.cse.api1153({
+  "cursor": {
+    "currentPageIndex": 0,
+    "estimatedResultCount": "1470",
+    "moreResultsUrl": "http://www.google.com/cse?oe=utf8&ie=utf8&source=uds&q=debian&safe=off&sort=&cx=000495191132523084442:xfmovb88toi&start=0",
+    "resultCount": "1,470",
+    "searchResultTime": "0.15",
+    "pages": [
+      {
+        "label": 1,
+        "start": "0"
+      },
+      {
+        "label": 2,
+        "start": "10"
+      },
+      {
+        "label": 3,
+        "start": "20"
+      },
+      {
+        "label": 4,
+        "start": "30"
+      },
+      {
+        "label": 5,
+        "start": "40"
+      },
+      {
+        "label": 6,
+        "start": "50"
+      },
+      {
+        "label": 7,
+        "start": "60"
+      },
+      {
+        "label": 8,
+        "start": "70"
+      },
+      {
+        "label": 9,
+        "start": "80"
+      },
+      {
+        "label": 10,
+        "start": "90"
+      }
+    ]
+  },
+  "results": [
+    {
+      "clicktrackUrl": "https://www.google.com/url?client=internal-element-cse&cx=000495191132523084442:xfmovb88toi&opi=88066884&q=https://linuxtracker.org/torrents/ed9d66b16a6cb3e7c8a67713889a72113561471b/&sa=U&ved=2ahUKEwjRlbXuvqOYAxVQp1YBHb6PLvYQFnoECAsQAg&usg=AOvVaw1wAQjOUBCpbMOyk8Zg56QZ&fexp=122108196, 122108195",
+      "content": "3 days ago \u003cb\u003e...\u003c/b\u003e The \u003cb\u003eDebian\u003c/b\u003e Project is an association of individuals who have made common cause to create a free operating system. This operating system is&nbsp;...",
+      "contentNoFormatting": "3 days ago ... The Debian Project is an association of individuals who have made common cause to create a free operating system. This operating system is ...",
+      "title": "\u003cb\u003edebian\u003c/b\u003e-13.8.0-source-BD-2.iso - LinuxTracker",
+      "titleNoFormatting": "debian-13.8.0-source-BD-2.iso - LinuxTracker",
+      "formattedUrl": "https://linuxtracker.org/.../ed9d66b16a6cb3e7c8a67713889a72113561471...",
+      "unescapedUrl": "https://linuxtracker.org/torrents/ed9d66b16a6cb3e7c8a67713889a72113561471b/",
+      "url": "https://linuxtracker.org/torrents/ed9d66b16a6cb3e7c8a67713889a72113561471b/",
+      "visibleUrl": "linuxtracker.org",
+      "richSnippet": {
+        "metatags": {
+          "viewport": "width=device-width, initial-scale=1"
+        }
+      },
+      "breadcrumbUrl": {
+        "host": "linuxtracker.org",
+        "crumbs": [
+          "torrents"
+        ]
+      }
+    },
+    {
+      "clicktrackUrl": "https://www.google.com/url?client=internal-element-cse&cx=000495191132523084442:xfmovb88toi&opi=88066884&q=https://linuxtracker.org/torrents/e687fcbfab769617a697c719faf755122d7e130b/&sa=U&ved=2ahUKEwjRlbXuvqOYAxVQp1YBHb6PLvYQFnoECAcQAg&usg=AOvVaw00h7LV3P39V555b5frYrMj&fexp=122108196, 122108195",
+      "content": "Sep 4, 2024 \u003cb\u003e...\u003c/b\u003e Description ... \u003cb\u003eDebian\u003c/b\u003e is Free Software. \u003cb\u003eDebian\u003c/b\u003e is made of free and open source software and will always be 100% free. Free for anyone to use,&nbsp;...",
+      "contentNoFormatting": "Sep 4, 2024 ... Description ... Debian is Free Software. Debian is made of free and open source software and will always be 100% free. Free for anyone to use, ...",
+      "title": "\u003cb\u003edebian\u003c/b\u003e-12.7.0-amd64-DVD-1.iso - LinuxTracker",
+      "titleNoFormatting": "debian-12.7.0-amd64-DVD-1.iso - LinuxTracker",
+      "formattedUrl": "https://linuxtracker.org/.../e687fcbfab769617a697c719faf755122d7e130b/",
+      "unescapedUrl": "https://linuxtracker.org/torrents/e687fcbfab769617a697c719faf755122d7e130b/",
+      "url": "https://linuxtracker.org/torrents/e687fcbfab769617a697c719faf755122d7e130b/",
+      "visibleUrl": "linuxtracker.org",
+      "richSnippet": {
+        "metatags": {
+          "viewport": "width=device-width, initial-scale=1"
+        }
+      },
+      "breadcrumbUrl": {
+        "host": "linuxtracker.org",
+        "crumbs": [
+          "torrents"
+        ]
+      }
+    },
+    {
+      "clicktrackUrl": "https://www.google.com/url?client=internal-element-cse&cx=000495191132523084442:xfmovb88toi&opi=88066884&q=https://linuxtracker.org/torrents/f102ca7977a800fc64e493269d12432b1d539252/&sa=U&ved=2ahUKEwjRlbXuvqOYAxVQp1YBHb6PLvYQFnoECAwQAg&usg=AOvVaw0jjATNbZj4FMixbpQDXLZ3&fexp=122108196, 122108195",
+      "content": "Aug 10, 2025 \u003cb\u003e...\u003c/b\u003e \u003cb\u003eDebian\u003c/b\u003e is Free Software. \u003cb\u003eDebian\u003c/b\u003e is made of free and open source software and will always be 100% free. Free for anyone to use, modify, and&nbsp;...",
+      "contentNoFormatting": "Aug 10, 2025 ... Debian is Free Software. Debian is made of free and open source software and will always be 100% free. Free for anyone to use, modify, and ...",
+      "title": "\u003cb\u003edebian\u003c/b\u003e-13.0.0-source-DVD-20.iso - LinuxTracker",
+      "titleNoFormatting": "debian-13.0.0-source-DVD-20.iso - LinuxTracker",
+      "formattedUrl": "https://linuxtracker.org/.../f102ca7977a800fc64e493269d12432b1d53925...",
+      "unescapedUrl": "https://linuxtracker.org/torrents/f102ca7977a800fc64e493269d12432b1d539252/",
+      "url": "https://linuxtracker.org/torrents/f102ca7977a800fc64e493269d12432b1d539252/",
+      "visibleUrl": "linuxtracker.org",
+      "richSnippet": {
+        "metatags": {
+          "viewport": "width=device-width, initial-scale=1"
+        }
+      },
+      "breadcrumbUrl": {
+        "host": "linuxtracker.org",
+        "crumbs": [
+          "torrents"
+        ]
+      }
+    },
+    {
+      "clicktrackUrl": "https://www.google.com/url?client=internal-element-cse&cx=000495191132523084442:xfmovb88toi&opi=88066884&q=https://linuxtracker.org/torrents/6f4370df4304609a8793ce2b59178dcc8febf5e2/&sa=U&ved=2ahUKEwjRlbXuvqOYAxVQp1YBHb6PLvYQFnoECAgQAg&usg=AOvVaw17Pg1Z-t4QrCDWwB5HvWT_&fexp=122108196, 122108195",
+      "content": "May 18, 2025 \u003cb\u003e...\u003c/b\u003e Description. The \u003cb\u003eDebian\u003c/b\u003e Project is an association of individuals, sharing a common goal: We want to create a free operating system, freely&nbsp;...",
+      "contentNoFormatting": "May 18, 2025 ... Description. The Debian Project is an association of individuals, sharing a common goal: We want to create a free operating system, freely ...",
+      "title": "\u003cb\u003edebian\u003c/b\u003e-12.11.0-amd64-netinst.iso - LinuxTracker",
+      "titleNoFormatting": "debian-12.11.0-amd64-netinst.iso - LinuxTracker",
+      "formattedUrl": "https://linuxtracker.org/.../6f4370df4304609a8793ce2b59178dcc8febf5e2/",
+      "unescapedUrl": "https://linuxtracker.org/torrents/6f4370df4304609a8793ce2b59178dcc8febf5e2/",
+      "url": "https://linuxtracker.org/torrents/6f4370df4304609a8793ce2b59178dcc8febf5e2/",
+      "visibleUrl": "linuxtracker.org",
+      "richSnippet": {
+        "metatags": {
+          "viewport": "width=device-width, initial-scale=1"
+        }
+      },
+      "breadcrumbUrl": {
+        "host": "linuxtracker.org",
+        "crumbs": [
+          "torrents"
+        ]
+      }
+    },
+    {
+      "clicktrackUrl": "https://www.google.com/url?client=internal-element-cse&cx=000495191132523084442:xfmovb88toi&opi=88066884&q=https://linuxtracker.org/torrents/7a9fdbae3f36e92ab14dc46a69b05d3bc1b9d89a/&sa=U&ved=2ahUKEwjRlbXuvqOYAxVQp1YBHb6PLvYQFnoECAkQAg&usg=AOvVaw3WDg6CN6LcbiuL5UNs9plk&fexp=122108196, 122108195",
+      "content": "Nov 16, 2025 \u003cb\u003e...\u003c/b\u003e The \u003cb\u003eDebian\u003c/b\u003e Project is an association of individuals who have made common cause to create a free operating system. This operating system is&nbsp;...",
+      "contentNoFormatting": "Nov 16, 2025 ... The Debian Project is an association of individuals who have made common cause to create a free operating system. This operating system is ...",
+      "title": "\u003cb\u003edebian\u003c/b\u003e-13.2.0-source-DVD-18.iso - LinuxTracker",
+      "titleNoFormatting": "debian-13.2.0-source-DVD-18.iso - LinuxTracker",
+      "formattedUrl": "https://linuxtracker.org/.../7a9fdbae3f36e92ab14dc46a69b05d3bc1b9d89a/",
+      "unescapedUrl": "https://linuxtracker.org/torrents/7a9fdbae3f36e92ab14dc46a69b05d3bc1b9d89a/",
+      "url": "https://linuxtracker.org/torrents/7a9fdbae3f36e92ab14dc46a69b05d3bc1b9d89a/",
+      "visibleUrl": "linuxtracker.org",
+      "richSnippet": {
+        "metatags": {
+          "viewport": "width=device-width, initial-scale=1"
+        }
+      },
+      "breadcrumbUrl": {
+        "host": "linuxtracker.org",
+        "crumbs": [
+          "torrents"
+        ]
+      }
+    },
+    {
+      "clicktrackUrl": "https://www.google.com/url?client=internal-element-cse&cx=000495191132523084442:xfmovb88toi&opi=88066884&q=https://linuxtracker.org/torrents/b59521b7d2d9956c79e938daa8f4cc6c0c378035/&sa=U&ved=2ahUKEwjRlbXuvqOYAxVQp1YBHb6PLvYQFnoECAMQAg&usg=AOvVaw0omZvQWfQ7zyZBhdm5aQ-4&fexp=122108196, 122108195",
+      "content": "May 24, 2026 \u003cb\u003e...\u003c/b\u003e \u003cb\u003eDebian\u003c/b\u003e systems currently use the Linux kernel. Linux is a completely free piece of software started by Linus Torvalds and supported by thousands&nbsp;...",
+      "contentNoFormatting": "May 24, 2026 ... Debian systems currently use the Linux kernel. Linux is a completely free piece of software started by Linus Torvalds and supported by thousands ...",
+      "title": "\u003cb\u003edebian\u003c/b\u003e-12.12.0-source-DVD-15.iso - LinuxTracker",
+      "titleNoFormatting": "debian-12.12.0-source-DVD-15.iso - LinuxTracker",
+      "formattedUrl": "https://linuxtracker.org/.../b59521b7d2d9956c79e938daa8f4cc6c0c378035...",
+      "unescapedUrl": "https://linuxtracker.org/torrents/b59521b7d2d9956c79e938daa8f4cc6c0c378035/",
+      "url": "https://linuxtracker.org/torrents/b59521b7d2d9956c79e938daa8f4cc6c0c378035/",
+      "visibleUrl": "linuxtracker.org",
+      "richSnippet": {
+        "metatags": {
+          "viewport": "width=device-width, initial-scale=1"
+        }
+      },
+      "breadcrumbUrl": {
+        "host": "linuxtracker.org",
+        "crumbs": [
+          "torrents"
+        ]
+      }
+    },
+    {
+      "clicktrackUrl": "https://www.google.com/url?client=internal-element-cse&cx=000495191132523084442:xfmovb88toi&opi=88066884&q=https://linuxtracker.org/torrents/2d999aadeb0e3e3e9d2e55e292fac904d86e6eb5/&sa=U&ved=2ahUKEwjRlbXuvqOYAxVQp1YBHb6PLvYQFnoECAQQAg&usg=AOvVaw3zfLUIlu8wy9-VasCkL28V&fexp=122108196, 122108195",
+      "content": "May 17, 2026 \u003cb\u003e...\u003c/b\u003e \u003cb\u003eDebian\u003c/b\u003e systems currently use the Linux kernel. Linux is a completely free piece of software started by Linus Torvalds and supported by thousands&nbsp;...",
+      "contentNoFormatting": "May 17, 2026 ... Debian systems currently use the Linux kernel. Linux is a completely free piece of software started by Linus Torvalds and supported by thousands ...",
+      "title": "\u003cb\u003edebian\u003c/b\u003e-live-13.5.0-amd64-standard.iso - LinuxTracker",
+      "titleNoFormatting": "debian-live-13.5.0-amd64-standard.iso - LinuxTracker",
+      "formattedUrl": "https://linuxtracker.org/.../2d999aadeb0e3e3e9d2e55e292fac904d86e6eb5/",
+      "unescapedUrl": "https://linuxtracker.org/torrents/2d999aadeb0e3e3e9d2e55e292fac904d86e6eb5/",
+      "url": "https://linuxtracker.org/torrents/2d999aadeb0e3e3e9d2e55e292fac904d86e6eb5/",
+      "visibleUrl": "linuxtracker.org",
+      "richSnippet": {
+        "metatags": {
+          "viewport": "width=device-width, initial-scale=1"
+        }
+      },
+      "breadcrumbUrl": {
+        "host": "linuxtracker.org",
+        "crumbs": [
+          "torrents"
+        ]
+      }
+    },
+    {
+      "clicktrackUrl": "https://www.google.com/url?client=internal-element-cse&cx=000495191132523084442:xfmovb88toi&opi=88066884&q=https://linuxtracker.org/torrents/6f8b25c508b6622c18598f4cad7ef1fbdd41fc7f/&sa=U&ved=2ahUKEwjRlbXuvqOYAxVQp1YBHb6PLvYQFnoECAUQAg&usg=AOvVaw3k0SteRrAqlTq2gxkWKb9x&fexp=122108196, 122108195",
+      "content": "Mar 14, 2026 \u003cb\u003e...\u003c/b\u003e The \u003cb\u003eDebian\u003c/b\u003e Project is an association of individuals who have made common cause to create a free operating system. This operating system is&nbsp;...",
+      "contentNoFormatting": "Mar 14, 2026 ... The Debian Project is an association of individuals who have made common cause to create a free operating system. This operating system is ...",
+      "title": "\u003cb\u003edebian\u003c/b\u003e-13.4.0-amd64-DVD-1.iso - LinuxTracker",
+      "titleNoFormatting": "debian-13.4.0-amd64-DVD-1.iso - LinuxTracker",
+      "formattedUrl": "https://linuxtracker.org/.../6f8b25c508b6622c18598f4cad7ef1fbdd41fc7f/",
+      "unescapedUrl": "https://linuxtracker.org/torrents/6f8b25c508b6622c18598f4cad7ef1fbdd41fc7f/",
+      "url": "https://linuxtracker.org/torrents/6f8b25c508b6622c18598f4cad7ef1fbdd41fc7f/",
+      "visibleUrl": "linuxtracker.org",
+      "richSnippet": {
+        "metatags": {
+          "viewport": "width=device-width, initial-scale=1"
+        }
+      },
+      "breadcrumbUrl": {
+        "host": "linuxtracker.org",
+        "crumbs": [
+          "torrents"
+        ]
+      }
+    },
+    {
+      "clicktrackUrl": "https://www.google.com/url?client=internal-element-cse&cx=000495191132523084442:xfmovb88toi&opi=88066884&q=https://linuxtracker.org/torrents/99c6a30010f4f33d09183735439fdbaf33cb20b1/&sa=U&ved=2ahUKEwjRlbXuvqOYAxVQp1YBHb6PLvYQFnoECAoQAg&usg=AOvVaw3GD9GJ0nwbCGtZ_8GpKkG3&fexp=122108196, 122108195",
+      "content": "Sep 9, 2019 \u003cb\u003e...\u003c/b\u003e The \u003cb\u003eDebian\u003c/b\u003e Project is an association of individuals who have made common cause to create a free operating system. This operating system is&nbsp;...",
+      "contentNoFormatting": "Sep 9, 2019 ... The Debian Project is an association of individuals who have made common cause to create a free operating system. This operating system is ...",
+      "title": "\u003cb\u003edebian\u003c/b\u003e-live-10.1.0-amd64-kde.iso - LinuxTracker",
+      "titleNoFormatting": "debian-live-10.1.0-amd64-kde.iso - LinuxTracker",
+      "formattedUrl": "https://linuxtracker.org/.../99c6a30010f4f33d09183735439fdbaf33cb20b1...",
+      "unescapedUrl": "https://linuxtracker.org/torrents/99c6a30010f4f33d09183735439fdbaf33cb20b1/",
+      "url": "https://linuxtracker.org/torrents/99c6a30010f4f33d09183735439fdbaf33cb20b1/",
+      "visibleUrl": "linuxtracker.org",
+      "richSnippet": {
+        "metatags": {
+          "viewport": "width=device-width, initial-scale=1"
+        }
+      },
+      "breadcrumbUrl": {
+        "host": "linuxtracker.org",
+        "crumbs": [
+          "torrents"
+        ]
+      }
+    },
+    {
+      "clicktrackUrl": "https://www.google.com/url?client=internal-element-cse&cx=000495191132523084442:xfmovb88toi&opi=88066884&q=https://linuxtracker.org/torrents/bf91c7f5dfe4f52455cf00e3079a75508f533acf/&sa=U&ved=2ahUKEwjRlbXuvqOYAxVQp1YBHb6PLvYQFnoECAYQAg&usg=AOvVaw23EROmiSMGMRaYnnkyNQTL&fexp=122108196, 122108195",
+      "content": "Dec 18, 2022 \u003cb\u003e...\u003c/b\u003e The \u003cb\u003eDebian\u003c/b\u003e Project is an association of individuals who have made common cause to create a free operating system. This operating system is&nbsp;...",
+      "contentNoFormatting": "Dec 18, 2022 ... The Debian Project is an association of individuals who have made common cause to create a free operating system. This operating system is ...",
+      "title": "\u003cb\u003edebian\u003c/b\u003e-live-11.6.0-amd64-kde.iso - LinuxTracker",
+      "titleNoFormatting": "debian-live-11.6.0-amd64-kde.iso - LinuxTracker",
+      "formattedUrl": "https://linuxtracker.org/.../bf91c7f5dfe4f52455cf00e3079a75508f533acf/",
+      "unescapedUrl": "https://linuxtracker.org/torrents/bf91c7f5dfe4f52455cf00e3079a75508f533acf/",
+      "url": "https://linuxtracker.org/torrents/bf91c7f5dfe4f52455cf00e3079a75508f533acf/",
+      "visibleUrl": "linuxtracker.org",
+      "richSnippet": {
+        "metatags": {
+          "viewport": "width=device-width, initial-scale=1"
+        }
+      },
+      "breadcrumbUrl": {
+        "host": "linuxtracker.org",
+        "crumbs": [
+          "torrents"
+        ]
+      }
+    }
+  ],
+  "findMoreOnGoogle": {
+    "url": "https://www.google.com/search?client=ms-google-coop&q=debian&cx=000495191132523084442:xfmovb88toi"
+  }
+});

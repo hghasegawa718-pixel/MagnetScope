@@ -1,0 +1,25 @@
+{
+  "source": "https://torrentgalaxy.online",
+  "observed_at": "2026-11-17",
+  "search_url": "https://torrentgalaxy.online/get-posts/keywords:ubuntu",
+  "positive": {
+    "path": "ubuntu.html",
+    "bytes": 396717,
+    "sha256": "ad2d78399101d7eaf4587a9d909fad2fcc1a9e13102925a6df6ca7f0cc91a531",
+    "result_rows": 41,
+    "unique_btih": 41
+  },
+  "empty_url": "https://torrentgalaxy.online/get-posts/keywords:magnetscope-no-results-zzqv",
+  "empty": {
+    "path": "empty-live.html",
+    "bytes": 121368,
+    "sha256": "0375d54360e2eca53e254e6a448831b19a919391cdfbd9da1ce2c06ae70a47c3",
+    "result_rows": 0,
+    "empty_marker": "No results"
+  },
+  "limitations": [
+    "Only page one has an observed search contract.",
+    "The raw page contains additional hash-like text outside result rows; those strings are not counted as search results.",
+    "HTTP success does not establish that a torrent has an available peer afterward."
+  ]
+}

@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta
+            name="description"
+            content="All Bitcoin and cryptocurrency related news in one place!"
+        />
+        <title>snowfl</title>
+
+        <link rel="shortcut icon" type="image/x-icon" href="favicon.ico" />
+        <link rel="stylesheet" type="text/css" href="spacelab-bs.min.css" />
+        <style type="text/css">
+            a:hover {
+                cursor: pointer;
+            }
+            .form-inline select {
+                width: 8em !important;
+            }
+            .form-inline .form-group {
+                margin-right: 2em;
+            }
+            .spinner {
+                vertical-align: middle;
+            }
+        </style>
+
+        <!--[if lt IE 9]>
+            <script type="text/javascript" src="sv-res.js"></script>
+        <![endif]-->
+    </head>
+
+    <body>
+        <nav class="navbar navbar-default navbar-fixed-top">
+            <div class="container">
+                <div class="header-wrap" style="margin-top: 1em; margin-bottom: 1em">
+                    <form class="form-inline" onsubmit="event.preventDefault();">
+                        <div class="form-group">
+                            <label for="query">keywords</label>
+                            <input
+                                type="text"
+                                name="query"
+                                class="form-control"
+                                placeholder="type here&hellip;"
+                                id="query"
+                            />
+                        </div>
+                        <div class="form-group">
+                            <label for="top">top</label>
+                            <select name="top" id="top" class="form-control">
+                                <option value="NONE">(none)</option>
+                                <option value="24">day</option>
+                                <option value="168">week</option>
+                                <option value="720">month</option>
+                            </select>
+                        </div>
+                        <div class="form-group hide-mobile">
+                            <label for="sort">sort</label>
+                            <select name="sort" id="sort" class="form-control">
+                                <option value="NONE">(none)</option>
+                                <option value="SEED">s</option>
+                                <option value="LEECH">l</option>
+                                <option value="SIZE_ASC">size &uarr;</option>
+                                <option value="SIZE">size &darr;</option>
+                                <option value="DATE">age</option>
+                            </select>
+                        </div>
+                        <div class="form-group hide-mobile" style="display: none">
+                            <label for="nsfw">nsfw</label>
+                            <input
+                                type="checkbox"
+                                name="nsfw"
+                                id="nsfw"
+                                checked
+                                style="position: relative; vertical-align: middle; bottom: 1px"
+                            />
+                        </div>
+                        <div class="form-group">
+                            <label for="filter">filter</label>
+                            <select name="filter" id="filter" class="form-control">
+                                <option value="NONE">(none)</option>
+                            </select>
+                        </div>
+
+                        <div class="btn-group" style="margin-right: 0.5em">
+                            <input
+                                type="button"
+                                value="search"
+                                id="btn-search"
+                                class="btn btn-default"
+                            />
+                            <input
+                                type="button"
+                                value="reset"
+                                id="btn-reset"
+                                class="btn btn-default"
+                            />
+                        </div>
+                        <img id="spinner" class="spinner" src="spinner.gif" style="display: none" />
+                    </form>
+                </div>
+
+                <div style="margin-bottom: 1em">
+                    <div
+                        class="aunit aunit-728"
+                        style="width: 728px; height: 90px; overflow: hidden"
+                    ></div>
+                    <div
+                        class="aunit aunit-320"
+                        style="width: 320px; height: 50px; overflow: hidden"
+                    ></div>
+                    <input type="hidden" id="au-r" value="au1" />
+                    <input type="hidden" id="af-r" value="" />
+                    <input type="hidden" id="ha-max" value="3" />
+                    <input type="hidden" id="ab-msg-show" value="1" />
+                    <input type="hidden" id="msg-sm" value="1" />
+                </div>
+            </div>
+        </nav>
+
+        <div class="container results-wrap">
+            <div id="results" style="display: none">
+                <div id="intro" style="line-height: 2em; display: none"></div>
+
+                <div>
+                    <div style="padding: 0.5em 1em; background-color: #30343b; color: #ffffff">
+                        <div style="float: left">Latest Cryptocurrency News</div>
+                        <img
+                            style="float: right; display: none"
+                            id="spinner-newsfeed"
+                            class="spinner"
+                            src="spinner.gif"
+                        />
+                        <div style="clear: both"></div>
+                    </div>
+                    <div
+                        id="newsfeed"
+                        style="
+                            height: 500px;
+                            overflow-y: auto;
+                            background-color: #fafafa;
+                            padding: 0.5em 1em;
+                        "
+                    ></div>
+
+                    <div style="margin-top: 1em; margin-bottom: 0.5em; font-size: 0.875em">
+                        <div class="pull-left">
+                            <a href="bitcoin-beginners.html" target="_blank"
+                                >Bitcoin for beginners</a
+                            >
+                            &VerticalLine;
+                            <a
+                                href="https://www.youtube.com/watch?v=l1si5ZWLgy0&list=PLPQwGV1aLnTuN6kdNWlElfr2tzigB9Nnj"
+                                target="_blank"
+                                >Youtube</a
+                            >
+                            &VerticalLine;
+                            <a href="https://www.reddit.com/r/Bitcoin/" target="_blank">reddit</a>
+                            &VerticalLine;
+                            <a href="https://bitcointalk.org/" target="_blank">BitcoinTalk</a>
+                            &VerticalLine;
+                            <a href="bitcoin:bc1qgc72f8y5cqu6ge7y705lwn383eu76d5znv5mpk">Donate</a>
+                            &VerticalLine;
+                            <a href="#dmca" data-toggle="modal">dmca</a>
+                        </div>
+                        <div style="clear: both"></div>
+                        <div style="font-size: 0.75em; display: none" id="ab-msg">
+                            If you are using an ad blocker, please consider disabling it on this
+                            site to help with server costs
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <div class="container">
+                <div>
+                    <a href="#load-more" id="load-more" style="display: none">load more&hellip;</a>
+                    <span id="end-reached" style="display: none">(nothing else found)</span>
+                    <img
+                        id="spinner-load-more"
+                        class="spinner"
+                        src="spinner.gif"
+                        style="display: none"
+                    />
+                </div>
+            </div>
+        </footer>
+
+        <div id="template" class="result-item" style="display: none">
+            <div>
+                <strong><span class="name"></span></strong>
+            </div>
+
+            <div>
+                s: <span class="seed"></span>, l: <span class="leech"></span>, size:
+                <span class="size"></span>
+            </div>
+
+            <div>
+                site: <a class="source" target="_blank"></a> &bull; <a class="torrent">torrent</a>
+                <img class="spinner-fetch-link spinner" src="spinner.gif" style="display: none" />
+            </div>
+
+            <div>
+                <span class="category-wrap">type: <span class="category"></span></span>
+            </div>
+
+            <div>
+                <span class="age-wrap">age: <span class="age"></span></span>
+            </div>
+
+            <br />
+        </div>
+
+        <div id="template-feed-item" style="display: none">
+            <a class="title" href="#" target="_blank" style="color: #30343b"></a>
+            <div class="date" style="font-size: 0.875em; opacity: 0.7"></div>
+        </div>
+
+        <div class="modal fade" id="dmca">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-body" style="font-size: 12px">
+                        <p>
+                            snowfl aggregates data from other independent websites. Information
+                            available on snowfl does not contain any file that can be copyrighted.
+                            However, snowfl is in compliance with the Digital Millennium Copyright
+                            Act (DMCA) and removes anything which snowfl is notified infringes the
+                            copyright of any party. If link to your copyrighted material has been
+                            found on snowfl and you want this removed, you must provide a copyright
+                            infringement claim that includes the following information:
+                        </p>
+
+                        <p>
+                            1. Provide evidence of the authorized person to act on behalf of the
+                            owner of an exclusive right that is allegedly infringed.
+                        </p>
+                        <p>
+                            2. Provide sufficient contact information so that you may be contacted
+                            if needed.
+                        </p>
+                        <p>
+                            3. You must also include a valid email address in the format of
+                            username(at)copyrightcompany.
+                        </p>
+                        <p>
+                            4. You must identify in sufficient detail the copyrighted work claimed
+                            to have been infringed.
+                        </p>
+                        <p>
+                            5. A statement that the complaining party has a good-faith belief that
+                            use of the material in the manner complained of is not authorized by the
+                            copyright owner, its agent, or the law.
+                        </p>
+                        <p>
+                            6. A statement that the information in the notification is accurate, and
+                            under penalty of perjury, that the complaining party is authorized to
+                            act on behalf of the owner of an exclusive right that is allegedly
+                            infringed.
+                        </p>
+                        <p>
+                            7. A statement that you are the authorized person to act on behalf of
+                            the owner, or that you are the owner of an exclusive right that is
+                            allegedly being infringed.
+                        </p>
+                        <p>
+                            8. Include the title, origin website and magnet link listed in the
+                            search result which infringes your copyright. You can send maximum 50
+                            items in a single request.
+                        </p>
+                        <p>
+                            Send the infringement notice via email to
+                            xfer2393(at)protonmail(dot)com. snowfl answers by removing your
+                            requested items from the search result.
+                        </p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">
+                            Close
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script type="text/javascript" src="b.min.js?v=gzFayCAjbBhjdYBiCTppmaTKKDWqIg"></script>
+    <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"cf6af2c061f74a20b183cf52e9cdc9e0","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

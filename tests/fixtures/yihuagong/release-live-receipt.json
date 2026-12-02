@@ -1,0 +1,14 @@
+{
+  "requested_url": "https://xn--7ovz63g.com/",
+  "method": "GET",
+  "time_utc": "2026-11-12T02:40:30.167308+00:00",
+  "scope": "Normal public GET; no script execution, account, cookie replay, or mirror retry.",
+  "status": 200,
+  "final_url": "https://xn--7ovz63g.com/",
+  "bytes": 12618,
+  "content_type": "text/html",
+  "sha256": "bee0821b5f465f0d707eb799a3bcc83b947077f5075476843480c6f9bb990550",
+  "body_file": "release-live.html",
+  "distribution_note": "Original response metrics/body_file describe raw evidence, not the inert derived fixture. See provenance.json for both SHA values.",
+  "original_receipt_evidence_path": "work/source-evidence/yihuagong-20261112/raw/release-live-receipt.json"
+}

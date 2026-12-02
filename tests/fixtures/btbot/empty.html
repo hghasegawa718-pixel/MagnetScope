@@ -1,0 +1,783 @@
+
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>搜索结果 - BTbot BT搜索引擎 |  相关资源 - BTbot</title>
+  <meta name="yandex-verification" content="1e462de4a51dfb8e" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="keywords" content="Bittorrent,DHT,torrent search,bt search,dht search,磁力助手,磁力搜索,磁力链接,种子搜索网站,BT搜索,DHT搜索">
+<meta name="description"
+  content="A DHT protocol based, BT magnetic chain search engine using the latest AI technology, can provide magnetic link search BT search seeds search and other powerful functions">
+<meta name="google-site-verification" content="ItXY4QypLjmwMyGUXbm4cGEmqqDf6yfANFmJZmuAi2c" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+<!-- Bootstrap 5 CSS -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet" 
+  integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+
+<!-- Font Awesome for better icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" 
+  integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA==" 
+  crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+<!-- Custom CSS - BTbot 全站统一样式 -->
+<style>
+  /* Unified Color Scheme - 统一配色系统 */
+  :root {
+    --primary-blue: #5B9BD5;
+    --primary-blue-light: #7BB3E0;
+    --primary-blue-dark: #4A8BC2;
+    --primary-blue-bg: rgba(91, 155, 213, 0.08);
+    --primary-blue-border: rgba(91, 155, 213, 0.2);
+    --accent-orange: #FF8C42;
+    --accent-green: #6BCB77;
+    --text-primary: #2C3E50;
+    --text-secondary: #6C757D;
+    --text-muted: #95A5A6;
+    --bg-light: #F8F9FA;
+    --bg-white: #FFFFFF;
+    --border-light: #E9ECEF;
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+    --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.1);
+    
+    /* 兼容旧变量名 */
+    --primary-color: var(--primary-blue);
+    --secondary-color: var(--accent-orange);
+    --accent-color: var(--accent-green);
+    --dark-color: var(--text-primary);
+    --light-color: var(--bg-light);
+  }
+  
+  /* 基础样式 */
+  body {
+    font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-primary);
+  }
+  
+  .navbar-brand {
+    font-weight: 700;
+    letter-spacing: -0.5px;
+  }
+  
+  /* Card 统一样式 */
+  .card {
+    border-radius: 0.5rem;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s ease;
+    border: 1px solid var(--border-light);
+    background: var(--bg-white);
+  }
+  
+  .card:hover {
+    box-shadow: var(--shadow-md);
+  }
+  
+  .card-header {
+    border-bottom: 1px solid var(--border-light);
+  }
+  
+  /* 统一的 Card Header 样式 */
+  .card-header.bg-secondary {
+    background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-blue-light) 100%) !important;
+    border: none;
+    color: white;
+  }
+  
+  /* Button 统一样式 */
+  .btn {
+    border-radius: 0.375rem;
+    transition: all 0.3s ease;
+    font-weight: 500;
+  }
+  
+  .btn-primary {
+    background: var(--primary-blue);
+    border-color: var(--primary-blue);
+    color: white;
+  }
+  
+  .btn-primary:hover {
+    background: var(--primary-blue-dark);
+    border-color: var(--primary-blue-dark);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
+  }
+  
+  .btn-secondary {
+    background: var(--primary-blue);
+    border-color: var(--primary-blue);
+    color: white;
+  }
+  
+  .btn-secondary:hover {
+    background: var(--primary-blue-dark);
+    border-color: var(--primary-blue-dark);
+  }
+  
+  .btn-outline-primary {
+    border-color: var(--primary-blue);
+    color: var(--primary-blue);
+  }
+  
+  .btn-outline-primary:hover {
+    background: var(--primary-blue);
+    border-color: var(--primary-blue);
+    color: white;
+  }
+  
+  .btn-outline-secondary {
+    border-color: var(--border-light);
+    color: var(--text-secondary);
+  }
+  
+  .btn-outline-secondary:hover {
+    background: var(--bg-light);
+    border-color: var(--primary-blue);
+    color: var(--primary-blue);
+  }
+  
+  /* Badge 统一样式 */
+  .badge {
+    font-weight: 500;
+  }
+  
+  .badge.bg-light {
+    background-color: var(--bg-light) !important;
+    color: var(--text-secondary) !important;
+    border: 1px solid var(--border-light);
+  }
+  
+  .badge.bg-secondary {
+    background-color: var(--primary-blue) !important;
+  }
+  
+  /* Torrent Card 统一样式 */
+  .torrent-card {
+    transition: all 0.3s ease;
+    border-left: 3px solid transparent;
+    border: 1px solid var(--border-light);
+  }
+  
+  .torrent-card:hover {
+    transform: translateX(4px);
+    border-left-color: var(--primary-blue);
+    box-shadow: var(--shadow-md) !important;
+    border-color: var(--primary-blue-border);
+  }
+  
+  .torrent-icon {
+    font-size: 1.25rem;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--primary-blue-bg);
+    border-radius: 0.375rem;
+    color: var(--primary-blue);
+  }
+  
+  .torrent-title {
+    font-size: 1rem;
+    line-height: 1.4;
+    transition: color 0.2s ease;
+    color: var(--text-primary);
+  }
+  
+  .torrent-title:hover {
+    color: var(--primary-blue) !important;
+  }
+  
+  .torrent-meta {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+  }
+  
+  .torrent-meta .text-muted {
+    color: var(--text-muted) !important;
+  }
+  
+  /* Copy & Download Buttons */
+  .copy-magnet-btn,
+  .btn-outline-primary.copy-magnet-btn {
+    transition: all 0.3s ease;
+    font-weight: 500;
+    border-color: var(--primary-blue);
+    color: var(--primary-blue);
+    background: transparent;
+  }
+  
+  .copy-magnet-btn:hover {
+    background: var(--primary-blue);
+    color: white;
+    border-color: var(--primary-blue);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
+  }
+  
+  .download-btn,
+  .btn-primary.download-btn,
+  .btn-secondary.download-btn {
+    transition: all 0.3s ease;
+    font-weight: 500;
+    background: var(--primary-blue) !important;
+    border-color: var(--primary-blue) !important;
+    color: white !important;
+  }
+  
+  .download-btn:hover,
+  .btn-primary.download-btn:hover,
+  .btn-secondary.download-btn:hover {
+    background: var(--primary-blue-dark) !important;
+    border-color: var(--primary-blue-dark) !important;
+    color: white !important;
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+  }
+  
+  /* Pagination 统一样式 */
+  .pagination .page-link {
+    color: var(--text-secondary);
+    border-color: var(--border-light);
+    padding: 0.5rem 0.75rem;
+    transition: all 0.3s ease;
+    background: var(--bg-white);
+  }
+  
+  .pagination .page-link:hover {
+    background-color: var(--primary-blue-bg);
+    color: var(--primary-blue);
+    border-color: var(--primary-blue-border);
+    transform: translateY(-1px);
+  }
+  
+  .pagination .page-item.active .page-link {
+    background-color: var(--primary-blue);
+    border-color: var(--primary-blue);
+    color: white;
+  }
+  
+  .pagination-custom .page-link {
+    color: var(--text-secondary);
+    border-color: var(--border-light);
+    padding: 0.5rem 0.75rem;
+    transition: all 0.3s ease;
+    background: var(--bg-white);
+  }
+  
+  .pagination-custom .page-link:hover {
+    background-color: var(--primary-blue-bg);
+    color: var(--primary-blue);
+    border-color: var(--primary-blue-border);
+    transform: translateY(-1px);
+  }
+  
+  .pagination-custom .page-item.active .page-link {
+    background-color: var(--primary-blue);
+    border-color: var(--primary-blue);
+    color: white;
+  }
+  
+  /* Alert 统一样式 */
+  .alert {
+    border-radius: 0.5rem;
+    border: 1px solid var(--border-light);
+  }
+  
+  .alert-light {
+    background-color: var(--bg-white);
+    border-left: 4px solid var(--primary-blue);
+  }
+  
+  /* List Group 统一样式 */
+  .list-group-item {
+    border-color: var(--border-light);
+  }
+  
+  .list-group-item:hover {
+    background-color: var(--bg-light);
+  }
+  
+  /* Form Controls */
+  .form-control {
+    border-color: var(--border-light);
+    transition: all 0.3s ease;
+  }
+  
+  .form-control:focus {
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 0.2rem var(--primary-blue-bg);
+    outline: none;
+  }
+  
+  /* Search Form */
+  .search-form .form-control {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+  
+  .search-form .btn {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+  }
+  
+  /* Enhanced Search Box */
+  .search-form-enhanced {
+    position: relative;
+  }
+  
+  .search-wrapper {
+    position: relative;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  
+  .search-wrapper .input-group {
+    transition: all 0.3s ease;
+  }
+  
+  .search-wrapper .input-group:focus-within {
+    box-shadow: 0 0 0 0.2rem var(--primary-blue-bg);
+  }
+  
+  .search-wrapper .input-group:focus-within .input-group-text {
+    border-color: var(--primary-blue);
+    border-right: none;
+  }
+  
+  .search-wrapper .input-group:focus-within .form-control {
+    border-color: var(--primary-blue);
+    border-left: none;
+  }
+  
+  .search-input {
+    font-size: 1rem;
+    padding: 0.6rem 0.9rem;
+    border-color: var(--border-light);
+    transition: all 0.3s ease;
+    background: var(--bg-white);
+  }
+  
+  .search-input:focus {
+    border-color: var(--primary-blue);
+    outline: none;
+    box-shadow: none;
+  }
+  
+  .search-btn {
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    background: var(--primary-blue);
+    border: none;
+    color: white;
+  }
+  
+  .search-btn:hover {
+    background: var(--primary-blue-dark);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+  }
+  
+  .input-group-text {
+    padding: 0.6rem 0.75rem;
+  }
+  
+  /* File Item */
+  .file-item {
+    padding: 0.5rem;
+    border-bottom: 1px solid var(--border-light);
+  }
+  
+  .file-item:last-child {
+    border-bottom: none;
+  }
+  
+  /* Nav Foot */
+  .nav-foot {
+    background-color: var(--bg-light);
+    padding: 2rem 0;
+  }
+  
+  /* Breadcrumb */
+  .breadcrumb {
+    background: transparent;
+    padding: 0;
+    margin: 0;
+  }
+  
+  .breadcrumb-item a {
+    color: var(--text-secondary);
+    transition: color 0.2s ease;
+  }
+  
+  .breadcrumb-item a:hover {
+    color: var(--primary-blue);
+  }
+  
+  .breadcrumb-item.active {
+    color: var(--text-primary);
+  }
+  
+  /* Text Colors */
+  .text-primary {
+    color: var(--text-primary) !important;
+  }
+  
+  .text-secondary {
+    color: var(--text-secondary) !important;
+  }
+  
+  .text-muted {
+    color: var(--text-muted) !important;
+  }
+  
+  /* Responsive */
+  @media (max-width: 768px) {
+    .torrent-card {
+      margin-bottom: 1rem;
+    }
+    
+    .torrent-title {
+      font-size: 1rem;
+    }
+    
+    /* 移动端搜索框优化 */
+    .search-wrapper {
+      padding: 0 0.5rem;
+    }
+    
+    .search-input {
+      padding: 0.6rem 0.75rem;
+      font-size: 0.95rem;
+    }
+    
+    .search-btn {
+      padding: 0.6rem 1rem;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+    
+    .input-group-text {
+      padding: 0.6rem 0.5rem;
+    }
+  }
+</style>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3BJ81ZV547"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-3BJ81ZV547');
+</script><meta property="og:title" content="Search Torrent Result for " />
+<meta property="og:type" content="website" />
+<meta property="og:description" content="Search Torrent Result for " />
+<meta property="og:url" content="https://btbot.net/zh/torrent/search/ubuntu/0.html" />
+<link rel="canonical" href="https://btbot.net/zh/torrent/search/ubuntu/0.html" />
+
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+  <div class="container">
+    <a href="/zh/" class="navbar-brand">
+      <span style="color:#4285f4">B</span><span style="color:#e94235">T</span><span style="color:#34a853">bot</span>
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain"
+      aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarMain">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link " aria-current="page" href="/zh/">
+            <i class="fas fa-home fa-fw me-1"></i>Home
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link " href="/zh/torrent/list/1.html">
+            <i class="fas fa-list fa-fw me-1"></i>Torrents
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link " href="/zh/game_torrent/list/1.html">
+            <i class="fas fa-list fa-fw me-1"></i>Game Torrents
+          </a>
+        </li>
+      </ul>
+
+      <form class="d-flex search-form" method="get" action="/zh/torrent/search">
+        <div class="input-group">
+          <input class="form-control" type="search" aria-label="Search" name="k" value=""
+            placeholder="Keyword..." />
+          <button class="btn btn-primary" type="submit">
+            <i class="fas fa-search"></i>
+          </button>
+        </div>
+      </form>
+    </div>
+    <div style="width: 320px;height: 50px;" class="mx-3">	<script type="text/javascript">
+		atOptions = {
+			'key' : '26f8dafa53e49ad223b6033651106679',
+			'format' : 'iframe',
+			'height' : 50,
+			'width' : 320,
+			'params' : {}
+		};
+	</script>
+	<script type="text/javascript" src="//placidityelite.com/26f8dafa53e49ad223b6033651106679/invoke.js"></script>
+</div>
+  </div>
+</nav>
+<div class="container py-4">
+  <div class="row justify-content-center overflow-auto p-0 m-0" >
+    <div class="col-4 col-lg-2 p-0 m-0" >	<script async="async" data-cfasync="false" src="//placidityelite.com/6e413ebfcf34bf80ee81deb675ef1219/invoke.js"></script>
+	<div id="container-6e413ebfcf34bf80ee81deb675ef1219"></div>
+</div>
+    <div class="col-4 col-lg-2 p-0 m-0" >	<script async="async" data-cfasync="false" src="//placidityelite.com/7507c8bd38ad7fda187a22e6e9f1962d/invoke.js"></script>
+	<div id="container-7507c8bd38ad7fda187a22e6e9f1962d"></div>
+</div>
+    <div class="col-4 col-lg-2 p-0 m-0" >	<script async="async" data-cfasync="false" src="//placidityelite.com/6a2e4cd9b4fb8ac8b350cf543e9274b4/invoke.js"></script>
+	<div id="container-6a2e4cd9b4fb8ac8b350cf543e9274b4"></div>
+</div>
+  </div>
+
+<div class="alert alert-light shadow-sm mt-3" role="alert">
+  <div class="d-flex align-items-center">
+    <i class="fas fa-search-plus me-3 fs-4" style="color: var(--primary-blue);"></i>
+    <div>
+      <h5 class="mb-0">Search Results</h5>
+      <p class="mb-0">Found <span class="fw-bold" style="color: var(--primary-blue);">0</span> items for "<span class="fst-italic">ubuntu</span>" in 0.000s</p>
+    </div>
+  </div>
+</div>
+
+
+
+
+<nav aria-label="Torrent pagination" class="my-4">
+  <ul class="pagination justify-content-center">
+    <li class="page-item ">
+      <a class="page-link" href="/zh/torrent/search/ubuntu/-1.html" aria-label="Previous">
+        <span aria-hidden="true">&laquo;</span>
+      </a>
+    </li>
+    
+    
+    <li class="page-item">
+      <a class="page-link" href="/zh/torrent/search/ubuntu/1.html" aria-label="Next">
+        <span aria-hidden="true">&raquo;</span>
+      </a>
+    </li>
+  </ul>
+</nav>
+
+
+
+<footer class="mt-3 nav-foot">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-8">
+        <h5 class="text-dark fw-bold mb-2">About BTbot</h5>
+        <p class="text-secondary mb-0 small">
+          BTbot is a powerful decentralized search engine leveraging DHT protocol technology to index and discover digital content. 
+          Our innovative platform automatically aggregates metadata from the distributed network, providing users with efficient 
+          content discovery. As an indexing service, we maintain only metadata for search purposes. Please note that search results 
+          are user-generated and independently indexed - we do not host, distribute, or endorse any content, and users are responsible 
+          for ensuring compliance with local laws and regulations.
+        </p>
+      </div>
+      <div class="col-lg-4">
+        <h5 class="text-dark fw-bold mb-2">Choose Language</h5>
+        <div class="d-flex flex-wrap gap-1 mb-3">
+          <a class="btn btn-sm btn-outline-secondary py-1 px-2" href="/en/">English</a>
+          <a class="btn btn-sm btn-outline-secondary py-1 px-2" href="/zh/">简体中文</a>
+          <a class="btn btn-sm btn-outline-secondary py-1 px-2" href="/ja/">日本語</a>
+          <a class="btn btn-sm btn-outline-secondary py-1 px-2" href="/ko/">한국어</a>
+          <a class="btn btn-sm btn-outline-secondary py-1 px-2" href="/ru/">Русский</a>
+          <a class="btn btn-sm btn-outline-secondary py-1 px-2" href="/vi/">Tiếng Việt</a>
+        </div>
+        
+        <h5 class="text-dark fw-bold mb-2">Quick Links</h5>
+        <div class="d-flex flex-wrap gap-2 small">
+          <a href="/zh/pub/privacy_policy.html" class="text-secondary text-decoration-none">
+            <i class="fas fa-shield-alt me-1"></i>Privacy Policy
+          </a>
+          <a href="/zh/pub/content_removal.html" class="text-secondary text-decoration-none">
+            <i class="fas fa-trash-alt me-1"></i>Content Removal
+          </a>
+          <a href="/zh/pub/contact.html" class="text-secondary text-decoration-none">
+            <i class="fas fa-envelope me-1"></i>Contact Us
+          </a>
+          <a href="/zh/pub/faq.html" class="text-secondary text-decoration-none">
+            <i class="fas fa-question-circle me-1"></i>FAQ
+          </a>
+        </div>
+      </div>
+    </div>
+    
+    <hr class="my-3">
+    
+    <div class="d-flex justify-content-between align-items-center small">
+      <div class="copyright">
+        <p class="mb-0 text-muted">&copy; 2015 ~ 2025 btbot.net</p>
+      </div>
+      <div class="social-links">
+        <a href="#" class="text-secondary me-2"><i class="fab fa-github"></i></a>
+        <a href="#" class="text-secondary me-2"><i class="fab fa-twitter"></i></a>
+        <a href="#" class="text-secondary"><i class="fab fa-telegram"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="text/javascript">
+  function changeLanguage(language) {
+    if (!language) { return; }
+
+    pathname_list = window.location.pathname.split("/");
+    if (pathname_list.length > 2){
+      pathname_list[1] = language;
+      window.location.pathname = pathname_list.join('/');
+    }
+    else {
+      window.location.pathname = '/' + language;
+    }
+  }
+</script></div>
+
+<!-- Toast Notification -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+  <div id="copyToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+    <div class="toast-header bg-success text-white">
+      <i class="fas fa-check-circle me-2"></i>
+      <strong class="me-auto" id="toastTitle">Success</strong>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast" aria-label="Close"></button>
+    </div>
+    <div class="toast-body" id="toastBody">
+      Copied magnet link!
+    </div>
+  </div>
+</div>
+
+<script>
+  // Copy magnet link function - 全站共用
+  function copyMagnetLink(magnetLink) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(magnetLink).then(function() {
+        showCopyToast();
+      }).catch(function() {
+        fallbackCopy(magnetLink);
+      });
+    } else {
+      fallbackCopy(magnetLink);
+    }
+  }
+  
+  function fallbackCopy(magnetLink) {
+    var textArea = document.createElement('textarea');
+    textArea.value = magnetLink;
+    textArea.style.position = 'fixed';
+    textArea.style.opacity = '0';
+    document.body.appendChild(textArea);
+    textArea.select();
+    try {
+      document.execCommand('copy');
+      showCopyToast();
+    } catch (err) {
+      var copiedText = getCopiedText();
+      alert(copiedText);
+    }
+    document.body.removeChild(textArea);
+  }
+  
+  function getCopiedText() {
+    // Try to get from data attribute or use default
+    var toastBody = document.getElementById('toastBody');
+    if (toastBody && toastBody.dataset.copiedText) {
+      return toastBody.dataset.copiedText;
+    }
+    // Default fallback texts by language
+    var lang = document.documentElement.lang || 'en';
+    var texts = {
+      'zh': '已复制磁力链接！',
+      'ja': 'マグネットリンクをコピーしました！',
+      'ko': '마그넷 링크가 복사되었습니다！',
+      'ru': 'Магнитная ссылка скопирована！',
+      'vi': 'Liên kết magnet đã được sao chép！',
+      'en': 'Copied magnet link!'
+    };
+    return texts[lang] || texts['en'];
+  }
+  
+  function showCopyToast() {
+    var toastEl = document.getElementById('copyToast');
+    var copiedText = getCopiedText();
+    
+    // Update toast text
+    var toastBody = document.getElementById('toastBody');
+    if (toastBody) {
+      toastBody.textContent = copiedText;
+    }
+    
+    if (toastEl && typeof bootstrap !== 'undefined') {
+      var toast = new bootstrap.Toast(toastEl, { delay: 3000 });
+      toast.show();
+    } else {
+      alert(copiedText);
+    }
+  }
+  
+  // Auto bind copy buttons on page load
+  document.addEventListener('DOMContentLoaded', function() {
+    var copyButtons = document.querySelectorAll('.copy-magnet-btn[data-hash]');
+    copyButtons.forEach(function(button) {
+      var hash = button.getAttribute('data-hash');
+      if (hash) {
+        button.onclick = function() {
+          copyMagnetLink('magnet:?xt=urn:btih:' + hash);
+        };
+      }
+    });
+  });
+</script>
+
+  <!-- Bootstrap 5 JS Bundle with Popper -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js" 
+          integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" 
+          crossorigin="anonymous"></script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GBW8LNQSPZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-GBW8LNQSPZ');
+</script>
+
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+  (function(m,e,t,r,i,k,a){
+      m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+      m[i].l=1*new Date();
+      for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+      k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+  })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=105511519', 'ym');
+
+  ym(105511519, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/105511519" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</body>
+</html>

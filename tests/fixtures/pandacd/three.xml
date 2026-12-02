@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:torznab="http://torznab.com/schemas/2015/feed">
+<channel>
+  <title>PandaCD</title>
+  <description>Free music with Creative Commons and artist-permitted content</description>
+  <link>https://pandacd.io</link>
+  <response offset="0" total="340" />
+  <item>
+    <title>The Meedie Player Organ - Music from 1914 [2014] [FLAC Lossless]</title>
+    <guid>https://pandacd.io/release/17165-music-from-1914/#t50854</guid>
+    <link>https://pandacd.io/release/17165-music-from-1914/</link>
+    <comments>https://pandacd.io/release/17165-music-from-1914/#thread</comments>
+    <pubDate>Tue, 23 Jun 2026 14:44:53 +0000</pubDate>
+    <enclosure url="https://pandacd.io/index.php?p=release&amp;action=download&amp;id=50854" length="472152595" type="application/x-bittorrent" />
+    <torznab:attr name="category" value="3040" />
+    <torznab:attr name="category" value="3000" />
+    <torznab:attr name="size" value="472152595" />
+    <torznab:attr name="files" value="32" />
+    <torznab:attr name="grabs" value="1" />
+    <torznab:attr name="seeders" value="1" />
+    <torznab:attr name="leechers" value="0" />
+    <torznab:attr name="peers" value="1" />
+    <torznab:attr name="infohash" value="4408CC0263EB5800092D583BAC1830CB4DF191F9" />
+    <torznab:attr name="downloadvolumefactor" value="0" />
+    <torznab:attr name="uploadvolumefactor" value="1" />
+    <torznab:attr name="artist" value="The Meedie Player Organ" />
+    <torznab:attr name="album" value="Music from 1914" />
+    <torznab:attr name="year" value="2014" />
+    <torznab:attr name="genre" value="film, cinematic, wind, happy, peaceful, waltz, march, pipe.organ, ragtime, foxtrot" />
+  </item><item>
+    <title>The Meedie Player Organ - Music from 1914 [2014] [MP3 V0 (VBR)]</title>
+    <guid>https://pandacd.io/release/17165-music-from-1914/#t50855</guid>
+    <link>https://pandacd.io/release/17165-music-from-1914/</link>
+    <comments>https://pandacd.io/release/17165-music-from-1914/#thread</comments>
+    <pubDate>Tue, 23 Jun 2026 14:44:55 +0000</pubDate>
+    <enclosure url="https://pandacd.io/index.php?p=release&amp;action=download&amp;id=50855" length="170076801" type="application/x-bittorrent" />
+    <torznab:attr name="category" value="3010" />
+    <torznab:attr name="category" value="3000" />
+    <torznab:attr name="size" value="170076801" />
+    <torznab:attr name="files" value="32" />
+    <torznab:attr name="grabs" value="1" />
+    <torznab:attr name="seeders" value="0" />
+    <torznab:attr name="leechers" value="0" />
+    <torznab:attr name="peers" value="0" />
+    <torznab:attr name="infohash" value="15DF35D0C16B8D1D331A8A8DE79982DB9B1276E3" />
+    <torznab:attr name="downloadvolumefactor" value="0" />
+    <torznab:attr name="uploadvolumefactor" value="1" />
+    <torznab:attr name="artist" value="The Meedie Player Organ" />
+    <torznab:attr name="album" value="Music from 1914" />
+    <torznab:attr name="year" value="2014" />
+    <torznab:attr name="genre" value="film, cinematic, wind, happy, peaceful, waltz, march, pipe.organ, ragtime, foxtrot" />
+  </item><item>
+    <title>The Meedie Player Organ - Music from 1914 [2014] [Opus 128 (VBR)]</title>
+    <guid>https://pandacd.io/release/17165-music-from-1914/#t50856</guid>
+    <link>https://pandacd.io/release/17165-music-from-1914/</link>
+    <comments>https://pandacd.io/release/17165-music-from-1914/#thread</comments>
+    <pubDate>Tue, 23 Jun 2026 14:44:57 +0000</pubDate>
+    <enclosure url="https://pandacd.io/index.php?p=release&amp;action=download&amp;id=50856" length="125470501" type="application/x-bittorrent" />
+    <torznab:attr name="category" value="3010" />
+    <torznab:attr name="category" value="3000" />
+    <torznab:attr name="size" value="125470501" />
+    <torznab:attr name="files" value="32" />
+    <torznab:attr name="grabs" value="1" />
+    <torznab:attr name="seeders" value="0" />
+    <torznab:attr name="leechers" value="0" />
+    <torznab:attr name="peers" value="0" />
+    <torznab:attr name="infohash" value="AE6D9969FE2C8C9DA1FD4489A4BD211171CE9F4F" />
+    <torznab:attr name="downloadvolumefactor" value="0" />
+    <torznab:attr name="uploadvolumefactor" value="1" />
+    <torznab:attr name="artist" value="The Meedie Player Organ" />
+    <torznab:attr name="album" value="Music from 1914" />
+    <torznab:attr name="year" value="2014" />
+    <torznab:attr name="genre" value="film, cinematic, wind, happy, peaceful, waltz, march, pipe.organ, ragtime, foxtrot" />
+  </item></channel>
+</rss>

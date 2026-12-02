@@ -1,0 +1,170 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge,Chrome=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<title>ubuntu</title>
+<link rel="stylesheet" href="/style/search.css">
+</head>
+<body>
+<div class="header">
+<a href="/" class="home-btn">首页</a>
+<div class="search-container">
+<form action="/search" method="get" id="searchForm" onsubmit="var kw=document.getElementById('searchKw').value.trim();if(!kw){return false;}">
+<div class="input-group">
+<input class="search-input" type="text" name="kw" id="searchKw" value="ubuntu">
+<button class="search-btn" type="submit">搜索</button>
+</div>
+</form>
+</div>
+</div>
+
+<div class="nav">
+<a class=" active" href="/search/ubuntu_ctime_1.html">时间</a>
+<a class="" href="/search/ubuntu_length_1.html">大小</a>
+<a class="" href="/search/ubuntu_click_1.html">热度</a>
+</div>
+
+<div class="info">搜索结果</div>
+
+<div class="container">
+
+
+<div class="result">
+<h3><a href="/18b545207f06c786a04144c6ca8161c920fc8cec.html" target="_blank">Udemy Linux for Beginners- <span class="highlight">Ubuntu</span>- Terminal and Essential Commands 2026-3</a></h3>
+<div class="result-info">
+<span>时间：2026-10-21</span>
+<span>大小：3.16 GB</span>
+</div>
+</div>
+
+<div class="result">
+<h3><a href="/2b8a2be521db175999ae3664b3378288bea3352b.html" target="_blank">[ WebToolTip.com ] Udemy - Deploy Django on <span class="highlight">Ubuntu</span> - Nginx, PostgreSQL, Celery and SSL</a></h3>
+<div class="result-info">
+<span>时间：2026-10-13</span>
+<span>大小：1.63 GB</span>
+</div>
+</div>
+
+<div class="result">
+<h3><a href="/9f3b46970261a26db780383fd2a3bc6d18f829b6.html" target="_blank">Lynda - Linux Foundation Cert Prep - Service Configuration (<span class="highlight">Ubuntu</span>) [AhLaN]</a></h3>
+<div class="result-info">
+<span>时间：2026-09-06</span>
+<span>大小：181.82 MB</span>
+</div>
+</div>
+
+<div class="result">
+<h3><a href="/f2e9eb48aad8d8d574c855f4acae2678fb8765ff.html" target="_blank">[ DevCourseWeb.com ] Udemy - Automate <span class="highlight">Ubuntu</span> Linux SysAdmin tasks in 20 + Ansible examples</a></h3>
+<div class="result-info">
+<span>时间：2026-07-02</span>
+<span>大小：1.09 GB</span>
+</div>
+</div>
+
+<div class="result">
+<h3><a href="/1f65c570cbb560604a399dd5850f0197f8a386ca.html" target="_blank">L4T <span class="highlight">Ubuntu</span> 24.04 Noble Numbat KDE Switchroot + EmulationStation, Steam ARM, SwitchDeck (1.0)</a></h3>
+<div class="result-info">
+<span>时间：2026-06-15</span>
+<span>大小：39.45 GB</span>
+</div>
+</div>
+
+<div class="result">
+<h3><a href="/971648b2303416b21a9c54df926165a3fc7fd9bc.html" target="_blank">Udemy - <span class="highlight">Ubuntu</span> Linux Server Troubleshooting</a></h3>
+<div class="result-info">
+<span>时间：2024-11-05</span>
+<span>大小：1.37 GB</span>
+</div>
+</div>
+
+<div class="result">
+<h3><a href="/51f27e6be5a54b8e25782d30cd1090e86cbd5a1d.html" target="_blank">[ DevCourseWeb.com ] Udemy - <span class="highlight">Ubuntu</span> Network Server</a></h3>
+<div class="result-info">
+<span>时间：2024-10-11</span>
+<span>大小：268.78 MB</span>
+</div>
+</div>
+
+<div class="result">
+<h3><a href="/0ea72cbd7b175c255a984b97802e48d80286eed1.html" target="_blank"><span class="highlight">Ubuntu</span>.Jazz.Sessions.S01.1080p.AMZN.WEBRip.DDP2.0.x264-Cinefeel[rartv]</a></h3>
+<div class="result-info">
+<span>时间：2024-08-21</span>
+<span>大小：42.36 GB</span>
+</div>
+</div>
+
+<div class="result">
+<h3><a href="/c36defdfc6e9d30488261ba7244dd29aec2df43f.html" target="_blank">Deploy and Manage OpenStack on <span class="highlight">Ubuntu</span> - Pike</a></h3>
+<div class="result-info">
+<span>时间：2024-08-11</span>
+<span>大小：2.40 GB</span>
+</div>
+</div>
+
+<div class="result">
+<h3><a href="/df89dd28f1b34f98341983c924f0cae1ab77cd81.html" target="_blank">[ DevCourseWeb.com ] Udemy - <span class="highlight">Ubuntu</span> Linux on VirtualBox quick setup</a></h3>
+<div class="result-info">
+<span>时间：2024-08-06</span>
+<span>大小：326.37 MB</span>
+</div>
+</div>
+
+
+</div>
+
+<div class="container">
+
+<ul class="pagination" id="paginationWrap">
+</ul>
+
+</div>
+
+<script>
+const kw = "ubuntu";
+const orderby = "ctime";
+const page = Number("1");
+const pages = Number("26");
+const preUrl = `/search/${kw}_${orderby}_`;
+
+function renderPagination(){
+  const wrap = document.getElementById('paginationWrap');
+  let html = '';
+
+  if(page > 1){
+    html += `<li><a href="${preUrl}${page-1}.html">上页</a></li>`;
+  }
+
+  let startPage;
+  if(page <= 3){
+    startPage = 1;
+  }else if(page >= pages - 2){
+    startPage = pages - 4;
+  }else{
+    startPage = page - 2;
+  }
+  if(startPage < 1) startPage = 1;
+  let endPage = startPage + 4;
+  if(endPage > pages) endPage = pages;
+
+  for(let p = startPage; p <= endPage; p++){
+    if(p === page){
+      html += `<li><a href="${preUrl}${p}.html" style="color:red;font-weight:bold;">${p}</a></li>`;
+    }else{
+      html += `<li><a href="${preUrl}${p}.html">${p}</a></li>`;
+    }
+  }
+
+  if(page < pages){
+    html += `<li><a href="${preUrl}${page+1}.html">下页</a></li>`;
+  }
+
+  wrap.innerHTML = html;
+}
+renderPagination();
+</script>
+<script src="/style/css.js"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a5fde550cf803f81',t:'MTc5NTU4MDc5Mg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a5fde550cf803f81',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

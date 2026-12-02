@@ -1,0 +1,66 @@
+[
+  {
+    "fixture": "btgoogle-positive.html",
+    "original_file": "work/error-repair-continuation/round2/bthub-coverage/C202-0.html",
+    "original_sha256": "b179763418e49fdaf5c9bab5d9d0ce5183453731ccb0c60f3b00ff2698fd5e2a",
+    "fixture_sha256": "aa7dd414fe07ead91b85c49e58c90ea6d67371b91fc1a9b2727f40bfdf0ce7e4",
+    "extraction": ".bar, #resultsList; remove svg/.mob/scripts/iframes/images/event handlers",
+    "use": "Offline parser input only. No packaged ads, tracking scripts, login tokens, cookies or blocked local-security HTML."
+  },
+  {
+    "fixture": "btgoogle-pending.html",
+    "original_file": "work/error-repair-continuation/round2/bthub-coverage/C203-0.html",
+    "original_sha256": "a205e6dcf89a7046b5753cecd7e3c24213321d6dd6c5ac1e87fe959e6c9d5650",
+    "fixture_sha256": "1ac5acd9c0765935e7b27dcf81a9a3507a21979166635e7eee458ccb9c6c3536",
+    "extraction": ".bar, #resultsList; retain pending .empty hx-get/trigger and h2; omit hints/links",
+    "use": "Offline parser input only. No packaged ads, tracking scripts, login tokens, cookies or blocked local-security HTML."
+  },
+  {
+    "fixture": "btgoogle-exhausted.html",
+    "original_file": "work/error-repair-continuation/round2/bthub-coverage/C203-1.html",
+    "original_sha256": "505788bd291f25e33a5b1b0303041ce14ab056fc4bcff091728b1b1697ebd2fc",
+    "fixture_sha256": "a234a493ed2ea90439b603f23f4de18055904f1ca40384942ba5c7c118abb85b",
+    "extraction": ".bar, #resultsList .empty h2; preserve total2 vs exhausted page2 distinction",
+    "use": "Offline parser input only. No packaged ads, tracking scripts, login tokens, cookies or blocked local-security HTML."
+  },
+  {
+    "fixture": "btgoogle-empty.html",
+    "original_file": "work/error-repair-continuation/round2/bthub-coverage/C204-0.html",
+    "original_sha256": "9d0e6c8b7e67a80cde75692493251d22d2d51cad2aa7f571314d334cc1be768a",
+    "fixture_sha256": "4220cddcc792f6841b1390273f141b2faacb670c45f3a67dba1e37c91e3cde3d",
+    "extraction": ".bar, #resultsList .empty h2; omit recommendations/hints",
+    "use": "Offline parser input only. No packaged ads, tracking scripts, login tokens, cookies or blocked local-security HTML."
+  },
+  {
+    "fixture": "rutor-positive.html",
+    "original_file": "work/error-repair-continuation/round2/bthub-coverage/C203-2.html",
+    "original_sha256": "62ca2f6d29fb1454980f8aefd48373672bd19d1dbb9a8d5bc4f6a66356727925",
+    "fixture_sha256": "47e667269f37d13375e64e07ee2c7de48bd73240e1ff7f9e67bd7030ca5ae6b8",
+    "extraction": "#index only; remove images/scripts/event handlers, retain genuine5BBB result rows",
+    "use": "Offline parser input only. No packaged ads, tracking scripts, login tokens, cookies or blocked local-security HTML."
+  },
+  {
+    "fixture": "rutor-empty.html",
+    "original_file": "work/error-repair-continuation/round2/bthub-coverage/C204-1.html",
+    "original_sha256": "fb3d57428c4d6291a5cdc4b4e9b191ea9ef7c1dec108271144442087386fab60",
+    "fixture_sha256": "bc119a2bb814e8767a7631fa3364c813157ef18aacfd45dff50c33433c54964b",
+    "extraction": "#index only, preserve search count0 and intact tableheader",
+    "use": "Offline parser input only. No packaged ads, tracking scripts, login tokens, cookies or blocked local-security HTML."
+  },
+  {
+    "fixture": "challenge.html",
+    "original_file": "work/error-repair-continuation/round2/bthub-coverage/C201-0.html",
+    "original_sha256": "773dc50f421b82407f769e875f9235a3caa1078fe0f794a8d22ee8be9f3ff8eb",
+    "fixture_sha256": "9c59b7bdf9b8f0ec6c8550b065f1639fc2950322de36f2165afdb50336203ca6",
+    "extraction": "title and visible challenge text only; no challenge script",
+    "use": "Offline parser input only. No packaged ads, tracking scripts, login tokens, cookies or blocked local-security HTML."
+  },
+  {
+    "fixture": "btgoogle-loading-shell.html",
+    "original_file": "work/error-repair-continuation/round2/bthub-coverage/C201-1.html",
+    "original_sha256": "149409fe35eff35554e0f8bce6f0ff4c21d6665daeec2971360e2ee054899c39",
+    "fixture_sha256": "8602a00b929bcd0f797e99e8abc04f1d60d5da92b47c2c923881c38969c18369",
+    "extraction": "#searchResults only; preserve observed hx-get and Searching text, omit unrelated recommendations",
+    "use": "Offline parser input only. No packaged ads, tracking scripts, login tokens, cookies or blocked local-security HTML."
+  }
+]

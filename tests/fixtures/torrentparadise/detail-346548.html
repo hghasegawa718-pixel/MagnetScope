@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Torrent Paradise - Torrent Search Engine</title>
+    <meta name="description" content="Torrent Paradise is search engine that is simple and easy to use.">
+    <link href="offcanvas.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.5.0/css/bootstrap.min.css" integrity="sha256-aAr2Zpq8MZ+YA/D6JtRD3xtrwpEz2IqOS+pWD/7XKIw=" crossorigin="anonymous" />
+	<!--<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+
+		<link href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" integrity="sha384-wvfXpqpZZVQGK6TAh5PVlGOfQNHSoD2xbE+QkPxCAFlNEevoEH3Sl0sibVcOQVnN" crossorigin="anonymous">
+		<link href="https://fonts.googleapis.com/css?family=Passero+One" rel="stylesheet">-->
+    <style>
+      .bd-placeholder-img {
+        font-size: 1.125rem;
+        text-anchor: middle;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+      }
+
+      @media (min-width: 768px) {
+        .bd-placeholder-img-lg {
+          font-size: 3.5rem;
+        }
+      }
+    </style>
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+	<script src="https://cdn.usefathom.com/script.js" data-site="UZQUIILP" defer></script>
+	</head>
+    <body class="bg-light">
+    <nav class="navbar navbar-expand-lg fixed-top navbar-light bg-light">
+    <div class="container">
+  <a class="navbar-brand mr-auto mr-lg-0" href="/"><img src="images/logo.png"></a>
+  <button class="navbar-toggler p-0 border-0" type="button" data-toggle="offcanvas">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="navbar-collapse offcanvas-collapse" id="navbarsExampleDefault">
+    <ul class="navbar-nav mr-auto">
+      <li class="nav-item active">
+        <a class="nav-link" href="/">Home <span class="sr-only">(current)</span></a>
+      </li>
+      <!--<li class="nav-item">
+        <a class="nav-link" href="/recent">Recent Torrents</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="/popular">Popular Torrents</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="/top100">TOP 100 Torrents</a> 
+      </li>-->
+      <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle" href="#" id="dropdown01" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Info / Help</a>
+        <div class="dropdown-menu" aria-labelledby="dropdown01">
+          <a class="dropdown-item" href="/report">DMCA / Torrent removal request</a>
+		  <a class="dropdown-item" href="/stats">Stats</a>
+		  <a class="dropdown-item" href="http://fo6ehkzbzuhuf5nrjlvsdb6a6oxnhawoc43go5bydnk24kgpa5sh3kad.onion">TOR</a>
+        </div>
+      </li>
+    </ul>
+  </div>  </div>
+</nav>
+<main role="main" class="container">
+<br>
+<div class="my-3">
+    <h6 class="pb-0 mb-0">Search Torrents</h6>
+    <div class="media text-muted pt-3">
+
+
+
+<div class="search_wrapper">
+<form id="searchform" class="searchform search_input" action="/search" method="get">
+<span class="search-input__left-icon"><svg width="20" height="21" viewBox="0 0 20 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M9 2.25488C5.13401 2.25488 2 5.38889 2 9.25488C2 13.1209 5.13401 16.2549 9 16.2549C10.8867 16.2549 12.5991 15.5084 13.858 14.2947C13.884 14.2611 13.9124 14.2287 13.9433 14.1978C13.9741 14.1669 14.0065 14.1385 14.0402 14.1125C15.2537 12.8537 16 11.1415 16 9.25488C16 5.38889 12.866 2.25488 9 2.25488ZM16.0321 14.8724C17.2636 13.3327 18 11.3798 18 9.25488C18 4.28432 13.9706 0.254883 9 0.254883C4.02944 0.254883 0 4.28432 0 9.25488C0 14.2254 4.02944 18.2549 9 18.2549C11.1251 18.2549 13.0782 17.5183 14.6179 16.2866L18.2933 19.962C18.6838 20.3525 19.317 20.3525 19.7075 19.962C20.098 19.5715 20.098 18.9383 19.7075 18.5478L16.0321 14.8724Z" fill="#5653D2"></path>
+</svg></span>
+<button class="search-input__button search-input__button--back" type="button"><svg id="arrow-left" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-left">
+<line x1="19" y1="12" x2="5" y2="12"></line>
+<polyline points="12 19 5 12 12 5"></polyline>
+</svg></button>
+<button class="search-input__button search-input__button--search" onclick="this.form.submit();" type="button"><i class="fa fa-search"></i></button>
+<input type="text" placeholder="Search" autocomplete="off" autofocus="" name="q" value="" class="autocomplate ui-autocomplete-input" id="search_input" autocapitalize="off" autocorrect="off" spellcheck="off">
+<button class="search-input__clear" type="button" onclick="ClearFields();"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M18 6L6 18" stroke="#585D72" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<path d="M6 6L18 18" stroke="#585D72" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</svg><span class="search-input__clear-border"> </span></button>
+<div class="search-input__suggestions-list"><ul class="ui-autocomplete ui-front ui-menu ui-widget ui-widget-content" id="ui-id-1" tabindex="0" style="display: none;"></ul></div>
+</form>
+</div>
+
+
+    </div>
+  </div>
+  
+  
+  <div class="my-3 p-3 bg-white rounded shadow-sm" style="border-style:solid;border-color: #529629; border-width: 1px;">
+                <div class="header">
+                    <h1>Ubuntu 12.04 Beta 1 Server 64-bit</h1>
+                    <hr>
+                    <div class="row">
+                        <div class="col-sm-6 peer-info">
+                            <span class="seeders"><i class="fa fa-arrow-up"></i> Seeders: 1</span>&nbsp;  <span class="leechers"><i class="fa fa-arrow-down"></i> Leechers: 0</span>
+                        </div>
+                        <div class="col-sm-6 main-btns">
+                           <!-- <a href="/s-download.php?hash=" class="btn btn-warning" title="Direct Download"><i class="fa fa-download"></i> Direct Download</a> -->
+                  
+                          <!--  <a href="https://itorrents.org/torrent/.torrent" class="btn btn-success" title="Download .torrent file"><i class="fa fa-download"></i> Download .torrent file (itorrents.org)</a> -->
+                            <a title="Magnet link" href="magnet:?xt=urn:btih:152b096fc45fd492b64167ad19c5fe4dab1cadf2&dn=Ubuntu+12.04+Beta+1+Server+64-bit&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969&tr=udp%3A%2F%2Fzer0day.ch%3A1337&tr=udp%3A%2F%2Fopen.demonii.com%3A1337&tr=udp%3A%2F%2Ftracker.coppersurfer.tk%3A6969&tr=udp%3A%2F%2Fexodus.desync.com%3A6969" class="btn btn-danger"><i class="fa fa-magnet"></i> Download This Torrent (Magnet Link)</a>
+                            <a style="color:white;" title="Search this torrent on google" href="https://www.google.com/search?q=152B096FC45FD492B64167AD19C5FE4DAB1CADF2" class="btn btn-info"><i class="fa fa-search"></i> Torrent Source</a>
+
+<br>
+<br>
+                        </div>
+                    </div>
+
+                    <div class="jsTree">
+                       <div id="cTree"><div class="table-responsive">
+<table class="table table-bordered table-sm table-hover table-striped">
+<thead>
+<tr>
+<th class="hdr-name" style="width:auto;">
+<div>Ubuntu 12.04 Beta 1 Server 64-bit</div>
+</th>
+</tr></thead>
+<tbody> <tr class="table-default">
+</tr><tr class="table-default"><td>Ubuntu 12.04 Beta 1 Server 64-bit <span>694.29 MB</span></td></tr>
+</tbody></table></div></div>
+                       <center>
+                       </center>
+                    <div class="advanced-info">
+                        <div class="row">
+                        <center>
+                        <br>
+                        
+                        </center><br>
+                            <div class="col-sm-6">
+                                <ul style="list-style: none;">
+                                    <li><button class="btn btn-dark btn-sm" href="https://www1.thepiratebay3.to/torrent/7079070/Ubuntu_12_04_Beta_1_Server_64_bit" onclick="">Direct Download</button></li>                                  
+                                    <br><li><span class="advanced-info-title"><b>Torrent indexed:</b></span> 1142 days</li>
+                                    <br><li><span class="advanced-info-title"><b>Torrent updated:</b></span> 2023-10-10</li>
+                                </ul>
+                            </div>
+                            <div class="col-sm-6">
+                                <ul style="list-style: none;">
+                                    <li><span class="advanced-info-title"><b>Torrent hash:</b></span> 152B096FC45FD492B64167AD19C5FE4DAB1CADF2</li><br>
+                                    <li><span class="advanced-info-title"><b>Torrent size:</b></span> 694.29 MB</li>
+                                    <br><li><span class="advanced-info-title"><b>Torrent category:</b></span>
+										Applications									</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <center>
+                        </center>
+                        <center><br><br>
+<div style="border-style:solid;border-color: #6c757d; border-width: 1px;">
+<br>
+<h4 style="color:#6c757d;">More torrents</h4>
+<a class="btn btn-secondary" href="/search.php?q=">Related Torrents</a><br><br>
+</div>
+<br>
+					<div style="border-style:solid;border-color: #529629; border-width: 1px;" align="center">
+
+
+					<br>
+					<div class="comments-block"><h4 style="color:#28a745;">Comments</h4>
+    <button class="btn btn-success" id="show-comments" onclick="disqus();return false;">Load Comments</button>
+</div>
+<div id="disqus_thread"></div>                                 
+          <br>
+
+					</div>
+<div id="data">
+
+</div>
+</center></div>
+<br>
+<div align="right">
+    <a class="btn btn-warning btn-sm" href="#">Report suspicious or fake torrent</a>
+</div><br><br>
+
+<center>
+	  <img src="/img/logo_footer.png"><br>
+<!--<div style="font-family:Arial; font-size:72px;"><b style="color:#E7C43A;">Torrent</b> <b style="color:#529629;">Paradise</b>
+</div>-->
+    <a style="font-family:Arial; font-size:18px;" href="https://community.torrentparadise.org">Community</a> - <a style="font-family:Arial; font-size:18px;" href="https://community.torrentparadise.org/torrents-upload.php">Add torrent to search results</a> - <a style="font-family:Arial; font-size:18px;" href="/stats">Stats</a> - <a style="font-family:Arial; font-size:18px;" href="/report">DMCA - Removal Request</a> - <!--<a style="font-family:Arial; font-size:18px;" href="javascript:aler('Soon');">Humillation Hall</a> --> <a style="font-family:Arial; font-size:18px;" href="http://fo6ehkzbzuhuf5nrjlvsdb6a6oxnhawoc43go5bydnk24kgpa5sh3kad.onion">TOR</a> - <a style="font-family:Arial; font-size:18px;" href="javascript:alert('For anything else: admin at torrentparadise.to. For legal matters: legal at torrentparadise.to')">Contact</a>
+</center>
+<center style="font-family:Arial;"><a href="https://bitcoin.org">BTC:</a> <b style="color:rgb(210, 127, 21);">13uHKcvKFUuJvkmX2XbDuxFHueDoqaeBSi</b></center>
+<br><center>
+
+
+<div id="container-22c99b0a6d76406ab993634cadc09db1"></div>
+</center></div></div></div>
+
+  </div>
+</main>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.5.0/js/bootstrap.min.js" integrity="sha256-OFRAJNoaD8L3Br5lglV7VyLRf0itmoBzWUoM+Sji4/8=" crossorigin="anonymous"></script>
+
+<script src="offcanvas.js"></script>
+
+
+<script>
+
+$(document).on("click",'#loadMorep', function(e) {
+		
+			var page=$(this).data('page');
+			page++;
+			var t=$(this);
+			t.html("Loading...");
+			t.attr("disabled", true);
+			$.ajax({
+					   type: "get",
+					   url: "https://torrentparadise.la/data.php?page="+page+"&q=",
+					  
+					   success: function(data)
+					   {
+						if(data==''){
+							$("#loadMorep").hide();
+						}else{
+							$(".torsearch").append(data);
+						}
+						$(this).data('page',page);
+						t.html("More Torrent Results");
+						t.attr("disabled", false);
+					   },
+					   error:function(data){
+						$("#loadMorep").hide();
+						t.html("More Torrent Results");
+						t.attr("disabled", false);
+					   }
+					 });
+					 
+					 
+	//alert(ff);
+	});
+</script>
+
+</body></html>

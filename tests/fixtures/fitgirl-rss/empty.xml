@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"
+	xmlns:content="http://purl.org/rss/1.0/modules/content/"
+	xmlns:wfw="http://wellformedweb.org/CommentAPI/"
+	xmlns:dc="http://purl.org/dc/elements/1.1/"
+	xmlns:atom="http://www.w3.org/2005/Atom"
+	xmlns:sy="http://purl.org/rss/1.0/modules/syndication/"
+	xmlns:slash="http://purl.org/rss/1.0/modules/slash/"
+	
+	xmlns:georss="http://www.georss.org/georss"
+	xmlns:geo="http://www.w3.org/2003/01/geo/wgs84_pos#"
+	>
+
+<channel>
+	<title>You searched for ubuntu - FitGirl Repacks</title>
+	<atom:link href="https://fitgirl-repacks.site/?s=ubuntu&#038;feed=rss2" rel="self" type="application/rss+xml" />
+	<link>https://fitgirl-repacks.site/</link>
+	<description>The ONLY official site for FitGirl Repacks. Every single FG repack installer has a link inside, which leads here. Do not fall for fake and scam sites, which are using my name.</description>
+	<lastBuildDate>Wed, 18 Nov 2026 20:34:15 +0000</lastBuildDate>
+	<language>en-US</language>
+	<sy:updatePeriod>
+	hourly	</sy:updatePeriod>
+	<sy:updateFrequency>
+	1	</sy:updateFrequency>
+	<generator>https://wordpress.org/?v=7.1.5</generator>
+
+<image>
+	<url>https://fitgirl-repacks.site/wp-content/uploads/2016/08/cropped-icon-32x32.jpg</url>
+	<title>You searched for ubuntu - FitGirl Repacks</title>
+	<link>https://fitgirl-repacks.site/</link>
+	<width>32</width>
+	<height>32</height>
+</image> 
+<site xmlns="com-wordpress:feed-additions:1">114849652</site></channel>
+</rss>
+
+<!--
+Performance optimized by W3 Total Cache. Learn more: https://www.boldgrid.com/w3-total-cache/?utm_source=w3tc&utm_medium=footer_comment&utm_campaign=free_plugin
+
+Object Caching 29/33 objects using Redis
+Page Caching using Redis 
+Database Caching 3/5 queries in 0.406 seconds using Redis
+
+Served from: fitgirl-repacks.site @ 2026-11-19 01:01:49 by W3 Total Cache
+-->

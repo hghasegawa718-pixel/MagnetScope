@@ -1,0 +1,22 @@
+{
+ "ubuntu": {
+  "search": "https://kickass.sx/search/ubuntu/",
+  "details": [
+   "https://kickass.sx/udemy-ubuntu-linux-users-groups-and-permissions-complete-guide-t6759825.html",
+   "https://kickass.sx/udemy-deploy-django-on-ubuntu-nginx-postgresql-celery-and-ssl-t6563285.html",
+   "https://kickass.sx/ubuntu-linux-bible-11e-by-david-clinton-epub-nonfiction-t6536505.html",
+   "https://kickass.sx/udemy-master-generative-ai-for-ubuntu-linux-with-azure-beginner-t6463748.html",
+   "https://kickass.sx/the-ultimate-ubuntu-handbook-a-complete-guide-to-ubuntu-24-04-true-pdf-t6459919.html"
+  ]
+ },
+ "debian": {
+  "search": "https://kickass.sx/search/debian/",
+  "details": [
+   "https://kickass.sx/debian-12-5-bookworm-the-comprehensive-guide-t6055222.html",
+   "https://kickass.sx/the-debian-administrator-s-handbook-bullseye-11-by-rapha-l-hertzog-epub-t5939236.html",
+   "https://kickass.sx/lynda-learning-debian-linux-ahlan-t4550028.html",
+   "https://kickass.sx/freecourseweb-lynda-learning-debian-linux-t4134054.html",
+   "https://kickass.sx/freecourseweb-pluralsight-managing-software-in-linux-with-debian-software-management-t3893318.html"
+  ]
+ }
+}

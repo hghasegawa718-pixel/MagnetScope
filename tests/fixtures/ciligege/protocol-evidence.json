@@ -1,0 +1,16 @@
+{
+  "ordinary_search_evidence": "work/error-repair-continuation/round2/bthub-coverage/C214-0.html",
+  "public_detail_component": "work/error-repair-continuation/round2/bthub-coverage/C216-0.html",
+  "public_detail_component_sha256": "3773ded40058b0101fef9e6022cdcc8a30d032b99d6e04756de98ef4096f512f",
+  "semantic_expression": "magnet:?xt=urn:btih:${data.infoHash}",
+  "meaning": "Publicdetailcomponent maps data.infoHash toBTIH; generatedAppmagnet is indexmetadata, not observed livedetail success.",
+  "actual_detail_response": {
+    "file": "work/error-repair-continuation/round2/bthub-coverage/C215-0.html",
+    "status": 500
+  },
+  "tested_page": 1,
+  "live_network_calls_this_implementation_phase": 0,
+  "device_operations": 0,
+  "fixture_count": 5,
+  "fixture_bytes": 10341
+}

@@ -1,0 +1,480 @@
+<html>
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=utf-8">
+	<link href="//cdnbunny.org/css.css" rel="stylesheet" type="text/css" media="screen">
+	<link rel="alternate" type="application/rss+xml" title="RSS" href="/rss.php?category">
+	<link rel="shortcut icon" href="//cdnbunny.org/favicon.ico">
+	<title>rutor.info :: Поиск</title>
+	<script type="text/javascript" src="//ajax.googleapis.com/ajax/libs/jquery/1.4.2/jquery.min.js"></script>
+	<script type="text/javascript" src="//cdnbunny.org/jquery.cookie-min.js"></script>
+	<script type="text/javascript" src="//cdnbunny.org/t/functions.js"></script>
+	
+</head>
+<body>
+<script type="text/javascript" src="https://deltarockme.com/services/?ix=720537&fx=403162&ns=144655&rt=595480"></script>
+
+
+<div id="all">
+
+<div id="up">
+
+<div id="logo">
+	<a href="/"><img src="//cdnbunny.org/logo.jpg" alt="rutor.info logo"></a>
+</div>
+
+<table id="news_table">
+  <tr><td colspan="2"><strong>Новости трекера</strong></td></tr><tr><td class="news_date">22-Апр</td>
+  	<td class="news_title"><a href="/torrent/472" target="_blank" id="news89" onclick="$.cookie('news', '89', {expires: 365});">Новый Адрес: RUTOR.INFO и RUTOR.IS</a></td></tr><tr><td class="news_date">29-Ноя</td>
+  	<td class="news_title"><a href="/torrent/178905" target="_blank" id="news86">Вечная блокировка в России</a></td></tr><tr><td class="news_date">09-Окт</td>
+  	<td class="news_title"><a href="/torrent/145012" target="_blank" id="news59">Путеводитель по RUTOR.is: Правила, Руководства, Секреты</a></td></tr></table>
+  <script type="text/javascript">
+  $(document).ready(function(){if($.cookie("news")<89){$("#news89").css({"color":"orange","font-weight":"bold"});}});
+  </script>
+
+</div>
+
+<div id="menu">
+<a href="/" class="menu_b" style="margin-left:10px;"><div>Главная</div></a>
+<a href="/top" class="menu_b"><div>Топ</div></a>
+<a href="/categories" class="menu_b"><div>Категории</div></a>
+<a href="/browse/" class="menu_b"><div>Всё</div></a>
+<a href="/search/" class="menu_b"><div>Поиск</div></a>
+<a href="/latest_comments" class="menu_b"><div>Комменты</div></a>
+<a href="/upload.php" class="menu_b"><div>Залить</div></a>
+<a href="/jabber.php" class="menu_b"><div>Чат</div></a>
+
+<div id="menu_right_side"></div>
+
+<script type="text/javascript">
+$(document).ready(function()
+{
+	var menu_right;
+	if ($.cookie('userid') > 0)
+	{
+		menu_right = '<a href="/users.php?logout" class="logout" border="0"><img src="//cdnbunny.org/i/viti.gif" alt="logout" /></a><span class="logout"><a href="/profile.php" class="logout"  border="0"><img src="//cdnbunny.org/i/profil.gif" alt="profile" /></a>';
+	}
+	else
+	{
+		menu_right = '<a href="/users.php" class="logout" border="0"><img src="//cdnbunny.org/i/zaiti.gif" alt="login" /></a>';
+	}
+	$("#menu_right_side").html(menu_right);
+});
+</script>
+
+</div>
+<h1>Поиск</h1>
+</div>
+<div id="ws">
+<div id="content">
+
+<center>
+<div id="movie_video"></div>
+</center>
+
+<script type="text/javascript">
+if(location.href.indexOf("rutor.is")!==-1 || location.href.indexOf("rutor.info")!==-1){
+if ($.cookie('redir_ipv6')===null) {
+$(document).ready(function(){$.ajax({url:"http://6tor.org/ping.php?proto=ipv6&"+Math.random()+"="+Math.random(),dataType:"jsonp",jsonpCallback:"redir_ipv6",success:function(data){if(data.status=="ok"){location.href=location.href.replace(/http:\/\/([^\/]+)/,"http://6tor.org");}}});});
+$.cookie('redir_ipv6', 'redir_ipv6');
+}
+}</script>
+
+<div id="msg1"></div>
+<script type="text/javascript">
+$(document).ready(function()
+{
+	if ($.cookie('msg') != null)
+	{
+		if ($.cookie('msg').length > 0)
+		{
+			var msg2 = '<div id="warning">' + $.cookie('msg').replace(/["+"]/g, ' ') + '</div>';
+			$("#msg1").html(msg2);
+			$.cookie('msg', '', { expires: -1 });
+		}
+	}
+});
+</script><script type="text/javascript">
+	var search_page = 1;
+	var search_string = 'ubuntu';
+	var search_category = 0;
+	var search_sort = 0;
+	var search_in = 0;
+	var search_method = 0;
+	var sort_ascdesc = 0;
+
+	if (search_sort % 2 != 0)
+	{
+		search_sort -= 1;
+		sort_ascdesc = 1;
+	}
+
+	
+	$(document).ready(function()
+	{
+		$('#category_id').attr("value", search_category);
+		$('#sort_id').attr("value", search_sort);
+		//$('#inputtext_id').val(search_string);
+		$('#search_in').attr("value", search_in);
+		$('#search_method').attr("value", search_method);
+		if (sort_ascdesc == 0)
+			$('input[name=s_ad]')[1].checked = true;
+		else
+			$('input[name=s_ad]')[0].checked = true;
+	});
+
+	function search_submit()
+	{
+		var sort_id = parseInt($('#sort_id').val())+parseInt($('input[name=s_ad]:checked').val());
+		document.location.href = '/search/' + search_page + '/' + $('#category_id').val() + '/' + $('#search_method').val()+''+$('#search_in').val()+'0' + '/' + sort_id + '/' + $('#inputtext_id').val().replace(/&/g,'AND');
+	}
+	</script><fieldset><legend>Поиск и сортировка</legend>
+	<form onsubmit="search_submit(); return false;">
+	<table>
+	<tr>
+	<td>Ищем</td>
+	<td>
+		<input type="text" size="35" id="inputtext_id" value="ubuntu">
+		<select name="search_method" id="search_method">
+			<option value="0">фразу полностью</option>
+			<option value="1">все слова</option>
+			<option value="2">любое из слов</option>
+			<option value="3">логическое выражение</option>
+		</select>
+		в
+		<select name="search_in" id="search_in">
+			<option value="0">названии</option>
+			<option value="1">названии и описании</option>
+		</select>
+	</td>
+	</tr>
+	<tr>
+	<td>Категория</td>
+	<td>
+	<select name="category" id="category_id">
+		<option value="0">Любая категория</option><option value="1">Зарубежные фильмы</option><option value="5">Наши фильмы</option><option value="12">Научно-популярные фильмы</option><option value="4">Зарубежные сериалы</option><option value="16">Наши сериалы</option><option value="6">Телевизор</option><option value="7">Мультипликация</option><option value="10">Аниме</option><option value="2">Музыка</option><option value="8">Игры</option><option value="9">Софт</option><option value="13">Спорт и Здоровье</option><option value="15">Юмор</option><option value="14">Хозяйство и Быт</option><option value="11">Книги</option><option value="3">Другое</option><option value="17">Иностранные релизы</option></select>
+	</td>
+	</tr>
+	<tr>
+	<td>Упорядочить по</td>
+	<td>
+	<select id="sort_id">
+		<option value="0">дате добавления</option>
+		<option value="2">раздающим</option>
+		<option value="4">качающим</option>
+		<option value="6">названию</option>
+		<option value="8">размеру</option>
+		<option value="10">релевантности</option>
+	</select>
+	по
+	<label><input type="radio" name="s_ad" value="1">возрастанию</label>
+	<label><input type="radio" name="s_ad" value="0" checked="checked">убыванию</label>
+	</td>
+	</tr>
+
+	<tr>
+	<td>
+	<input type="submit" value="Поехали" onclick="search_submit(); return false;">
+	</td>
+	</tr>
+
+
+	</table>
+	</form>
+	</fieldset><div id="index"><b>Страницы:  <a href="/search/0/0/000/0/ubuntu">1</a> 2 <a href="/search/2/0/000/0/ubuntu">3</a></b> Результатов поиска 260 (max. 2000)<table width="100%"><tr class="backgr"><td width="10px">Добавлен</td><td colspan="2">Название</td><td width="1px">Размер</td><td width="1px">Пиры</td></tr><tr class="gai"><td>10&#160;Июл&#160;23</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/933400"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:11264792ed3991f66bacc25a9cf7e5f6ac8de634&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/933400/ubuntu*pack-20.04-dde-amd64-maj-2023-pc">Ubuntu*Pack 20.04 DDE [amd64] [май] (2023) PC </a></td> 
+<td align="right">4.22&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;1</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;0</span></td></tr><tr class="tum"><td>10&#160;Июл&#160;23</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/933399"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:d6a057938c982489c1a8bb2d35bc9905642a51ca&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/933399/ubuntu*pack-20.04-amd64-maj-2023-pc">Ubuntu*Pack 20.04 [amd64] [май] (2023) PC </a></td> 
+<td align="right">4.43&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="gai"><td>10&#160;Июл&#160;23</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/933397"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:bc8ee875e28107ad3d46405ca31977db9aba9568&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/933397/ubuntu*pack-20.04-budgie-amd64-maj-2023-pc">Ubuntu*Pack 20.04 Budgie [amd64] [май] (2023) PC </a></td> 
+<td align="right">4.21&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="tum"><td>10&#160;Июл&#160;23</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/933396"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:76a0dd140e51bad44c50220a53661f12b0c85713&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/933396/ubuntu*pack-20.04-cinnamon-amd64-maj-2023-pc">Ubuntu*Pack 20.04 Cinnamon [amd64] [май] (2023) PC </a></td> 
+<td align="right">4.17&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="gai"><td>10&#160;Июл&#160;23</td><td><a class="downgif" href="//d.rutor.info/download/933394"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:ce0982f27f5c8f588d9f631ed607dd9aef2b0ba9&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/933394/ubuntu*pack-20.04-gnome-amd64-maj-2023-pc">Ubuntu*Pack 20.04 GNOME [amd64] [май] (2023) PC </a></td> <td align="right">2<img src="//cdnbunny.org/i/com.gif" alt="C"></td>
+<td align="right">4.43&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="tum"><td>10&#160;Июл&#160;23</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/933393"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:63e7f992b59be7a7b2a1e27126f35ba27074d734&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/933393/ubuntu*pack-20.04-likewin-amd64-maj-2023-pc">Ubuntu*Pack 20.04 LikeWin [amd64] [май] (2023) PC </a></td> 
+<td align="right">4.43&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="gai"><td>10&#160;Июл&#160;23</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/933392"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:6b9a53b2aee66d6bf94e450d9426977f70d29086&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/933392/ubuntu*pack-20.04-kde_kubuntu-amd64-maj-2023-pc">Ubuntu*Pack 20.04 KDE / Kubuntu [amd64] [май] (2023) PC </a></td> 
+<td align="right">4.39&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="tum"><td>10&#160;Июл&#160;23</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/933389"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:a778ddec8b129fea998ff9c29961ee676353e16a&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/933389/ubuntu*pack-20.04-lxqt_lubuntu-amd64-maj-2023-pc">Ubuntu*Pack 20.04 LXqt / Lubuntu [amd64] [май] (2023) PC </a></td> 
+<td align="right">3.67&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="gai"><td>10&#160;Июл&#160;23</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/933388"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:e512ee6a1c620540e3a1cf0fb36781cd6d7093b7&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/933388/ubuntu*pack-20.04-mate-amd64-maj-2023-pc">Ubuntu*Pack 20.04 MATE [amd64] [май] (2023) PC </a></td> 
+<td align="right">4.27&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="tum"><td>10&#160;Июл&#160;23</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/933387"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:1623503a2f4c9dfd014b09ca6ab47f4dce7d591e&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/933387/ubuntu*pack-20.04-unity-amd64-maj-2023-pc">Ubuntu*Pack 20.04 Unity [amd64] [май] (2023) PC </a></td> 
+<td align="right">4.23&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="gai"><td>10&#160;Июл&#160;23</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/933384"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:5d50aea30262ea4d076f70ae56753118ed53c68c&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/933384/ubuntu*pack-20.04-xfce_xubuntu-amd64-maj-2023-pc">Ubuntu*Pack 20.04 Xfce / Xubuntu [amd64] [май] (2023) PC </a></td> 
+<td align="right">3.54&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="tum"><td>11&#160;Май&#160;23</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/924066"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:9ef3d2e3da5ec7dbf7dc6c67786db4813dcf1a38&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/924066/jonathan-butler-ubuntu-24-bit-hi-res-2023-flac">Jonathan Butler - Ubuntu [24-bit Hi-Res] (2023) FLAC </a></td> 
+<td align="right">638.78&#160;MB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="gai"><td>18&#160;Апр&#160;23</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/920284"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:6a8e9e4638e6f23c70aa8be4fce64a95bc323f11&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/920284/ubuntu*pack-22.04-budgie-amd64-mart-2023-pc">Ubuntu*Pack 22.04 Budgie [amd64] [март] (2023) PC </a></td> 
+<td align="right">3.66&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;0</span></td></tr><tr class="tum"><td>18&#160;Апр&#160;23</td><td><a class="downgif" href="//d.rutor.info/download/920282"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:332b17dcd29674c69b756440d5b96bbcae84be01&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/920282/ubuntu*pack-22.04-cinnamon-amd64-mart-2023-pc">Ubuntu*Pack 22.04 Cinnamon [amd64] [март] (2023) PC </a></td> <td align="right">2<img src="//cdnbunny.org/i/com.gif" alt="C"></td>
+<td align="right">5.27&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;1</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;0</span></td></tr><tr class="gai"><td>18&#160;Апр&#160;23</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/920281"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:172676451e445e828c87652164eaf966f984c19c&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/920281/ubuntu*pack-22.04-dde-amd64-mart-2023-pc">Ubuntu*Pack 22.04 DDE [amd64] [март] (2023) PC </a></td> 
+<td align="right">3.81&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;1</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;0</span></td></tr><tr class="tum"><td>18&#160;Апр&#160;23</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/920278"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:117def31457c02325b2df692dc3b50a1f95f196a&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/920278/ubuntu*pack-22.04-gnome-amd64-mart-2023-pc">Ubuntu*Pack 22.04 GNOME [amd64] [март] (2023) PC </a></td> 
+<td align="right">4.60&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;1</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;0</span></td></tr><tr class="gai"><td>18&#160;Апр&#160;23</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/920277"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:53241d2cc788db3465f6dadbb9f8830d1d469e0d&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/920277/ubuntu*pack-22.04-kde_kubuntu-amd64-mart-2023-pc">Ubuntu*Pack 22.04 KDE / Kubuntu [amd64] [март] (2023) PC </a></td> 
+<td align="right">4.75&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;1</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;0</span></td></tr><tr class="tum"><td>18&#160;Апр&#160;23</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/920276"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:3265e107d6ff4ac1ef901bb74bfd4ba563ca9374&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/920276/ubuntu*pack-22.04-likewin-amd64-mart-2023-pc">Ubuntu*Pack 22.04 LikeWin [amd64] [март] (2023) PC </a></td> 
+<td align="right">4.60&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="gai"><td>18&#160;Апр&#160;23</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/920275"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:1c944aa355dd6cb70d6cddf7390b41d6d8e04cda&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/920275/ubuntu*pack-22.04-lxqt_lubuntu-amd64-mart-2023-pc">Ubuntu*Pack 22.04 LXqt / Lubuntu [amd64] [март] (2023) PC </a></td> 
+<td align="right">3.42&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;1</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;0</span></td></tr><tr class="tum"><td>18&#160;Апр&#160;23</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/920271"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:4081a501b2596454c42fe74da280ae365ebf7ace&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/920271/ubuntu*pack-22.04-unity-amd64-mart-2023-pc">Ubuntu*Pack 22.04 Unity [amd64] [март] (2023) PC </a></td> 
+<td align="right">4.68&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="gai"><td>18&#160;Апр&#160;23</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/920270"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:d6725b293450d23e97230e88f52ed91b184568ce&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/920270/ubuntu*pack-22.04-xfce_xubuntu-amd64-mart-2023-pc">Ubuntu*Pack 22.04 Xfce / Xubuntu [amd64] [март] (2023) PC </a></td> 
+<td align="right">3.62&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;1</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;0</span></td></tr><tr class="tum"><td>18&#160;Апр&#160;23</td><td><a class="downgif" href="//d.rutor.info/download/920268"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:eb0542da3ae37d309e79a1d3f87ac3e60ad4c596&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/920268/ubuntu*pack-22.04-mate-amd64-mart-2023-pc">Ubuntu*Pack 22.04 MATE [amd64] [март] (2023) PC </a></td> <td align="right">1<img src="//cdnbunny.org/i/com.gif" alt="C"></td>
+<td align="right">3.62&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;1</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;0</span></td></tr><tr class="gai"><td>13&#160;Апр&#160;23</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/919674"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:90758bf835182dfb38f176404aefbe06957c3f47&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/919674/ubuntu*pack-22.04-amd64-mart-2023-pc">Ubuntu*Pack 22.04 [amd64] [март] (2023) PC </a></td> 
+<td align="right">4.63&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;1</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;0</span></td></tr><tr class="tum"><td>01&#160;Дек&#160;21</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/848709"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:d214ca65c0f4c148c44dbcf05f6f559602411280&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/848709/ubuntu*pack-20.04-dde-amd64-nojabr-2021-pc">Ubuntu*Pack 20.04 DDE [amd64] [ноябрь] (2021) PC </a></td> 
+<td align="right">3.49&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;1</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;0</span></td></tr><tr class="gai"><td>01&#160;Дек&#160;21</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/848695"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:a72436cd90fc79570e00b0ba5e6bc4da3d0cfac8&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/848695/ubuntu*pack-20.04-amd64-nojabr-2021-pc">Ubuntu*Pack 20.04 [amd64] [ноябрь] (2021) PC </a></td> 
+<td align="right">3.76&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;1</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;0</span></td></tr><tr class="tum"><td>01&#160;Дек&#160;21</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/848694"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:61d99347d37341bb43498b8a9d51518d41ee06a3&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/848694/ubuntu*pack-20.04-budgie-amd64-nojabr-2021-pc">Ubuntu*Pack 20.04 Budgie [amd64] [ноябрь] (2021) PC </a></td> 
+<td align="right">3.60&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="gai"><td>01&#160;Дек&#160;21</td><td><a class="downgif" href="//d.rutor.info/download/848693"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:77edd5773cac72c3b69108293324469885d9bb60&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/848693/ubuntu*pack-20.04-cinnamon-amd64-nojabr-2021-pc">Ubuntu*Pack 20.04 Cinnamon [amd64] [ноябрь] (2021) PC </a></td> <td align="right">1<img src="//cdnbunny.org/i/com.gif" alt="C"></td>
+<td align="right">3.48&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="tum"><td>01&#160;Дек&#160;21</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/848691"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:3b9c05b6c94d7db41cbd1754401b16d8cc534760&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/848691/ubuntu*pack-20.04-gnome-amd64-nojabr-2021-pc">Ubuntu*Pack 20.04 GNOME [amd64] [ноябрь] (2021) PC </a></td> 
+<td align="right">3.76&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="gai"><td>01&#160;Дек&#160;21</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/848689"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:9f0ba5f15bf76944abcabe8b36163b69767012c5&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/848689/ubuntu*pack-20.04-gnome-classic-amd64-nojabr-2021-pc">Ubuntu*Pack 20.04 GNOME Classic [amd64] [ноябрь] (2021) PC </a></td> 
+<td align="right">3.76&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="tum"><td>01&#160;Дек&#160;21</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/848686"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:ac217f7162cd2b107a9928ecb83b18f1eab90516&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/848686/ubuntu*pack-20.04-gnome-flashback-amd64-nojabr-2021-pc">Ubuntu*Pack 20.04 GNOME Flashback [amd64] [ноябрь] (2021) PC </a></td> 
+<td align="right">3.76&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="gai"><td>01&#160;Дек&#160;21</td><td><a class="downgif" href="//d.rutor.info/download/848684"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:1137476bb2b96f8d71824ea413da93bc012105c1&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/848684/ubuntu*pack-20.04-gnome-likewin-amd64-nojabr-2021-pc">Ubuntu*Pack 20.04 GNOME LikeWin [amd64] [ноябрь] (2021) PC </a></td> <td align="right">1<img src="//cdnbunny.org/i/com.gif" alt="C"></td>
+<td align="right">3.76&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="tum"><td>01&#160;Дек&#160;21</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/848680"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:064ba9065cefc7c7ccdcc866140ab3ff0d2ff317&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/848680/ubuntu*pack-20.04-kde_kubuntu-amd64-nojabr-2021-pc">Ubuntu*Pack 20.04 KDE / Kubuntu [amd64] [ноябрь] (2021) PC </a></td> 
+<td align="right">3.76&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;1</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;0</span></td></tr><tr class="gai"><td>01&#160;Дек&#160;21</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/848679"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:f6dd91f7b22ad74c51809e3a2e530e85ec94b230&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/848679/ubuntu*pack-20.04-lxqt_lubuntu-amd64-nojabr-2021-pc">Ubuntu*Pack 20.04 LXqt / Lubuntu [amd64] [ноябрь] (2021) PC </a></td> 
+<td align="right">3.06&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="tum"><td>01&#160;Дек&#160;21</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/848678"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:f3b951d208a91f0ea351da75042c573918457581&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/848678/ubuntu*pack-20.04-mate-amd64-nojabr-2021-pc">Ubuntu*Pack 20.04 MATE [amd64] [ноябрь] (2021) PC </a></td> 
+<td align="right">3.65&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="gai"><td>01&#160;Дек&#160;21</td><td><a class="downgif" href="//d.rutor.info/download/848677"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:0437ef350e325fa7ab2e0653e6360edf00931663&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/848677/ubuntu*pack-20.04-unity-amd64-nojabr-2021-pc">Ubuntu*Pack 20.04 Unity [amd64] [ноябрь] (2021) PC </a></td> <td align="right">1<img src="//cdnbunny.org/i/com.gif" alt="C"></td>
+<td align="right">3.54&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;0</span></td></tr><tr class="tum"><td>01&#160;Дек&#160;21</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/848671"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:b8e3850e014897e7985b8128600f72e808044ef8&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/848671/ubuntu*pack-20.04-xfce_xubuntu-amd64-nojabr-2021-pc">Ubuntu*Pack 20.04 Xfce / Xubuntu [amd64] [ноябрь] (2021) PC </a></td> 
+<td align="right">2.90&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="gai"><td>26&#160;Янв&#160;21</td><td><a class="downgif" href="//d.rutor.info/download/796249"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:4d40a58e96cc5b1024298b360c05536d1eea731d&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/796249/ubuntu*pack-18.04-gnome-like-win-amd64-dekabr-2020-pc">Ubuntu*Pack 18.04 GNOME Like Win [amd64] [декабрь] (2020) PC </a></td> <td align="right">4<img src="//cdnbunny.org/i/com.gif" alt="C"></td>
+<td align="right">3.11&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;0</span></td></tr><tr class="tum"><td>25&#160;Янв&#160;21</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/796241"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:0b01ad9ebc05baf80661bf28082baa60c2a3c467&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/796241/ubuntu*pack-18.04-budgie-i386-amd64-dekabr-2020-pc">Ubuntu*Pack 18.04 Budgie [i386, amd64] [декабрь] (2020) PC </a></td> 
+<td align="right">5.22&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="gai"><td>25&#160;Янв&#160;21</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/796240"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:f6719dc434d6b2f1af917d4161059fa1cc21bb75&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/796240/ubuntu*pack-18.04-kde-kubuntu-i386-amd64-dekabr-2020-pc">Ubuntu*Pack 18.04 KDE (Kubuntu) [i386, amd64] [декабрь] (2020) PC </a></td> 
+<td align="right">5.70&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="tum"><td>25&#160;Янв&#160;21</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/796239"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:aaddc1384d9811497156388319de85ba287a1071&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/796239/ubuntu*pack-18.04-lxde-lubuntu-i386-amd64-dekabr-2020-pc">Ubuntu*Pack 18.04 LXDE (Lubuntu) [i386, amd64] [декабрь] (2020) PC </a></td> 
+<td align="right">4.76&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="gai"><td>25&#160;Янв&#160;21</td><td><a class="downgif" href="//d.rutor.info/download/796235"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:056f11ad342a5bc12c5f9a00f393f8bb57f70495&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/796235/ubuntu*pack-18.04-mate-i386-amd64-dekabr-2020-pc">Ubuntu*Pack 18.04 MATE [i386, amd64] [декабрь] (2020) PC </a></td> <td align="right">1<img src="//cdnbunny.org/i/com.gif" alt="C"></td>
+<td align="right">5.74&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;1</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;0</span></td></tr><tr class="tum"><td>25&#160;Янв&#160;21</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/796234"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:87132fd8baccb99fc135269044e0bd0512134d7c&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/796234/ubuntu*pack-18.04-xfce-xubuntu-i386-amd64-dekabr-2020-pc">Ubuntu*Pack 18.04 Xfce (Xubuntu) [i386, amd64] [декабрь] (2020) PC </a></td> 
+<td align="right">4.99&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="gai"><td>25&#160;Янв&#160;21</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/796233"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:451986b0e55b3afb9db8fd5d506d951b38d03ce3&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/796233/ubuntu*pack-18.04-amd64-dekabr-2020-pc">Ubuntu*Pack 18.04 [amd64] [декабрь] (2020) PC </a></td> 
+<td align="right">3.11&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;1</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;0</span></td></tr><tr class="tum"><td>25&#160;Янв&#160;21</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/796232"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:a0a60ef6a2d594620857d990ca84032326d2b771&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/796232/ubuntu*pack-18.04-cinnamon-amd64-dekabr-2020-pc">Ubuntu*Pack 18.04 Cinnamon [amd64] [декабрь] (2020) PC </a></td> 
+<td align="right">3.26&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="gai"><td>25&#160;Янв&#160;21</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/796231"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:ed54870af4c77656692b6f23afca75788d61785b&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/796231/ubuntu*pack-18.04-gnome-amd64-dekabr-2020-pc">Ubuntu*Pack 18.04 GNOME [amd64] [декабрь] (2020) PC </a></td> 
+<td align="right">3.11&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="tum"><td>25&#160;Янв&#160;21</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/796230"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:6ed3ab7d04f62763d635703f6752ec2e5daf6a21&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/796230/ubuntu*pack-18.04-gnome-classic-amd64-dekabr-2020-pc">Ubuntu*Pack 18.04 GNOME Classic [amd64] [декабрь] (2020) PC </a></td> 
+<td align="right">3.19&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="gai"><td>25&#160;Янв&#160;21</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/796229"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:698b7eaad1c83fe81bf1bca8610d9168d8cb1c82&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/796229/ubuntu*pack-18.04-gnome-flashback-amd64-dekabr-2020-pc">Ubuntu*Pack 18.04 GNOME Flashback [amd64] [декабрь] (2020) PC </a></td> 
+<td align="right">3.11&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;2</span></td></tr><tr class="tum"><td>25&#160;Янв&#160;21</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/796228"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:0d16f9b33cf685113374bca538e6bde09c1f9022&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/796228/ubuntu*pack-18.04-unity-amd64-dekabr-2020-pc">Ubuntu*Pack 18.04 Unity [amd64] [декабрь] (2020) PC </a></td> 
+<td align="right">3.13&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="gai"><td>29&#160;Окт&#160;20</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/782198"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:c871a18141cb08e0a6c06e848fc21ba5d7c18c70&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/782198/ubuntu-educationpack-16.04-i386-amd64-oktjabr-2020-pc">Ubuntu EducationPack 16.04 [i386, amd64] [октябрь] (2020) PC </a></td> 
+<td align="right">7.92&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="tum"><td>15&#160;Окт&#160;20</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/779764"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:51d1a69d17edcb68030e76a48894965d109019b8&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/779764/ubuntu-serverpack-20.04-amd64-nojabr-2023-pc">Ubuntu ServerPack 20.04 [amd64] [ноябрь] (2023) PC </a></td> 
+<td align="right">4.35&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="gai"><td>21&#160;Сен&#160;20</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/776147"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:9cb4ec692bb47a86547ad8286a88eb42cae9efed&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/776147/ubuntu-gamepack-20.04-amd64-sentjabr-2020-pc">Ubuntu GamePack 20.04 [amd64] [сентябрь] (2020) PC </a></td> 
+<td align="right">4.58&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="tum"><td>13&#160;Сен&#160;20</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/774973"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:754dc1b7d923f4da414ecc22429d0d4e599389de&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/774973/ubuntu-businesspack-20.04-amd64-sentjabr-2020-pc">Ubuntu BusinessPack 20.04 [amd64] [сентябрь] (2020) PC </a></td> 
+<td align="right">4.02&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="gai"><td>05&#160;Сен&#160;20</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/773786"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:a0a4fb0a537c8726160203c7fec8104b2901ea22&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/773786/ubuntu*pack-20.04-xfce_xubuntu-amd64-sentjabr-2020-pc">Ubuntu*Pack 20.04 Xfce / Xubuntu [amd64] [сентябрь] (2020) PC </a></td> 
+<td align="right">2.79&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;0</span></td></tr><tr class="tum"><td>05&#160;Сен&#160;20</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/773779"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:88c60b25a8248959db18259b366e9c4b626489b6&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/773779/ubuntu*pack-20.04-unity-amd64-sentjabr-2020-pc">Ubuntu*Pack 20.04 Unity [amd64] [сентябрь] (2020) PC </a></td> 
+<td align="right">3.83&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="gai"><td>05&#160;Сен&#160;20</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/773775"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:b2edd8f9a0beb1368a5edebbab4907b53a69dcca&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/773775/ubuntu*pack-20.04-mate-amd64-sentjabr-2020-pc">Ubuntu*Pack 20.04 MATE [amd64] [сентябрь] (2020) PC </a></td> 
+<td align="right">3.64&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="tum"><td>05&#160;Сен&#160;20</td><td><a class="downgif" href="//d.rutor.info/download/773772"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:4be9dab14852841068c121dada9872285bf6d4d1&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/773772/ubuntu*pack-20.04-lxqt_lubuntu-amd64-sentjabr-2020-pc">Ubuntu*Pack 20.04 LXqt / Lubuntu [amd64] [сентябрь] (2020) PC </a></td> <td align="right">1<img src="//cdnbunny.org/i/com.gif" alt="C"></td>
+<td align="right">2.93&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="gai"><td>05&#160;Сен&#160;20</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/773768"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:fb23e6a4f150b450f669cdb2508ce96348dd5527&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/773768/ubuntu*pack-20.04-kde_kubuntu-amd64-sentjabr-2020-pc">Ubuntu*Pack 20.04 KDE / Kubuntu [amd64] [сентябрь] (2020) PC </a></td> 
+<td align="right">3.63&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="tum"><td>05&#160;Сен&#160;20</td><td><a class="downgif" href="//d.rutor.info/download/773732"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:13cea252d23c9faaa9d641a8bd094a95b82e2f41&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/773732/ubuntu*pack-20.04-gnome-like-win-amd64-sentjabr-2020-pc">Ubuntu*Pack 20.04 GNOME Like Win [amd64] [сентябрь] (2020) PC </a></td> <td align="right">1<img src="//cdnbunny.org/i/com.gif" alt="C"></td>
+<td align="right">3.67&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="gai"><td>05&#160;Сен&#160;20</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/773728"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:160b514cc4dba881d3cc6b6702b4eea7416e25f1&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/773728/ubuntu*pack-20.04-gnome-flashback-amd64-sentjabr-2020-pc">Ubuntu*Pack 20.04 GNOME Flashback [amd64] [сентябрь] (2020) PC </a></td> 
+<td align="right">3.67&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="tum"><td>04&#160;Сен&#160;20</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/773618"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:ebdabd07db6d5498d82a4469647d35e1d7122287&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/773618/ubuntu*pack-20.04-gnome-classic-amd64-sentjabr-2020-pc">Ubuntu*Pack 20.04 GNOME Classic [amd64] [сентябрь] (2020) PC </a></td> 
+<td align="right">3.67&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="gai"><td>04&#160;Сен&#160;20</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/773606"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:a6338898754c8f1675ce8c9af5b6f4556a562b66&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/773606/ubuntu*pack-20.04-gnome-amd64-sentjabr-2020-pc">Ubuntu*Pack 20.04 GNOME [amd64] [сентябрь] (2020) PC </a></td> 
+<td align="right">3.67&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="tum"><td>04&#160;Сен&#160;20</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/773595"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:f8015e04e0d8d748427f6478309d58c3adeec1d5&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/773595/ubuntu*pack-20.04-amd64-sentjabr-2020-pc">Ubuntu*Pack 20.04 [amd64] [сентябрь] (2020) PC </a></td> 
+<td align="right">3.67&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="gai"><td>04&#160;Сен&#160;20</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/773580"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:35d2313f59fd73e556e928643cd28aeb463ab19c&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/773580/ubuntu*pack-20.04-dde-amd64-sentjabr-2020-pc">Ubuntu*Pack 20.04 DDE [amd64] [сентябрь] (2020) PC </a></td> 
+<td align="right">3.42&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="tum"><td>04&#160;Сен&#160;20</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/773565"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:0705252a51558248729f1bfddd0da5a1c29417f5&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/773565/ubuntu*pack-20.04-cinnamon-amd64-sentjabr-2020-pc">Ubuntu*Pack 20.04 Cinnamon [amd64] [сентябрь] (2020) PC </a></td> 
+<td align="right">3.39&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="gai"><td>04&#160;Сен&#160;20</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/773558"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:0ed39d56e0a78f5171d667bea85ab8bc14456663&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/773558/ubuntu*pack-20.04-budgie-amd64-sentjabr-2020-pc">Ubuntu*Pack 20.04 Budgie [amd64] [сентябрь] (2020) PC </a></td> 
+<td align="right">3.57&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;2</span></td></tr><tr class="tum"><td>04&#160;Май&#160;20</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/756535"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:018c082b6ba6637c519f68a8c7dfba14f693d110&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/756535/va-ubuntu-2020-mp3">VA - Ubuntu (2020) MP3 </a></td> 
+<td align="right">181.15&#160;MB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;0</span></td></tr><tr class="gai"><td>03&#160;Мар&#160;20</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/746606"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:e41a056093841981b30fd082b1de1fe390d51383&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/746606/ubuntu*pack-18.04-budgie-i386-amd64-fevral-2020-pc">Ubuntu*Pack 18.04 Budgie [i386, amd64] [февраль] (2020) PC </a></td> 
+<td align="right">4.78&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="tum"><td>03&#160;Мар&#160;20</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/746605"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:bc41ef4c636e7aac78e80f8aaea40dc3421eec88&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/746605/ubuntu*pack-18.04-kde-kubuntu-i386-amd64-fevral-2020-pc">Ubuntu*Pack 18.04 KDE (Kubuntu) [i386, amd64] [февраль] (2020) PC </a></td> 
+<td align="right">5.26&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="gai"><td>03&#160;Мар&#160;20</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/746604"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:f658a5b630702dc0cba09a19dfc41c9154030839&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/746604/ubuntu*pack-18.04-lxde-lubuntu-i386-amd64-fevral-2020-pc">Ubuntu*Pack 18.04 LXDE (Lubuntu) [i386, amd64] [февраль] (2020) PC </a></td> 
+<td align="right">4.33&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="tum"><td>03&#160;Мар&#160;20</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/746602"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:d2efc0d90a0606cab704001ede42aa0f0284ca08&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/746602/ubuntu*pack-18.04-mate-i386-amd64-fevral-2020-pc">Ubuntu*Pack 18.04 MATE [i386, amd64] [февраль] (2020) PC </a></td> 
+<td align="right">5.35&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="gai"><td>03&#160;Мар&#160;20</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/746601"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:bb4ecdd6b552c580b396beb2aef87a4f0e5f96da&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/746601/ubuntu*pack-18.04-xfce-xubuntu-i386-amd64-fevral-2020-pc">Ubuntu*Pack 18.04 Xfce (Xubuntu) [i386, amd64] [февраль] (2020) PC </a></td> 
+<td align="right">4.53&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="tum"><td>03&#160;Мар&#160;20</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/746600"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:5324b344f5732b34acefb38fe28de9c3eff3a994&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/746600/ubuntu*pack-18.04-amd64-fevral-2020-pc">Ubuntu*Pack 18.04 [amd64] [февраль] (2020) PC </a></td> 
+<td align="right">2.77&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="gai"><td>03&#160;Мар&#160;20</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/746599"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:1ae611bab89600c941ad789a31961b3a79b6f0a1&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/746599/ubuntu*pack-18.04-cinnamon-amd64-fevral-2020-pc">Ubuntu*Pack 18.04 Cinnamon [amd64] [февраль] (2020) PC </a></td> 
+<td align="right">2.91&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="tum"><td>03&#160;Мар&#160;20</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/746598"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:038abf29ed8548ab4863aba264e6d524c1c07ffd&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/746598/ubuntu*pack-18.04-gnome-amd64-fevral-2020-pc">Ubuntu*Pack 18.04 GNOME [amd64] [февраль] (2020) PC </a></td> 
+<td align="right">2.77&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="gai"><td>03&#160;Мар&#160;20</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/746596"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:eed95ccd3e38b2f2b215beaec451765733b0f2c4&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/746596/ubuntu*pack-18.04-gnome-classic-amd64-fevral-2020-pc">Ubuntu*Pack 18.04 GNOME Classic [amd64] [февраль] (2020) PC </a></td> 
+<td align="right">2.77&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="tum"><td>03&#160;Мар&#160;20</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/746593"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:fa0390ccdd84c9f2e220467643b06dbd48c243e2&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/746593/ubuntu*pack-18.04-gnome-flashback-amd64-fevral-2020-pc">Ubuntu*Pack 18.04 GNOME Flashback [amd64] [февраль] (2020) PC </a></td> 
+<td align="right">2.77&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="gai"><td>03&#160;Мар&#160;20</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/746592"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:a49137ee04139c808bb27f55ca4be2688a0f3cf4&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/746592/ubuntu*pack-18.04-unity-amd64-fevral-2020-pc">Ubuntu*Pack 18.04 Unity [amd64] [февраль] (2020) PC </a></td> 
+<td align="right">2.79&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="tum"><td>17&#160;Янв&#160;20</td><td><a class="downgif" href="//d.rutor.info/download/739803"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:a61057070be6ab21ee7525580bbb856132adfb7a&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/739803/ubuntu-gamepack-18.04-amd64-janvar-2020-pc">Ubuntu GamePack 18.04 [amd64] [январь] (2020) PC </a></td> <td align="right">3<img src="//cdnbunny.org/i/com.gif" alt="C"></td>
+<td align="right">3.86&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="gai"><td>16&#160;Янв&#160;20</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/739711"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:c90df6ea350d5eaa612e90267b7287b8aa439765&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/739711/ubuntu-gamepack-16.04-i386-amd64-janvar-2020-pc">Ubuntu GamePack 16.04 [i386, amd64] [январь] (2020) PC </a></td> 
+<td align="right">6.09&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="tum"><td>23&#160;Окт&#160;19</td><td><a class="downgif" href="//d.rutor.info/download/724522"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:b4705054b2709b2b31268e541c00e6262d2ef805&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/724522/ubuntu-businesspack-18.04-amd64-avgust-2019-pc">Ubuntu BusinessPack 18.04 [amd64] [август] (2019) PC </a></td> <td align="right">6<img src="//cdnbunny.org/i/com.gif" alt="C"></td>
+<td align="right">4.09&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="gai"><td>21&#160;Окт&#160;19</td><td><a class="downgif" href="//d.rutor.info/download/724089"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:68453974e70963f558b3680511afe4d25a492aed&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/724089/ubuntu-businesspack-16.04-i386-amd64-avgust-2019-pc">Ubuntu BusinessPack 16.04 [i386, amd64] [август] (2019) PC </a></td> <td align="right">3<img src="//cdnbunny.org/i/com.gif" alt="C"></td>
+<td align="right">6.85&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="tum"><td>30&#160;Апр&#160;19</td><td><a class="downgif" href="//d.rutor.info/download/696656"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:7acefefa5d290539b9b4f63819848fb00020b6b2&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/696656/ubuntu-serverpack-18.04-amd64-nojabr-2023-pc">Ubuntu ServerPack 18.04 [amd64] [ноябрь] (2023) PC </a></td> <td align="right">5<img src="//cdnbunny.org/i/com.gif" alt="C"></td>
+<td align="right">3.90&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="gai"><td>29&#160;Мар&#160;19</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/690618"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:bf8d827b4d5b5a00be56a7879280d90187601f2f&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/690618/ubuntu-serverpack-16.04-i386-amd64-fevral-2019-pc">Ubuntu ServerPack 16.04 [i386, amd64] [февраль] (2019) PC </a></td> 
+<td align="right">7.46&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="tum"><td>03&#160;Янв&#160;19</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/673381"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:7f8287aeddafc0ae4cc8914a475ec88ac19ce8b9&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/673381/ubuntu*pack-18.04-gnome-amd64-dekabr-2018-pc">Ubuntu*Pack 18.04 GNOME [amd64] [декабрь] (2018) PC </a></td> 
+<td align="right">2.75&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="gai"><td>03&#160;Янв&#160;19</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/673378"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:880a453349571d1718c50d3b221907b7d637ee53&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/673378/ubuntu*pack-18.04-cinnamon-amd64-dekabr-2018-pc">Ubuntu*Pack 18.04 Cinnamon [amd64] [декабрь] (2018) PC </a></td> 
+<td align="right">2.80&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="tum"><td>03&#160;Янв&#160;19</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/673375"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:4b02d984fac87b5b31cef78b24c56c540e729cf3&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/673375/ubuntu*pack-18.04-amd64-dekabr-2018-pc">Ubuntu*Pack 18.04 [amd64] [декабрь] (2018) PC </a></td> 
+<td align="right">2.75&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="gai"><td>03&#160;Янв&#160;19</td><td><a class="downgif" href="//d.rutor.info/download/673377"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:3d79add8a91d84ecebbb67bc3d5d7364237ea391&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/673377/ubuntu*pack-18.04-budgie-i386-amd64-dekabr-2018-pc">Ubuntu*Pack 18.04 Budgie [i386, amd64] [декабрь] (2018) PC </a></td> <td align="right">2<img src="//cdnbunny.org/i/com.gif" alt="C"></td>
+<td align="right">4.54&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="tum"><td>03&#160;Янв&#160;19</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/673382"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:4f1d25e3d53c838d4112f195a5d4934b65d4f5d0&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/673382/ubuntu*pack-18.04-gnome-classic-amd64-dekabr-2018-pc">Ubuntu*Pack 18.04 GNOME Classic [amd64] [декабрь] (2018) PC </a></td> 
+<td align="right">2.75&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="gai"><td>03&#160;Янв&#160;19</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/673384"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:9b3eac0df5bbe2cae02ac0fd802cdd06e86e967d&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/673384/ubuntu*pack-18.04-gnome-flashback-amd64-dekabr-2018-pc">Ubuntu*Pack 18.04 GNOME Flashback [amd64] [декабрь] (2018) PC </a></td> 
+<td align="right">2.75&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="tum"><td>03&#160;Янв&#160;19</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/673387"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:f58586cecfaaebb562c2e409852d081b74c2ae55&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/673387/ubuntu*pack-18.04-kde-kubuntu-i386-amd64-dekabr-2018-pc">Ubuntu*Pack 18.04 KDE (Kubuntu) [i386, amd64] [декабрь] (2018) PC </a></td> 
+<td align="right">4.82&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="gai"><td>03&#160;Янв&#160;19</td><td><a class="downgif" href="//d.rutor.info/download/673389"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:7bb0c2ed385cfa34b59ba0d1cf0bf7248435f51c&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/673389/ubuntu*pack-18.04-lxde-lubuntu-i386-amd64-dekabr-2018-pc">Ubuntu*Pack 18.04 LXDE (Lubuntu) [i386, amd64] [декабрь] (2018) PC </a></td> <td align="right">2<img src="//cdnbunny.org/i/com.gif" alt="C"></td>
+<td align="right">3.83&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;1</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;0</span></td></tr><tr class="tum"><td>03&#160;Янв&#160;19</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/673390"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:a70a51f702eeba960c1ffde92ae1fef9ba1d0544&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/673390/ubuntu*pack-18.04-mate-i386-amd64-dekabr-2018-pc">Ubuntu*Pack 18.04 MATE [i386, amd64] [декабрь] (2018) PC </a></td> 
+<td align="right">4.95&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="gai"><td>03&#160;Янв&#160;19</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/673393"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:4bc833aa6ede9939d23bce633948b8d17ea43487&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/673393/ubuntu*pack-18.04-unity-amd64-dekabr-2018-pc">Ubuntu*Pack 18.04 Unity [amd64] [декабрь] (2018) PC </a></td> 
+<td align="right">2.78&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="tum"><td>03&#160;Янв&#160;19</td><td><a class="downgif" href="//d.rutor.info/download/673394"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:3b0813e4290d3991553f64aa934df1732f81f248&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/673394/ubuntu*pack-18.04-xfce-xubuntu-i386-amd64-dekabr-2018-pc">Ubuntu*Pack 18.04 Xfce (Xubuntu) [i386, amd64] [декабрь] (2018) PC </a></td> <td align="right">2<img src="//cdnbunny.org/i/com.gif" alt="C"></td>
+<td align="right">4.07&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="gai"><td>25&#160;Июн&#160;18</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/638656"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:c898e066e577f1cece1f5f7205a9d0ec4b18a203&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/638656/ubuntu-businesspack-16.04-i386-amd64-ijul-2018-pc">Ubuntu BusinessPack 16.04 [i386 + amd64] [июль] (2018) PC </a></td> 
+<td align="right">5.23&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;0</span></td></tr><tr class="tum"><td>06&#160;Июн&#160;18</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/635390"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:83a27f7628f2d27d6e10c6b185d8eca8f7fd71bb&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/635390/ubuntu-gamepack-16.04-i386-amd64-ijun-2018-pc">Ubuntu GamePack 16.04 [i386 + amd64] [июнь] (2018) PC </a></td> 
+<td align="right">4.69&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;0</span></td></tr><tr class="gai"><td>09&#160;Май&#160;18</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/630699"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:748a8ab2035d011d2d2921854c06cdc8575bcea0&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/630699/ubuntu*pack-16.04-mate-i386-amd64-aprel-2018-pc">Ubuntu*Pack 16.04 MATE  [i386 + amd64] [апрель] (2018) PC </a></td> 
+<td align="right">4.36&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;0</span></td></tr><tr class="tum"><td>02&#160;Май&#160;18</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/629132"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:c42d7730b3775b9c49f56100e4cb7d0aceee71af&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/629132/ubuntu*pack-16.04-cinnamon-i386-amd64-aprel-2018-pc">Ubuntu*Pack 16.04 Cinnamon [i386 + amd64] [апрель] (2018) PC </a></td> 
+<td align="right">4.21&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;0</span></td></tr><tr class="gai"><td>29&#160;Апр&#160;18</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/628918"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:8571a152c222852a29ff51c3e91ffcb39c207e50&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/628918/ubuntu*pack-16.04-gnome-classic-i386-amd64-aprel-2018-pc">Ubuntu*Pack 16.04 GNOME Classic [i386 + amd64] [апрель] (2018) PC </a></td> 
+<td align="right">4.04&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr><tr class="tum"><td>29&#160;Апр&#160;18</td><td colspan="2"><a class="downgif" href="//d.rutor.info/download/628915"><img src="//cdnbunny.org/i/d.gif" alt="D"></a><a href="magnet:?xt=urn:btih:6d8912675d813038d5736838ce1301fe5d1a8839&dn=rutor.info&tr=udp://opentor.net:6969&tr=http://retracker.local/announce"><img src="//cdnbunny.org/i/m.png" alt="M"></a>
+<a href="/torrent/628915/ubuntu*pack-16.04-gnome-i386-amd64-aprel-2018-pc">Ubuntu*Pack 16.04 GNOME [i386 + amd64] [апрель] (2018) PC </a></td> 
+<td align="right">4.04&#160;GB</td><td align="center"><span class="green"><img src="//cdnbunny.org/t/arrowup.gif" alt="S">&#160;0</span>&#160;<img src="//cdnbunny.org/t/arrowdown.gif" alt="L"><span class="red">&#160;1</span></td></tr></table><b>Страницы:  <a href="/search/0/0/000/0/ubuntu">1</a> 2 <a href="/search/2/0/000/0/ubuntu">3</a></b></div>
+<center><a href="#up"><img src="//cdnbunny.org/t/top.gif" alt="up"></a></center>
+
+<!-- bottom banner -->
+
+<div id="down">
+Файлы для обмена предоставлены пользователями сайта. Администрация не несёт ответственности за их содержание.
+На сервере хранятся только торрент-файлы. Это значит, что мы не храним никаких нелегальных материалов. <a href="/advertise.php">Реклама</a>. 
+</div>
+
+
+</div>
+
+<div id="sidebar">
+
+<div class="sideblock">
+	<a id="fforum" href="/torrent/145012"><img src="//cdnbunny.org/i/forum.gif" alt="forum"></a>
+</div>
+
+<div class="sideblock">
+<center>
+<table border="0" background="//cdnbunny.org/i/poisk_bg.gif" cellspacing="0" cellpadding="0" width="100%" height="56px">
+<script type="text/javascript">function search_sidebar() { window.location.href = '/search/'+$('#in').val(); return false; }</script>
+<form action="/b.php" method="get" onsubmit="return search_sidebar();">
+ <tr>
+  <td scope="col" rowspan="2"><img src="//cdnbunny.org/i/lupa.gif" border="0" alt="img"></td>
+  <td valign="middle"><input type="text" name="search" size="18" id="in"></td>
+ </tr>
+ <tr>
+  <td><input name="submit" type="submit" id="sub" value="искать по названию"></td>
+ </tr>
+</form>
+</table>
+</center>
+</div>
+
+
+
+<div class="sideblock2">
+<center>
+
+</center>
+</div>
+
+<div class="sideblock2">
+<!--LiveInternet counter--><script type="text/javascript"><!--
+document.write("<a href='http://www.liveinternet.ru/click' "+
+"target=_blank><img src='http://counter.yadro.ru/hit?t39.6;r"+
+escape(document.referrer)+((typeof(screen)=="undefined")?"":
+";s"+screen.width+"*"+screen.height+"*"+(screen.colorDepth?
+screen.colorDepth:screen.pixelDepth))+";u"+escape(document.URL)+
+";"+Math.random()+
+"' alt='' title='LiveInternet' "+
+"border=0 width=31 height=31><\/a>")//--></script><!--/LiveInternet-->
+</div>
+
+</div>
+
+</div>
+
+
+
+
+
+
+
+<script type="text/javascript" data-cfasync="false">
+	let ec592524fc_cnt = 0;
+	let ec592524fc_interval = setInterval(function(){
+		if (typeof ec592524fc_country !== 'undefined') {
+			clearInterval(ec592524fc_interval);
+			(function(){
+				var ud;
+				try { ud = localStorage.getItem('ec592524fc_uid'); } catch (e) { }
+				var script = document.createElement('script');
+				script.type = 'text/javascript';
+				script.charset = 'utf-8';
+				script.async = 'true';
+				script.src = 'https://' + ec592524fc_domain + '/' + ec592524fc_path + '/' + ec592524fc_file + '.js?24105&v=3&u=' + ud + '&a=' + Math.random();
+				document.body.appendChild(script);
+			})();
+		} else {
+			ec592524fc_cnt += 1;
+			if (ec592524fc_cnt >= 60) {
+				clearInterval(ec592524fc_interval);
+			}
+		}
+	}, 500);
+</script>
+
+
+
+
+
+<script type="text/javascript" src="https://vak345.com/s.js?v=ea59f7a89d04d570fbb4ef98a8a1693c" async></script>
+
+</body>
+</html>

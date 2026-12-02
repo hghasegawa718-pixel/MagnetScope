@@ -1,0 +1,171 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge,Chrome=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<title>centos</title>
+<link rel="stylesheet" href="/style/search.css">
+</head>
+<body>
+<div class="header">
+<a href="/" class="home-btn">首页</a>
+<div class="search-container">
+<form action="/search" method="get" id="searchForm" onsubmit="var kw=document.getElementById('searchKw').value.trim();if(!kw){return false;}">
+<div class="input-group">
+<input class="search-input" type="text" name="kw" id="searchKw" value="centos">
+<button class="search-btn" type="submit">搜索</button>
+</div>
+</form>
+</div>
+</div>
+
+<div class="nav">
+<a class=" active" href="/search/centos_ctime_1.html">时间</a>
+<a class="" href="/search/centos_length_1.html">大小</a>
+<a class="" href="/search/centos_click_1.html">热度</a>
+</div>
+
+<div class="info">搜索结果</div>
+
+<div class="container">
+
+
+<div class="result">
+<h3><a href="/7ef88cd659a5f50f9b5a555b63ebd17bbef1085c.html" target="_blank">[ DevCourseWeb.com ] Linkedin - Linux <span class="highlight">CentOS</span> 7 - User and Group Management</a></h3>
+<div class="result-info">
+<span>时间：2024-10-21</span>
+<span>大小：135.52 MB</span>
+</div>
+</div>
+
+<div class="result">
+<h3><a href="/b8a4a3aca3392344b16f480c7f4a10876149913c.html" target="_blank">Linkedin Linux <span class="highlight">CentOS</span> 7 Overview and Installation</a></h3>
+<div class="result-info">
+<span>时间：2024-09-27</span>
+<span>大小：173.80 MB</span>
+</div>
+</div>
+
+<div class="result">
+<h3><a href="/7bbc41feb8343f07069d89c0d96b747abd800bbf.html" target="_blank">Linkedin Linux <span class="highlight">CentOS</span> 7 Files and Permissions</a></h3>
+<div class="result-info">
+<span>时间：2024-09-23</span>
+<span>大小：188.26 MB</span>
+</div>
+</div>
+
+<div class="result">
+<h3><a href="/07e33ac4be0bbd10ec5b54778512a4ac66591c6a.html" target="_blank"><span class="highlight">Centos</span> 7.x 主从复制&读写分离</a></h3>
+<div class="result-info">
+<span>时间：2024-07-30</span>
+<span>大小：1.74 GB</span>
+</div>
+</div>
+
+<div class="result">
+<h3><a href="/1a58c4c94b9967f68d8d3f4aea75acc1d96418cb.html" target="_blank">Automating Administration Using Ansible on <span class="highlight">CentOS</span> 8</a></h3>
+<div class="result-info">
+<span>时间：2023-10-02</span>
+<span>大小：1.16 GB</span>
+</div>
+</div>
+
+<div class="result">
+<h3><a href="/03ce96505060ab59f98fcad01de65db399dfec57.html" target="_blank">Lynda - Learning <span class="highlight">CentOS</span> Linux</a></h3>
+<div class="result-info">
+<span>时间：2023-07-24</span>
+<span>大小：208.53 MB</span>
+</div>
+</div>
+
+<div class="result">
+<h3><a href="/3f172b1222045eefd56cfa032e09ff738da69fb2.html" target="_blank">[[Специалист] Linux. Уровень 1. Основы администрирования систем Debian, Ubuntu, <span class="highlight">CentOS</span> (2020)</a></h3>
+<div class="result-info">
+<span>时间：2023-02-07</span>
+<span>大小：1.80 GB</span>
+</div>
+</div>
+
+<div class="result">
+<h3><a href="/78c11e9ed83b3053a9601f48795959550c61179e.html" target="_blank">[Lynda] Up and Running with <span class="highlight">CentOS</span> Linux-KTR</a></h3>
+<div class="result-info">
+<span>时间：2020-08-25</span>
+<span>大小：206.07 MB</span>
+</div>
+</div>
+
+<div class="result">
+<h3><a href="/4a9537aa2fa75293638ea103bcba6f76012055ba.html" target="_blank">Lynda - Learning <span class="highlight">CentOS</span> Linux [AhLaN]</a></h3>
+<div class="result-info">
+<span>时间：2020-08-06</span>
+<span>大小：290.03 MB</span>
+</div>
+</div>
+
+<div class="result">
+<h3><a href="/6d6bb31104db8183eb4d03cba73b3c7b9fc4239d.html" target="_blank">Packt Publishing Beginning <span class="highlight">CentOS</span> 7 Administration [Video]</a></h3>
+<div class="result-info">
+<span>时间：2020-07-09</span>
+<span>大小：1.07 GB</span>
+</div>
+</div>
+
+
+</div>
+
+<div class="container">
+
+<ul class="pagination" id="paginationWrap">
+</ul>
+
+</div>
+
+<script>
+const kw = "centos";
+const orderby = "ctime";
+const page = Number("1");
+const pages = Number("20");
+const preUrl = `/search/${kw}_${orderby}_`;
+
+function renderPagination(){
+  const wrap = document.getElementById('paginationWrap');
+  let html = '';
+
+  if(page > 1){
+    html += `<li><a href="${preUrl}${page-1}.html">上页</a></li>`;
+  }
+
+  let startPage;
+  if(page <= 3){
+    startPage = 1;
+  }else if(page >= pages - 2){
+    startPage = pages - 4;
+  }else{
+    startPage = page - 2;
+  }
+  if(startPage < 1) startPage = 1;
+  let endPage = startPage + 4;
+  if(endPage > pages) endPage = pages;
+
+  for(let p = startPage; p <= endPage; p++){
+    if(p === page){
+      html += `<li><a href="${preUrl}${p}.html" style="color:red;font-weight:bold;">${p}</a></li>`;
+    }else{
+      html += `<li><a href="${preUrl}${p}.html">${p}</a></li>`;
+    }
+  }
+
+  if(page < pages){
+    html += `<li><a href="${preUrl}${page+1}.html">下页</a></li>`;
+  }
+
+  wrap.innerHTML = html;
+}
+renderPagination();
+</script>
+<script src="/style/css.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"6027edde42b34850be11ec4294152ebf","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6023cf4ef42d794',t:'MTc5NTYyNjMyNQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6023cf4ef42d794',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

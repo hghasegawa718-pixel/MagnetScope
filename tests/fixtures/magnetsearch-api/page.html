@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Magnet-links &amp; BT Torrents list for &#x27;ubuntu&#x27; | The best magnet links search engine</title>
+  <meta name="description" content="Magnet-links &amp; BT Torrents list for &#x27;ubuntu&#x27; | The best magnet links search engine" />
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Magnet-links &amp; BT Torrents list for &#x27;ubuntu&#x27; | The best magnet links search engine" />
+  <meta property="og:description" content="Magnet-links &amp; BT Torrents list for &#x27;ubuntu&#x27; | The best magnet links search engine" />
+  <meta property="og:image" content="" />
+  <meta property="og:site_name" content="Magnet-Search" />
+  
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Magnet-links &amp; BT Torrents list for &#x27;ubuntu&#x27; | The best magnet links search engine" />
+  <meta name="twitter:description" content="Magnet-links &amp; BT Torrents list for &#x27;ubuntu&#x27; | The best magnet links search engine" />
+  <meta name="twitter:image" content="" />
+
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/stylesheets/theme.css" />
+  <link rel="stylesheet" href="/stylesheets/style.css" />
+  
+</head>
+
+<body>
+
+  <nav class="navbar">
+    <div class="container">
+      <a href="/" class="navbar-brand">Magnet-Search</a>
+
+      <button class="nav-toggle" onclick="toggleNav()" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+
+      <div class="nav-links" id="navLinks">
+        <a href="/">Home</a>
+        <a href="/collections">Public Collections</a>
+        <a href="/service/newitems">Discover New Arrivals</a>
+        <a href="/service/hotkeywords">Hot Keywords</a>
+        <a href="/users/login">Login</a>
+        <a href="/users/register">Register</a>
+      </div>
+
+      <div class="nav-right">
+        <div class="lang-selector" id="langSelector">
+          <button class="lang-toggle" onclick="toggleLang()" aria-label="Change language">
+            <span id="activeLang">🌐</span>
+          </button>
+          <div class="lang-dropdown" id="langDropdown">
+            <a href="#" onclick="changeLang('en');return false;" class="lang-item">🇺🇸 EN</a>
+            <a href="#" onclick="changeLang('zh');return false;" class="lang-item">🇨🇳 中文</a>
+            <a href="#" onclick="changeLang('ru');return false;" class="lang-item">🇷🇺 RU</a>
+            <a href="#" onclick="changeLang('nl');return false;" class="lang-item">🇳🇱 NL</a>
+          </div>
+        </div>
+
+        <button class="nav-share" onclick="shareCurrentPage()" aria-label="Share" title="Share">
+          <svg viewBox="0 0 24 24">
+            <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92c0-1.61-1.31-2.92-2.92-2.92z"/>
+          </svg>
+        </button>
+
+        <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+          <span class="theme-icon-light">🌙</span>
+          <span class="theme-icon-dark">☀️</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+  <div class="nav-overlay" id="navOverlay" onclick="toggleNav()"></div>
+
+
+  <main>
+    <div class="container">
+      <div>
+    <nav class="breadcrumb">
+        <a href="/">Home</a>
+        <span class="breadcrumb-sep">›</span>
+        <span class="breadcrumb-current">Magnet-links&BT Torrents list for 'ubuntu'</span>
+    </nav>
+
+    <!-- Top ad slot -->
+    <div class="ad-slot" id="ad-result-top">
+        <a href="/service/ads" class="ad-banner-link" title="Advertise Here" style="display:block;width:100%;height:100%;text-decoration:none;"><img src="/images/ad-rent-banner.svg" alt="Advertise Here" style="width:100%;height:auto;display:block;border-radius:inherit;" loading="lazy"></a>
+    </div>
+
+    <div class="grid-2-1 mt-4">
+        <div>
+            <div id="searchBar">
+                <form id="searchForm" class="search-container">
+                    <div class="search-bar">
+                        <input type="text" id="keyword" name="keyword" required
+                            placeholder="Search" value="ubuntu" list="sKeysList" autocomplete="off" />
+                        <button id="search-btn" type="submit">Search</button>
+                    </div>
+                    <datalist id="sKeysList">
+                    </datalist>
+                    <div class="search-filters">
+                        <select class="filter-select" id="category" name="category">
+                            <option value="all">All categories</option>
+                            <option value="video">Video</option>
+                            <option value="audio">Audio</option>
+                            <option value="document">Document</option>
+                            <option value="image">Image</option>
+                            <option value="archive">Archive</option>
+                        </select>
+                        <select class="filter-select" id="timeSpan" name="timeSpan">
+                            <option value="all">All time</option>
+                            <option value="today">Today</option>
+                            <option value="week">Past week</option>
+                            <option value="month">Past month</option>
+                            <option value="year">Past year</option>
+                        </select>
+                    </div>
+                </form>
+                
+                <script>
+                    (function() {
+                        var form = document.getElementById('searchForm');
+                        form.addEventListener('submit', function(e) {
+                            e.preventDefault();
+                            var keyword = document.getElementById('keyword').value.trim();
+                            var category = document.getElementById('category').value || 'all';
+                            var timeSpan = document.getElementById('timeSpan').value || 'all';
+                            if (keyword) {
+                                window.location.href = '/' + encodeURIComponent(keyword) + '?category=' + category + '&timeSpan=' + timeSpan;
+                            }
+                        });
+                        // Restore filter values
+                        var cat = 'all';
+                        var ts = 'all';
+                        if (cat) document.getElementById('category').value = cat;
+                        if (ts) document.getElementById('timeSpan').value = ts;
+                    })();
+                </script>            </div>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--sp-2);margin-top:var(--sp-4)">
+                <div class="sort-tabs">
+                    <button class="sort-tab active" data-sort="none">Default</button>
+                    <button class="sort-tab" data-sort="createTime">Date</button>
+                    <button class="sort-tab" data-sort="size">File size</button>
+                </div>
+                <div>
+                    <button onclick="shareCurrentPage()" class="btn btn-secondary" style="border-radius: var(--radius-full); padding: var(--sp-1) var(--sp-3); display: flex; align-items: center; gap: 6px; font-size: var(--text-sm); font-weight: 600;">
+                        <span>📢</span> Share
+                    </button>
+                </div>
+            </div>
+
+            <div id="resultList" style="min-height:65vh;margin-top:var(--sp-4)"></div>
+            <div id="pager" class="pager"></div>
+
+            <!-- Mid-content ad slot -->
+            <div class="ad-slot" id="ad-result-mid">
+                <a href="/service/ads" class="ad-banner-link" title="Advertise Here" style="display:block;width:100%;height:100%;text-decoration:none;"><img src="/images/ad-rent-banner.svg" alt="Advertise Here" style="width:100%;height:auto;display:block;border-radius:inherit;" loading="lazy"></a>
+            </div>
+        </div>
+        <aside class="sidebar">
+            <div class="sidebar-card">
+                <div class="sidebar-card-title">lucky words</div>
+                <div class="sidebar-card-body">
+                    <a href="/sweet preteen grandpa" title="sweet preteen grandpa" class="sidebar-item">sweet preteen grandpa</a>
+                    <a href="/amav.xyz_siro-4675" title="amav.xyz_siro-4675" class="sidebar-item">amav.xyz_siro-4675</a>
+                    <a href="/sophia catgirl...(mrpiggy) 240p.mp4" title="sophia catgirl...(mrpiggy) 240p.mp4" class="sidebar-item">sophia catgirl...(mrpiggy) 240p.mp4</a>
+                    <a href="/adry the movies" title="adry the movies" class="sidebar-item">adry the movies</a>
+                    <a href="/sophie 6" title="sophie 6" class="sidebar-item">sophie 6</a>
+                    <a href="/(*.onion)" title="(*.onion)" class="sidebar-item">(*.onion)</a>
+                    <a href="/snezhana and others, ukrainian family 3.61gb" title="snezhana and others, ukrainian family 3.61gb" class="sidebar-item">snezhana and others, ukrainian family 3.61gb</a>
+                    <a href="/stars-651-c" title="stars-651-c" class="sidebar-item">stars-651-c</a>
+                    <a href="/musouduki" title="musouduki" class="sidebar-item">musouduki</a>
+                    <a href="/polish girls 3" title="polish girls 3" class="sidebar-item">polish girls 3</a>
+                </div>
+            </div>
+        
+            <div class="sidebar-card">
+                <div class="sidebar-card-title">Hot Keywords</div>
+                <div class="sidebar-card-body">
+                    <a href="/julyjailbait" title="julyjailbait" class="sidebar-item">julyjailbait</a>
+                    <a href="/pthc" title="pthc" class="sidebar-item">pthc</a>
+                    <a href="/pedomom" title="pedomom" class="sidebar-item">pedomom</a>
+                    <a href="/cp" title="cp" class="sidebar-item">cp</a>
+                    <a href="/12yo" title="12yo" class="sidebar-item">12yo</a>
+                    <a href="/13yo" title="13yo" class="sidebar-item">13yo</a>
+                    <a href="/14yo" title="14yo" class="sidebar-item">14yo</a>
+                    <a href="/preteen" title="preteen" class="sidebar-item">preteen</a>
+                    <a href="/9yo" title="9yo" class="sidebar-item">9yo</a>
+                    <a href="/11yo" title="11yo" class="sidebar-item">11yo</a>
+                </div>
+            </div>
+        
+            <div class="sidebar-card">
+                <div class="sidebar-card-title">Recent search</div>
+                <div class="sidebar-card-body">
+                    <a href="/teenager sex" title="teenager sex" class="sidebar-item">teenager sex</a>
+                    <a href="/sophia catgirl...(mrpiggy) 240p.mp4" title="sophia catgirl...(mrpiggy) 240p.mp4" class="sidebar-item">sophia catgirl...(mrpiggy) 240p.mp4</a>
+                    <a href="/voyuer" title="voyuer" class="sidebar-item">voyuer</a>
+                    <a href="/tiktok" title="tiktok" class="sidebar-item">tiktok</a>
+                    <a href="/sophie 6" title="sophie 6" class="sidebar-item">sophie 6</a>
+                    <a href="/(*.onion)" title="(*.onion)" class="sidebar-item">(*.onion)</a>
+                    <a href="/11yo" title="11yo" class="sidebar-item">11yo</a>
+                    <a href="/swedish pthc" title="swedish pthc" class="sidebar-item">swedish pthc</a>
+                    <a href="/bunny roxy" title="bunny roxy" class="sidebar-item">bunny roxy</a>
+                    <a href="/12y" title="12y" class="sidebar-item">12y</a>
+                </div>
+            </div>
+        
+            <!-- Sidebar ad slot -->
+            <div class="ad-slot" id="ad-sidebar">
+                <a href="/service/ads" class="ad-banner-link" title="Advertise Here" style="display:block;width:100%;height:100%;text-decoration:none;"><img src="/images/ad-rent-sidebar.svg" alt="Advertise Here" style="width:100%;height:auto;display:block;border-radius:inherit;" loading="lazy"></a>
+            </div>
+        </aside>    </div>
+</div>
+
+<!-- Guest Search Limit Modal -->
+<div id="loginPromptModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Notice</h3>
+            <span class="close" onclick="closeModal('loginPromptModal')">&times;</span>
+        </div>
+        <div class="modal-body" style="text-align: center;">
+            <div style="font-size: 3rem; margin-bottom: var(--sp-4);">🔑</div>
+            <p style="margin-bottom: var(--sp-6); font-size: var(--text-base); color: var(--text-primary); line-height: 1.6;">
+                Guest users are limited to viewing the first 2 pages of search results. Please register or log in to view more.
+            </p>
+            <div style="display: flex; gap: var(--sp-4); justify-content: center; margin-top: var(--sp-4);">
+                <a href="/users/login" class="btn btn-primary" style="padding: var(--sp-2) var(--sp-8); font-weight: 600;">Login</a>
+                <a href="/users/register" class="btn btn-secondary" style="padding: var(--sp-2) var(--sp-8); font-weight: 600;">Register</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="/javascripts/moment.min.js"></script>
+<script>
+(function() {
+    var keyword = 'ubuntu';
+    var pageSize = 20;
+    var currentPage = 1;
+    var currentSort = 'none';
+    var totalCount = 0;
+    var category = 'all' || 'all';
+    var timeSpan = 'all' || 'all';
+    var guestMaxPages = 2;
+    var isLoggedIn = false;
+    var isPendingVerification = false;
+
+    var searchSalt = 'c8e370130d67fd8e6bbb0d4d12d5a0af';
+
+    function formatSize(value) {
+        if (!value) return '0 Bytes';
+        var units = ['Bytes','KB','MB','GB','TB','PB'];
+        var i = Math.floor(Math.log(parseFloat(value)) / Math.log(1024));
+        return (parseFloat(value) / Math.pow(1024, i)).toFixed(2) + ' ' + units[i];
+    }
+
+    async function generateSignature(keyword, t, salt) {
+        var msg = keyword + t + salt;
+        var msgBuffer = new TextEncoder().encode(msg);
+        var hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+        var hashArray = Array.from(new Uint8Array(hashBuffer));
+        var hashHex = hashArray.map(function(b) {
+            return b.toString(16).padStart(2, '0');
+        }).join('');
+        return hashHex;
+    }
+
+    async function fetchResults() {
+        var t = Math.floor(Date.now() / 1000);
+        var sign = await generateSignature(keyword, t, searchSalt);
+        var url = '/api/searchByKeyword/' + encodeURIComponent(keyword) +
+            '?page=' + currentPage + '&pageSize=' + pageSize +
+            '&category=' + category + '&timeSpan=' + timeSpan +
+            '&t=' + t + '&sign=' + sign;
+        if (currentSort !== 'none') url += '&sort=' + currentSort + '&sortdir=desc';
+
+        var list = document.getElementById('resultList');
+        var loadingText = 'Loading';
+        list.innerHTML = '<div class="loader-container"><div class="spinner"></div><div class="loader-text">' + loadingText + '</div></div>';
+
+        fetch(url)
+            .then(function(r) {
+                if (!r.ok) {
+                    return r.json().then(function(err) {
+                        throw err;
+                    }).catch(function() {
+                        throw new Error('HTTP error ' + r.status);
+                    });
+                }
+                return r.json();
+            })
+            .then(function(data) {
+                totalCount = data.count || 0;
+                var items = data.items || [];
+                if (!items.length) {
+                    list.innerHTML = '<div style="text-align:center;padding:var(--sp-8);color:var(--text-muted)">No results found</div>';
+                    document.getElementById('pager').innerHTML = '';
+                    return;
+                }
+                var html = '';
+                items.forEach(function(item) {
+                    var s = item._source;
+                    html += '<a target="_blank" title="' + s.name + '" href="/' + encodeURIComponent(keyword) + '/' + s.infohash + '" class="result-item">' +
+                        '<div class="result-title">' + s.name + '</div>' +
+                        '<div class="result-meta">' +
+                        '<span>📦 ' + formatSize(s.size) + '</span>' +
+                        '<span>📅 ' + moment(s.createTime).format('YYYY-MM-DD HH:mm') + '</span>' +
+                        '<span>🔥 ' + (s.hits || 0) + '</span>' +
+                        '</div></a>';
+                });
+                list.innerHTML = html;
+                renderPager();
+            })
+            .catch(function(err) {
+                if (err && err.code === 'NEED_LOGIN') {
+                    openModal('loginPromptModal');
+                    list.innerHTML = '<div style="text-align:center;padding:var(--sp-8);color:var(--text-muted)">' + (err.message || 'Please register or login to view more search results.') + '</div>';
+                    document.getElementById('pager').innerHTML = '';
+                } else if (err && err.code === 'NEED_VERIFY_EMAIL') {
+                    openModal('verifyPromptModal');
+                    list.innerHTML = '<div style="text-align:center;padding:var(--sp-8);color:var(--text-muted)">' + (err.message || 'Please verify your email address to view more search results.') + '</div>';
+                    document.getElementById('pager').innerHTML = '';
+                } else {
+                    list.innerHTML = '<div style="text-align:center;padding:var(--sp-8);color:var(--text-muted)">Error loading results</div>';
+                }
+            });
+    }
+
+    function renderPager() {
+        var totalPages = Math.ceil(totalCount / pageSize);
+        if (totalPages <= 1) { document.getElementById('pager').innerHTML = ''; return; }
+        var html = '';
+        html += '<button class="pager-btn" onclick="goPage(1)"' + (currentPage === 1 ? ' disabled' : '') + '>«</button>';
+        html += '<button class="pager-btn" onclick="goPage(' + (currentPage - 1) + ')"' + (currentPage === 1 ? ' disabled' : '') + '>‹</button>';
+        var start = Math.max(1, currentPage - 2);
+        var end = Math.min(totalPages, currentPage + 2);
+        for (var i = start; i <= end; i++) {
+            html += '<button class="pager-btn' + (i === currentPage ? ' active' : '') + '" onclick="goPage(' + i + ')">' + i + '</button>';
+        }
+        html += '<button class="pager-btn" onclick="goPage(' + (currentPage + 1) + ')"' + (currentPage >= totalPages ? ' disabled' : '') + '>›</button>';
+        html += '<button class="pager-btn" onclick="goPage(' + totalPages + ')"' + (currentPage >= totalPages ? ' disabled' : '') + '>»</button>';
+        html += '<span class="pager-info">' + totalCount + ' results</span>';
+        document.getElementById('pager').innerHTML = html;
+    }
+
+    window.goPage = function(p) {
+        var totalPages = Math.ceil(totalCount / pageSize);
+        if (p < 1 || p > totalPages) return;
+
+        if (p > guestMaxPages) {
+            if (!isLoggedIn) {
+                openModal('loginPromptModal');
+                return;
+            }
+            if (isPendingVerification) {
+                openModal('verifyPromptModal');
+                return;
+            }
+        }
+
+        currentPage = p;
+        fetchResults();
+        window.scrollTo({top: 0, behavior: 'smooth'});
+    };
+
+    // Sort tabs
+    document.querySelectorAll('.sort-tab').forEach(function(tab) {
+        tab.addEventListener('click', function() {
+            document.querySelectorAll('.sort-tab').forEach(function(t) { t.classList.remove('active'); });
+            tab.classList.add('active');
+            currentSort = tab.getAttribute('data-sort');
+            currentPage = 1;
+            fetchResults();
+        });
+    });
+
+    fetchResults();
+})();
+</script>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <p class="copyright">Copyright © 2020 Magnet-Search Software Corporation. All rights reserved. E-mail: <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="abcacfc6c2c5ebc6c5dbc7cad285d3d2d1">[email&#160;protected]</a></p>
+      <div class="footer-lang">
+        <a href="#" onclick="changeLang('en');return false;">🇺🇸 EN</a>
+        <a href="#" onclick="changeLang('zh');return false;">🇨🇳 中文</a>
+        <a href="#" onclick="changeLang('ru');return false;">🇷🇺 RU</a>
+        <a href="#" onclick="changeLang('nl');return false;">🇳🇱 NL</a>
+        <a href="#" onclick="shareCurrentPage();return false;" style="margin-left:var(--sp-4); font-weight:600; color:var(--primary)">📢 Share</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast"></div>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    // Theme toggle
+    (function() {
+      var saved = localStorage.getItem('theme');
+      if (saved) {
+        document.documentElement.setAttribute('data-theme', saved);
+      } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+    function toggleTheme() {
+      var current = document.documentElement.getAttribute('data-theme');
+      var next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    }
+    // Lang toggle
+    function toggleLang() {
+      var dropdown = document.getElementById('langDropdown');
+      dropdown.classList.toggle('show');
+    }
+    window.addEventListener('click', function(e) {
+      if (!document.getElementById('langSelector').contains(e.target)) {
+        document.getElementById('langDropdown').classList.remove('show');
+      }
+    });
+    function changeLang(lang) {
+      document.cookie = "locale=" + lang + ";path=/;max-age=31536000";
+      var url = new URL(window.location.href);
+      url.searchParams.set('lang', lang);
+      window.location.href = url.toString();
+    }
+    // Mobile nav toggle — teleport nav-links to body to escape backdrop-filter containing block
+    function toggleNav() {
+      var body = document.body;
+      var links = document.getElementById('navLinks');
+      var isOpen = body.classList.contains('nav-open');
+      if (!isOpen) {
+        // Move nav-links to body so position:fixed works relative to viewport
+        body.appendChild(links);
+        // Force reflow before adding class for animation
+        links.offsetHeight;
+        body.classList.add('nav-open');
+      } else {
+        body.classList.remove('nav-open');
+        // Move back into navbar after transition
+        setTimeout(function() {
+          var container = document.querySelector('.navbar .container');
+          var navRight = document.querySelector('.nav-right');
+          container.insertBefore(links, navRight);
+        }, 300);
+      }
+    }
+    // Close mobile nav on link click
+    document.querySelectorAll('.nav-links a').forEach(function(link) {
+      link.addEventListener('click', function() {
+        if (document.body.classList.contains('nav-open')) toggleNav();
+      });
+    });
+    // Toast utility
+    function showToast(message, type) {
+      var toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.className = 'toast show' + (type ? ' toast-' + type : '');
+      setTimeout(function() { toast.className = 'toast'; }, 3000);
+    }
+
+    // Modal utility
+    function openModal(id) {
+      var modal = document.getElementById(id);
+      if (modal) {
+        modal.style.display = 'block';
+        document.body.style.overflow = 'hidden';
+      }
+    }
+    function closeModal(id) {
+      var modal = document.getElementById(id);
+      if (modal) {
+        modal.style.display = 'none';
+        document.body.style.overflow = 'auto';
+      }
+    }
+    // Close modal on outside click
+    window.addEventListener('click', function(e) {
+      if (e.target.classList.contains('modal')) {
+        closeModal(e.target.id);
+      }
+    });
+
+    // Web Share API implementation
+    var activeShareData = null;
+    var activeShareFile = null;
+
+    function sharePage(data) {
+      data = data || {};
+      activeShareData = {
+        title: data.title || document.title,
+        text: data.text || '',
+        url: data.url || window.location.href
+      };
+      activeShareFile = null;
+
+      // Always open the custom sharing modal first
+      document.getElementById('shareModalTitle').textContent = activeShareData.title;
+      var textEl = document.getElementById('shareModalText');
+      if (activeShareData.text) {
+        textEl.textContent = activeShareData.text;
+        textEl.style.display = 'block';
+      } else {
+        textEl.style.display = 'none';
+      }
+      document.getElementById('shareModalUrl').value = activeShareData.url;
+
+      // Render image preview and pre-load the file object if og:image exists
+      var ogImageMeta = document.querySelector('meta[property="og:image"]');
+      var ogImageUrl = data.image || (ogImageMeta ? ogImageMeta.getAttribute('content') : '');
+      var imgContainer = document.getElementById('shareModalImageContainer');
+      var imgEl = document.getElementById('shareModalImage');
+
+      if (ogImageUrl) {
+        imgEl.src = ogImageUrl;
+        imgContainer.style.display = 'flex';
+
+        // Pre-load the image file object for native sharing payload if supported
+        if (navigator.canShare) {
+          fetch(ogImageUrl)
+            .then(function(res) { return res.blob(); })
+            .then(function(blob) {
+              var filename = 'share.png';
+              if (ogImageUrl.indexOf('/') !== -1) {
+                var parts = ogImageUrl.split('/');
+                var lastPart = parts[parts.length - 1];
+                if (lastPart && lastPart.indexOf('.png') !== -1) {
+                  filename = lastPart;
+                }
+              }
+              activeShareFile = new File([blob], filename, { type: 'image/png' });
+            })
+            .catch(function(err) {
+              console.warn('Failed to pre-fetch share image:', err);
+            });
+        }
+      } else {
+        imgContainer.style.display = 'none';
+        imgEl.src = '';
+      }
+
+      // Show native system share button if supported (e.g., mobile devices)
+      var systemShareContainer = document.getElementById('systemShareContainer');
+      if (navigator.share) {
+        systemShareContainer.style.display = 'block';
+      } else {
+        systemShareContainer.style.display = 'none';
+      }
+
+      openModal('shareModal');
+    }
+
+    function triggerSystemShare() {
+      if (!activeShareData || !navigator.share) return;
+
+      var sharePayload = {
+        title: activeShareData.title,
+        text: activeShareData.text,
+        url: activeShareData.url
+      };
+
+      if (activeShareFile && navigator.canShare && navigator.canShare({ files: [activeShareFile] })) {
+        sharePayload.files = [activeShareFile];
+      }
+
+      navigator.share(sharePayload)
+        .then(function() {
+          closeModal('shareModal');
+        })
+        .catch(function(err) {
+          if (err.name !== 'AbortError') {
+            console.error('Error sharing:', err);
+          }
+        });
+    }
+
+    function shareCurrentPage() {
+      sharePage();
+    }
+
+    function copyShareLink() {
+      var urlInput = document.getElementById('shareModalUrl');
+      urlInput.select();
+      urlInput.setSelectionRange(0, 99999);
+      
+      try {
+        navigator.clipboard.writeText(urlInput.value)
+          .then(function() {
+            showToast('Link copied to clipboard', 'success');
+            closeModal('shareModal');
+          })
+          .catch(function() {
+            document.execCommand('copy');
+            showToast('Link copied to clipboard', 'success');
+            closeModal('shareModal');
+          });
+      } catch (err) {
+        document.execCommand('copy');
+        showToast('Link copied to clipboard', 'success');
+        closeModal('shareModal');
+      }
+    }
+
+    function shareToPlatform(platform) {
+      if (!activeShareData) return;
+      
+      var url = activeShareData.url;
+      var title = activeShareData.title;
+      var text = activeShareData.text || '';
+      var shareText = text ? (title + ' - ' + text) : title;
+      var shareUrl = '';
+      
+      switch(platform) {
+        case 'twitter':
+          shareUrl = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(shareText) + '&url=' + encodeURIComponent(url);
+          break;
+        case 'telegram':
+          shareUrl = 'https://t.me/share/url?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(shareText);
+          break;
+        case 'reddit':
+          shareUrl = 'https://www.reddit.com/submit?url=' + encodeURIComponent(url) + '&title=' + encodeURIComponent(shareText);
+          break;
+        case 'facebook':
+          shareUrl = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url);
+          break;
+        case 'whatsapp':
+          shareUrl = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(shareText + ' ' + url);
+          break;
+        case 'email':
+          shareUrl = 'mailto:?subject=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(shareText + '\n\n' + url);
+          break;
+      }
+      
+      if (shareUrl) {
+        window.open(shareUrl, '_blank');
+        closeModal('shareModal');
+      }
+    }
+  </script>
+
+  <button class="fab-share" onclick="shareCurrentPage()" aria-label="Share" title="Share">
+    <svg viewBox="0 0 24 24">
+      <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92c0-1.61-1.31-2.92-2.92-2.92z"/>
+    </svg>
+  </button>
+
+  <!-- Fallback Share Modal -->
+  <div id="shareModal" class="modal">
+      <div class="modal-content" style="width: 400px;">
+          <div class="modal-header">
+              <h3>📢 Share</h3>
+              <span class="close" onclick="closeModal('shareModal')">&times;</span>
+          </div>
+          <div class="modal-body">
+              <div class="share-preview-image-container" id="shareModalImageContainer" style="display: none; margin-bottom: var(--sp-4); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border-color); box-shadow: var(--shadow-sm); max-height: 200px; display: flex; align-items: center; justify-content: center; background: var(--bg-surface-hover);">
+                  <img id="shareModalImage" src="" alt="Share preview" style="max-width: 100%; max-height: 200px; object-fit: contain;">
+              </div>
+              <div class="share-preview-title" id="shareModalTitle"></div>
+              <div class="share-preview-text" id="shareModalText" style="display: none;"></div>
+              
+              <div class="share-copy-container">
+                  <input type="text" id="shareModalUrl" class="share-copy-input" readonly>
+                  <button onclick="copyShareLink()" class="btn btn-primary share-copy-btn">
+                      Copy Link
+                  </button>
+              </div>
+              
+              <div class="share-channels-grid">
+                  <button onclick="shareToPlatform('twitter')" class="share-channel-btn">
+                      <span class="share-channel-icon" style="color: #1DA1F2;">
+                          <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                      </span>
+                      Twitter
+                  </button>
+                  <button onclick="shareToPlatform('telegram')" class="share-channel-btn">
+                      <span class="share-channel-icon" style="color: #0088cc;">
+                          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-1-.65-.35-1 .22-1.6.15-.15 2.76-2.53 2.81-2.75.01-.03.01-.14-.06-.2-.07-.06-.17-.04-.25-.02-.11.02-1.89 1.2-5.34 3.53-.51.35-.97.52-1.38.51-.45-.01-1.32-.26-1.97-.47-.8-.26-1.43-.4-1.38-.85.03-.23.35-.47.96-.71 3.76-1.64 6.27-2.72 7.54-3.25 3.57-1.47 4.31-1.73 4.8-.1.01.07.01.14 0 .21z"/></svg>
+                      </span>
+                      Telegram
+                  </button>
+                  <button onclick="shareToPlatform('reddit')" class="share-channel-btn">
+                      <span class="share-channel-icon" style="color: #FF4500;">
+                          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5.01 10.12c.01.08.02.16.02.24 0 2.21-2.87 4-6.4 4s-6.4-1.79-6.4-4c0-.08.01-.16.02-.24-.35-.2-.59-.57-.59-1.01 0-.64.52-1.16 1.16-1.16.32 0 .61.13.82.34 1.12-.76 2.65-1.25 4.34-1.31l.92-4.14 3 1 .01.05c-.32.22-.52.59-.52 1.01 0 .68.56 1.24 1.24 1.24s1.24-.56 1.24-1.24c0-.49-.29-.91-.71-1.11l-3.32-1.1c-.13-.04-.28.02-.34.14l-1.01 4.54c-1.77.03-3.38.52-4.54 1.3-.2-.2-.49-.32-.8-.32-.64 0-1.16.52-1.16 1.16 0 .43.23.8.57 1.01.01.08.02.16.02.24 0 2.21 2.87 4 6.4 4s6.4-1.79 6.4-4c0-.08.01-.16.02-.24.34-.2.57-.58.57-1.01 0-.64-.52-1.16-1.16-1.16-.31 0-.6.12-.8.32z"/></svg>
+                      </span>
+                      Reddit
+                  </button>
+                  <button onclick="shareToPlatform('facebook')" class="share-channel-btn">
+                      <span class="share-channel-icon" style="color: #1877F2;">
+                          <svg viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.8c4.56-.93 8-4.96 8-9.8z"/></svg>
+                      </span>
+                      Facebook
+                  </button>
+                  <button onclick="shareToPlatform('whatsapp')" class="share-channel-btn">
+                      <span class="share-channel-icon" style="color: #25D366;">
+                          <svg viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.18 13.94c-.28.79-1.42 1.44-1.95 1.51-.53.07-1 .12-3.15-.74-2.58-1.03-4.22-3.66-4.35-3.83-.13-.17-1.06-1.41-1.06-2.69 0-1.28.67-1.91.91-2.16.24-.25.53-.31.71-.31h.52c.16 0 .37-.06.57.42.2.49.69 1.68.75 1.8.06.12.1.26.02.42-.08.17-.18.36-.29.49-.11.13-.23.27-.33.39-.11.13-.23.27-.33.39-.11.12-.22.25-.1.46.12.21.53.88 1.14 1.43.79.7 1.45 1.15 1.66 1.25.21.1.34.09.46-.05.12-.14.53-.62.67-.83.14-.21.28-.17.47-.1.19.07 1.22.58 1.43.68.21.1.35.15.4.24.05.09.05.53-.23 1.32z"/></svg>
+                      </span>
+                      WhatsApp
+                  </button>
+                  <button onclick="shareToPlatform('email')" class="share-channel-btn">
+                      <span class="share-channel-icon" style="color: #718096;">
+                          <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                      </span>
+                      Email
+                  </button>
+              </div>
+
+              <!-- System Native Share button (only shown if supported) -->
+              <div id="systemShareContainer" style="display: none; border-top: 1px solid var(--border-color); margin-top: var(--sp-6); padding-top: var(--sp-4);">
+                  <button onclick="triggerSystemShare()" class="btn btn-secondary btn-block" style="border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600;">
+                      <svg viewBox="0 0 24 24" style="width: 16px; height: 16px; fill: currentColor;"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92c0-1.61-1.31-2.92-2.92-2.92z"/></svg>
+                      System Share
+                  </button>
+              </div>
+          </div>
+      </div>
+  </div>
+
+
+  <!-- Global site tag (gtag.js) - Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-B7BPNG9GET"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-B7BPNG9GET');
+  </script>
+
+  <script type="application/javascript" src="/javascripts/site.js"></script>
+  
+<script>window.__CF$cv$params={r:'a60283f87d7b9b95',t:'MTc5NTYyOTIzMw==',u:'01a213d7badd74f496f4ad7c9413190f',ut:'hwdkVDS7Yp__c9LZ5psN0VhPh63CMLqnBwY0HAye0jA-1795629234-1.2.1.1-e_82cIyEffky0CmWMSjbegemMYQB8UiuPPJdgaRZ58W7uuTgLPo1AJdsLdWjwjKyk1efKRMhbKTjrrL9AX6h5f8ILatKFRGrnIVZPismh8c',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a60283f87d7b9b95',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script></body>
+
+</html>

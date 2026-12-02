@@ -1,0 +1,57 @@
+[
+  {
+    "fixture": "positive.html",
+    "original_file": "work/error-repair-continuation/round2/bthub-coverage/C214-0.html",
+    "original_sha256": "54cf6682e1b02dc08ab2949d39ba6f47b84ddb240cac6671d5f657519baf6d0a",
+    "fixture_sha256": "87d1ff9a3a03462944ba8e47caacc7c43a4566466f764bd3d4d517999425b01e",
+    "source_url": "https://www.ciligege.com/search/Big%20Buck%20Bunny/1",
+    "http_status": 200,
+    "observed_date": "2026-11-03",
+    "extraction": ".bt-list with only .search-total and all24.bt-card elements; no scripts/ads/disclaimer",
+    "execution": "Offline data only. __NUXT_DATA__ is parsed as JSON, never evaluated."
+  },
+  {
+    "fixture": "empty.html",
+    "original_file": "work/error-repair-continuation/round2/bthub-coverage/C215-1.html",
+    "original_sha256": "6483b47d275fcc8586f088948331218692677c244f203430629466d2e097bc38",
+    "fixture_sha256": "83e97d0a37da7d7b5c41251c6ee78c96dcdf6e2f89a9670bc1b06f07e0d1edb4",
+    "source_url": "https://www.ciligege.com/search/MagnetScopeNoSuchTitle20261103f70e9a/1",
+    "http_status": 200,
+    "observed_date": "2026-11-03",
+    "extraction": ".bt-list .search-total plus inert application/json __NUXT_DATA__; no executable scripts/config",
+    "execution": "Offline data only. __NUXT_DATA__ is parsed as JSON, never evaluated."
+  },
+  {
+    "fixture": "shell.html",
+    "original_file": "work/error-repair-continuation/round2/bthub-coverage/C211-0.html",
+    "original_sha256": "b8ad0bf95cd4c19e62b8e21489156c36b85873e3b08591cfc9f57392daeb3cbf",
+    "fixture_sha256": "05820f6d269cd15632e4ed6c9f3b3edf5e4039acd15957d58099b8e5e5d1a773",
+    "source_url": "https://www.ciligege.com/?keyword=Big%20Buck%20Bunny",
+    "http_status": 200,
+    "observed_date": "2026-11-03",
+    "extraction": "only observed searchform fromhomepage; no executable scripts orpublicconfigvalues",
+    "execution": "Offline data only. __NUXT_DATA__ is parsed as JSON, never evaluated."
+  },
+  {
+    "fixture": "server-error.html",
+    "original_file": "work/error-repair-continuation/round2/bthub-coverage/C215-0.html",
+    "original_sha256": "2e6581fc35f7f09c44b02e00aa29070a1e81762d46ad89f0226645be4b92d9cb",
+    "fixture_sha256": "77dfefc61b5627ed32aa90f1c7f419ff7739c134c29b4f98aad83bfe811280ae",
+    "source_url": "https://www.ciligege.com/search/hash/dd8255ecdc7ca55fb0bbf81323d87062db1f6d1c",
+    "http_status": 500,
+    "observed_date": "2026-11-03",
+    "extraction": "only title and visible originalHTTP500error text",
+    "execution": "Offline data only. __NUXT_DATA__ is parsed as JSON, never evaluated."
+  },
+  {
+    "fixture": "rate-limit.html",
+    "original_file": "work/error-repair-continuation/round2/bthub-coverage/C212-0.html",
+    "original_sha256": "3b56310044cc44471be3d8ef001e1b0be890572026797d6557951fc4230fd29b",
+    "fixture_sha256": "d38654051d0147c3d40e2c9592b8a0efe77c3e89fd76b2ee0763d52f5de68134",
+    "source_url": "https://filemood.com/big-buck-bunny-dd8255ecdc7ca55fb0bbf81323d87062db1f6d1c.html",
+    "http_status": 429,
+    "observed_date": "2026-11-03",
+    "extraction": "only title and visible originalHTTP429verification text",
+    "execution": "Offline data only. __NUXT_DATA__ is parsed as JSON, never evaluated."
+  }
+]

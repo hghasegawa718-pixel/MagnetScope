@@ -1,0 +1,31 @@
+# Build outputs & signing keys (NEVER commit keystores)
+/build/
+/build-*/
+*.keystore
+*.jks
+*.p12
+*.pem.key
+*.apk
+*.idsig
+*.ap_
+*.dex
+*.class
+
+# Local test harnesses & one-off migration tools
+/bridge/
+/tools/
+/README.txt
+
+# Backups, logs & OS/IDE metadata
+*.bak
+*.bak*
+*.log
+*.tmp
+__pycache__/
+*.py[cod]
+.idea/
+.gradle/
+.vscode/
+local.properties
+.DS_Store
+Thumbs.db

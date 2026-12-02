@@ -1,0 +1,72 @@
+[
+  {
+    "fixture": "positive.html",
+    "original_file": "work/error-repair-continuation/round3/bthub-user-priority/C304-1.html",
+    "original_SHA256": "9d7b1f315ba816ed450bb3a5f6ac8a60ec6b67426ab4320f5aec68dbeac9734a",
+    "original_bytes": 12479,
+    "fixture_SHA256": "7c4a1e2ce4b827898fc859ce4dcb638adaa331bba81de879ad0119c1e8097d63",
+    "fixture_bytes": 6212,
+    "requested_url": "https://www.fanhaolou.com/search/426967204275636b2042756e6e79-1-id.html",
+    "final_url": "https://www.fanhaolou.com/search/426967204275636b2042756e6e79-1-id.html",
+    "HTTP_status": 200,
+    "observed_date": "2026-11-04",
+    "extraction": "all10 observed direct result cards: title link/highlight, station attribute text and explicit total; no file lists/ads/scripts/styles",
+    "new_network_request": false
+  },
+  {
+    "fixture": "empty.html",
+    "original_file": "work/error-repair-continuation/round3/bthub-user-priority/C306-3.html",
+    "original_SHA256": "ed7734dc65f8010c578e12e0d0b56a7d872d459cacce40557445d4481deec4cd",
+    "original_bytes": 5667,
+    "fixture_SHA256": "2135c2e249c4ce2672d514664cc3e1551f29544ba43ab9e012420fdd9b5e46d9",
+    "fixture_bytes": 358,
+    "requested_url": "https://www.fanhaolou.com/search/7a7a71766e6f6e6578697374656e746d61676e65747a7a7176-1-id-s.html",
+    "final_url": "https://www.fanhaolou.com/search/7a7a71766e6f6e6578697374656e746d61676e65747a7a7176-1-id-s.html",
+    "HTTP_status": 200,
+    "observed_date": "2026-11-04",
+    "extraction": "actual title and explicit zero info; observed zero result cards",
+    "new_network_request": false
+  },
+  {
+    "fixture": "hyphenated-wide.html",
+    "original_file": "work/error-repair-continuation/round3/bthub-user-priority/C305-fan-zero.html",
+    "original_SHA256": "ef4ad08a3da054a1839ac9e4a9b483303a655da9a339a42355e69aa3a4cde329",
+    "original_bytes": 14580,
+    "fixture_SHA256": "a48e10e294c5fcf268ab4892140d1fb63d5cd3db7dfbdfd8b156b29d2f826ea6",
+    "fixture_bytes": 6622,
+    "requested_url": "https://www.fanhaolou.com/search/6d61676e657473636f70652d6e6f2d737563682d7265736f757263652d32303236313130342d39663731-1-id-s.html",
+    "final_url": "https://www.fanhaolou.com/search/6d61676e657473636f70652d6e6f2d737563682d7265736f757263652d32303236313130342d39663731-1-id-s.html",
+    "HTTP_status": 200,
+    "observed_date": "2026-11-04",
+    "extraction": "all10 observed direct result cards and actual broad212968 count, rather than treating intended nonce as empty",
+    "new_network_request": false
+  },
+  {
+    "fixture": "detail.html",
+    "original_file": "work/error-repair-continuation/round3/bthub-user-priority/C305-fan-detail.html",
+    "original_SHA256": "9d1d9563ac171ec9552e99f49eb2a179477f22c21e568a53985b2720d81c52cf",
+    "original_bytes": 7498,
+    "fixture_SHA256": "6590739190e9c95350eb60b87f1f4bcec159ff8c76e3800bc53fa9901e66f0fd",
+    "fixture_bytes": 428,
+    "requested_url": "https://www.fanhaolou.com/hash/dd8255ecdc7ca55fb0bbf81323d87062db1f6d1c.html",
+    "final_url": "https://www.fanhaolou.com/hash/dd8255ecdc7ca55fb0bbf81323d87062db1f6d1c.html",
+    "HTTP_status": 200,
+    "observed_date": "2026-11-04",
+    "extraction": "title and observed .dd.magnet paragraph only; no scripts, images, copy controls or unrelated links",
+    "new_network_request": false
+  },
+  {
+    "fixture": "homepage.html",
+    "original_file": "work/error-repair-continuation/round3/bthub-user-priority/C303-1.html",
+    "original_SHA256": "ea69f93b2d95f976d40763864bf529c1a880c19ec2cf863d45b2c955af49ea9f",
+    "original_bytes": 5975,
+    "fixture_SHA256": "9db1b5bcdbf2c51570ad46bd25f2bd221d62a0472481a3a4de473d924043b646",
+    "fixture_bytes": 435,
+    "requested_url": "https://www.fanhaolou.com/",
+    "final_url": "https://www.fanhaolou.com/",
+    "HTTP_status": 200,
+    "observed_date": "2026-11-04",
+    "extraction": "title and actual searchform only; no result container",
+    "new_network_request": false
+  }
+]

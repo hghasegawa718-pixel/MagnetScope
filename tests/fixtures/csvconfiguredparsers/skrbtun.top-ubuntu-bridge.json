@@ -1,0 +1,31 @@
+{
+  "status": "ok",
+  "response": [
+    {
+      "magnet": "magnet:?xt=urn:btih:8B9D7BA9C1871610287750CAA4CE90E40EE1E286",
+      "title": "Ubuntu Desktop",
+      "href": "/detail/91615/YvrxgS675X0eTr3AfCwGv0xXueO"
+    },
+    {
+      "magnet": "magnet:?xt=urn:btih:79EBBF0D0828EBFE09BFF753F1D510220041A041",
+      "title": "Ubuntu 10-10 32-Bit",
+      "href": "/detail/DB479/UUk-3GWew-u9l-TJyTKG8W11e44"
+    },
+    {
+      "magnet": "magnet:?xt=urn:btih:D34E0AECC84CB9EEA42A97389E8F30D3C721680F",
+      "title": "Ubuntu",
+      "href": "/detail/3F43B/qquAxCXCkUwaAfSudeymqySXQ0y"
+    },
+    {
+      "magnet": "magnet:?xt=urn:btih:6B9780EBEDE5B852B6DDFC3FF302C0757B9A038E",
+      "title": "Ubuntu 64-bit",
+      "href": "/detail/9F595/QvU0w_tbk5AstVm-ymB0TNkQ0uu"
+    },
+    {
+      "magnet": "magnet:?xt=urn:btih:4C6C0944B5353E04A7147FE6B8B952F0A6E68D14",
+      "title": "Windows 7 and Ubuntu's Beautiful Wallpapers",
+      "href": "/detail/4094E/J6m9HBKrFWId57-ckBbIyARcZHG"
+    }
+  ],
+  "elapsedMs": 23810
+}

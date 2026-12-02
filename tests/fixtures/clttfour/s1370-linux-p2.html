@@ -1,0 +1,171 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge,Chrome=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<title>linux</title>
+<link rel="stylesheet" href="/style/search.css">
+</head>
+<body>
+<div class="header">
+<a href="/" class="home-btn">首页</a>
+<div class="search-container">
+<form action="/search" method="get" id="searchForm" onsubmit="var kw=document.getElementById('searchKw').value.trim();if(!kw){return false;}">
+<div class="input-group">
+<input class="search-input" type="text" name="kw" id="searchKw" value="linux">
+<button class="search-btn" type="submit">搜索</button>
+</div>
+</form>
+</div>
+</div>
+
+<div class="nav">
+<a class=" active" href="/search/linux_ctime_1.html">时间</a>
+<a class="" href="/search/linux_length_1.html">大小</a>
+<a class="" href="/search/linux_click_1.html">热度</a>
+</div>
+
+<div class="info">搜索结果</div>
+
+<div class="container">
+
+
+<div class="result">
+<h3><a href="/7949b6a4fe85c33dbd751a71abef7747b98b20e3.html" target="_blank">Administrator <span class="highlight">Linux</span>. Professional</a></h3>
+<div class="result-info">
+<span>时间：2026-11-14</span>
+<span>大小：17.58 GB</span>
+</div>
+</div>
+
+<div class="result">
+<h3><a href="/630809179e524850c6b367efc1d6aa2bb87460f8.html" target="_blank"><span class="highlight">Linux</span> Foundation Certified System Administrator (LFCS) (2025)</a></h3>
+<div class="result-info">
+<span>时间：2026-11-13</span>
+<span>大小：2.26 GB</span>
+</div>
+</div>
+
+<div class="result">
+<h3><a href="/db151b13e33ba12ed2b87b63eeafabbf3708a632.html" target="_blank"><span class="highlight">Linux</span>-Privilege-Escalation-for-Beginners</a></h3>
+<div class="result-info">
+<span>时间：2026-11-13</span>
+<span>大小：1.59 GB</span>
+</div>
+</div>
+
+<div class="result">
+<h3><a href="/41fa9a16f78c499237090c1cb14a39fb9650fa13.html" target="_blank">ARM嵌入式<span class="highlight">linux</span>培训班视频教学2</a></h3>
+<div class="result-info">
+<span>时间：2026-11-10</span>
+<span>大小：4.19 GB</span>
+</div>
+</div>
+
+<div class="result">
+<h3><a href="/d54316ad3e02b4fb67af7fe34e2af0908b92c08e.html" target="_blank">Learning <span class="highlight">Linux</span> (2025)</a></h3>
+<div class="result-info">
+<span>时间：2026-11-09</span>
+<span>大小：587.86 MB</span>
+</div>
+</div>
+
+<div class="result">
+<h3><a href="/95be1f2d2f4b7633af44756f8f2503a8fe8c9f35.html" target="_blank">Udemy - Kali <span class="highlight">Linux</span> Purple - Edizione 2024 (Update 10-2024) [Ita - Ita Subs]</a></h3>
+<div class="result-info">
+<span>时间：2026-11-09</span>
+<span>大小：1.32 GB</span>
+</div>
+</div>
+
+<div class="result">
+<h3><a href="/303c0aa05ef6cf702d2d124c3749f21dfeaaec5f.html" target="_blank"><span class="highlight">Linux</span> isn't ready for professional work? 1080p.mp4</a></h3>
+<div class="result-info">
+<span>时间：2026-11-09</span>
+<span>大小：170.72 MB</span>
+</div>
+</div>
+
+<div class="result">
+<h3><a href="/74733ab8a24d7bc983ea3a607f41528be994e10a.html" target="_blank">Udemy - <span class="highlight">Linux</span> Fundamentals Core Concepts & Commands 2026-10</a></h3>
+<div class="result-info">
+<span>时间：2026-11-08</span>
+<span>大小：1.50 GB</span>
+</div>
+</div>
+
+<div class="result">
+<h3><a href="/467eaa2bad6b92d8a6f4e3552f6e285215e7c035.html" target="_blank">[ WebToolTip.com ] <span class="highlight">Linux</span> Bash Shells and Scripts - Streamlining Tasks and Enhancing Workflows with Automation</a></h3>
+<div class="result-info">
+<span>时间：2026-11-05</span>
+<span>大小：284.69 MB</span>
+</div>
+</div>
+
+<div class="result">
+<h3><a href="/891df3e932da5d42f818c65948800da632606e9e.html" target="_blank">CompTIA <span class="highlight">Linux</span>+ V8 - Pearson Cert Prep (2025)</a></h3>
+<div class="result-info">
+<span>时间：2026-10-31</span>
+<span>大小：4.97 GB</span>
+</div>
+</div>
+
+
+</div>
+
+<div class="container">
+
+<ul class="pagination" id="paginationWrap">
+</ul>
+
+</div>
+
+<script>
+const kw = "linux";
+const orderby = "ctime";
+const page = Number("2");
+const pages = Number("100");
+const preUrl = `/search/${kw}_${orderby}_`;
+
+function renderPagination(){
+  const wrap = document.getElementById('paginationWrap');
+  let html = '';
+
+  if(page > 1){
+    html += `<li><a href="${preUrl}${page-1}.html">上页</a></li>`;
+  }
+
+  let startPage;
+  if(page <= 3){
+    startPage = 1;
+  }else if(page >= pages - 2){
+    startPage = pages - 4;
+  }else{
+    startPage = page - 2;
+  }
+  if(startPage < 1) startPage = 1;
+  let endPage = startPage + 4;
+  if(endPage > pages) endPage = pages;
+
+  for(let p = startPage; p <= endPage; p++){
+    if(p === page){
+      html += `<li><a href="${preUrl}${p}.html" style="color:red;font-weight:bold;">${p}</a></li>`;
+    }else{
+      html += `<li><a href="${preUrl}${p}.html">${p}</a></li>`;
+    }
+  }
+
+  if(page < pages){
+    html += `<li><a href="${preUrl}${page+1}.html">下页</a></li>`;
+  }
+
+  wrap.innerHTML = html;
+}
+renderPagination();
+</script>
+<script src="/style/css.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"6027edde42b34850be11ec4294152ebf","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6023cf8ee4cfd48',t:'MTc5NTYyNjMyNQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6023cf8ee4cfd48',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

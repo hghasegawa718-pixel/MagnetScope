@@ -1,0 +1,87 @@
+{
+  "searches": {
+    "ubuntu-p1": {
+      "file": "search-ubuntu-p1.html",
+      "url": "https://pirateiro.io/search?query=ubuntu&page=1",
+      "links": [
+        "https://pirateiro.io/torrent/354869",
+        "https://pirateiro.io/torrent/20994",
+        "https://pirateiro.io/torrent/308539"
+      ]
+    },
+    "ubuntu-p2": {
+      "file": "search-ubuntu-p2.html",
+      "url": "https://pirateiro.io/search?query=ubuntu&page=2",
+      "links": [
+        "https://pirateiro.io/torrent/50942",
+        "https://pirateiro.io/torrent/39557",
+        "https://pirateiro.io/torrent/26113"
+      ]
+    },
+    "linux-p1": {
+      "file": "search-linux-p1.html",
+      "url": "https://pirateiro.io/search?query=linux&page=1",
+      "links": [
+        "https://pirateiro.io/torrent/371204",
+        "https://pirateiro.io/torrent/390473",
+        "https://pirateiro.io/torrent/372798"
+      ]
+    }
+  },
+  "details": {
+    "https://pirateiro.io/torrent/354869": {
+      "file": "detail-0.html",
+      "hashes": [
+        "09f87d6746fc05bfdaed3faba60484a4ab2fc4d1"
+      ]
+    },
+    "https://pirateiro.io/torrent/20994": {
+      "file": "detail-1.html",
+      "hashes": [
+        "d540fc48eb12f2833163eed6421d449dd8f1ce1f"
+      ]
+    },
+    "https://pirateiro.io/torrent/308539": {
+      "file": "detail-2.html",
+      "hashes": [
+        "5f5e8848426129ab63cb4db717bb54193c1c1ad7"
+      ]
+    },
+    "https://pirateiro.io/torrent/50942": {
+      "file": "detail-3.html",
+      "hashes": [
+        "9789eb0694c8f7e6e387e376652406321be60544"
+      ]
+    },
+    "https://pirateiro.io/torrent/39557": {
+      "file": "detail-4.html",
+      "hashes": [
+        "8241bdf1f1214014297f87c93ee58a57a983ccc4"
+      ]
+    },
+    "https://pirateiro.io/torrent/26113": {
+      "file": "detail-5.html",
+      "hashes": [
+        "a1425e0d6630336cdd9fb320f3fff1030098975a"
+      ]
+    },
+    "https://pirateiro.io/torrent/371204": {
+      "file": "detail-6.html",
+      "hashes": [
+        "5bcc76a5779d56f4ec73278a89a950a7621c535a"
+      ]
+    },
+    "https://pirateiro.io/torrent/390473": {
+      "file": "detail-7.html",
+      "hashes": [
+        "7d67fda84cf144cfb643395dcc1768fdcf6b7046"
+      ]
+    },
+    "https://pirateiro.io/torrent/372798": {
+      "file": "detail-8.html",
+      "hashes": [
+        "5bcc76a5779d56f4ec73278a89a950a7621c535a"
+      ]
+    }
+  }
+}

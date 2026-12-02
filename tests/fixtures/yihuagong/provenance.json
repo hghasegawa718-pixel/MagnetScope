@@ -1,0 +1,96 @@
+{
+  "version": 2,
+  "scope": "Distribution uses inert minimal derivatives. Original HTTP response bodies and original receipts remain byte-identical in work evidence and are outside the app source tree. Derived fixtures are not raw server responses.",
+  "raw_receipts_preserved_at": "work/source-evidence/yihuagong-20261112/raw",
+  "fixtures": [
+    {
+      "fixture": "release.html",
+      "kind": "inert-derived-fixture",
+      "source_url": "https://xn--7ovz63g.com/",
+      "raw_evidence_path": "work/source-evidence/yihuagong-20261112/raw/release.html",
+      "raw_bytes": 12618,
+      "raw_sha256": "4fa28932c45ebc8a28c00be7e1ccf3bbd6bd2e8e154fa66946a0c64e13472e31",
+      "derived_bytes": 374,
+      "derived_sha256": "6f66815b52e5b4ec8c90d5d25ad8c6adff5454f51893f4f4a852e32173680f49",
+      "derivation": "Keep only publisher CONFIG data literal in a non-executable script[type=text/plain]; remove executable JS, analytics, styling, ads and all resource URLs."
+    },
+    {
+      "fixture": "positive.html",
+      "kind": "inert-derived-fixture",
+      "source_url": "https://sdd0sc40.1111077.xyz/search-big%20buck%20bunny-0-0-1.html",
+      "raw_evidence_path": "work/source-evidence/yihuagong-20261112/raw/positive.html",
+      "raw_bytes": 162192,
+      "raw_sha256": "3852644746ec28b972833f86155ba57b3f040ee0c29ba6dd2c9f4964a92f8b16",
+      "derived_bytes": 13005,
+      "derived_sha256": "55fd8ccfc6a038d81f543820bc855201069a1db4a2388541d75b227514eefb42",
+      "derivation": "Keep title, disabled inert search input, original summary/count, result cards (title/hash/category/highlights/metadata) or empty marker. Whitelist structural tags and class/id/hash-or-magnet href; remove all scripts, styles, ads, external resources, handlers and CSRF fields."
+    },
+    {
+      "fixture": "empty.html",
+      "kind": "inert-derived-fixture",
+      "source_url": "https://sdd0sc40.1111077.xyz/search-zzqvnonexistentmagnetzzqv-0-0-1.html",
+      "raw_evidence_path": "work/source-evidence/yihuagong-20261112/raw/empty.html",
+      "raw_bytes": 147828,
+      "raw_sha256": "15415ff21f37281b226b5d227be3e2902fd71b11004d127dc0f06a2e27c7eb07",
+      "derived_bytes": 761,
+      "derived_sha256": "75ff1a6f6ed1adb460361919a07a4a74c0a118eaa71915d7235c5289148ac32b",
+      "derivation": "Keep title, disabled inert search input, original summary/count, result cards (title/hash/category/highlights/metadata) or empty marker. Whitelist structural tags and class/id/hash-or-magnet href; remove all scripts, styles, ads, external resources, handlers and CSRF fields."
+    },
+    {
+      "fixture": "detail.html",
+      "kind": "inert-derived-fixture",
+      "source_url": "https://sdd0sc40.1111077.xyz/hash/05e3dd29803db76662488481d7141823be235aa7.html",
+      "raw_evidence_path": "work/source-evidence/yihuagong-20261112/raw/detail.html",
+      "raw_bytes": 152170,
+      "raw_sha256": "791ea6dc1fd8f7a32c7ac075f3360068fad9943871d41575418d1b695ad16abb",
+      "derived_bytes": 380,
+      "derived_sha256": "cb90a23910df5791b89ff6d789f7ea40a69742e7e2fd3a96d2af36e134cdb367",
+      "derivation": "Keep title and first original magnet anchor only, in inert body; remove scripts, ads, media, other links and handlers."
+    },
+    {
+      "fixture": "release-live.html",
+      "kind": "inert-derived-fixture",
+      "source_url": "https://xn--7ovz63g.com/",
+      "raw_evidence_path": "work/source-evidence/yihuagong-20261112/raw/release-live.html",
+      "raw_bytes": 12618,
+      "raw_sha256": "bee0821b5f465f0d707eb799a3bcc83b947077f5075476843480c6f9bb990550",
+      "derived_bytes": 374,
+      "derived_sha256": "6f66815b52e5b4ec8c90d5d25ad8c6adff5454f51893f4f4a852e32173680f49",
+      "derivation": "Keep only publisher CONFIG data literal in a non-executable script[type=text/plain]; remove executable JS, analytics, styling, ads and all resource URLs."
+    },
+    {
+      "fixture": "positive-live.html",
+      "kind": "inert-derived-fixture",
+      "source_url": "https://zens6q0x.1111077.xyz/search-big%20buck%20bunny-0-0-1.html",
+      "raw_evidence_path": "work/source-evidence/yihuagong-20261112/raw/positive-live.html",
+      "raw_bytes": 164014,
+      "raw_sha256": "fd394cef9cbabc811adaf5ad7804ad8a8542aa25e9a5187cef4d50f244fd74d2",
+      "derived_bytes": 13006,
+      "derived_sha256": "a71533d89fd19f8372badf3bd80956d0e939ab8c6fc3338fa0c1ee01ef104a9f",
+      "derivation": "Keep title, disabled inert search input, original summary/count, result cards (title/hash/category/highlights/metadata) or empty marker. Whitelist structural tags and class/id/hash-or-magnet href; remove all scripts, styles, ads, external resources, handlers and CSRF fields."
+    },
+    {
+      "fixture": "empty-live.html",
+      "kind": "inert-derived-fixture",
+      "source_url": "https://zens6q0x.1111077.xyz/search-zzqvnonexistentmagnetzzqv-0-0-1.html",
+      "raw_evidence_path": "work/source-evidence/yihuagong-20261112/raw/empty-live.html",
+      "raw_bytes": 149341,
+      "raw_sha256": "ecc86e0f314ed0acd3b7f0a05946d1a727cb7627c800465343cc057676ba11fa",
+      "derived_bytes": 761,
+      "derived_sha256": "75ff1a6f6ed1adb460361919a07a4a74c0a118eaa71915d7235c5289148ac32b",
+      "derivation": "Keep title, disabled inert search input, original summary/count, result cards (title/hash/category/highlights/metadata) or empty marker. Whitelist structural tags and class/id/hash-or-magnet href; remove all scripts, styles, ads, external resources, handlers and CSRF fields."
+    },
+    {
+      "fixture": "page2-live.html",
+      "kind": "inert-derived-fixture",
+      "source_url": "https://zens6q0x.1111077.xyz/search-big%20buck%20bunny-0-0-2.html?pager_direction=next&time_range=all",
+      "raw_evidence_path": "work/source-evidence/yihuagong-20261112/raw/page2-live.html",
+      "raw_bytes": 166145,
+      "raw_sha256": "249626b93bec358e07c0ad5938b1f65cf3a2061c2b1f230d87e7eff56f06e908",
+      "derived_bytes": 12988,
+      "derived_sha256": "3edf74e10bda4bb2e8e252a593c0ffeeed59acf495cf73099adc14ec81350f19",
+      "derivation": "Keep title, disabled inert search input, original summary/count, result cards (title/hash/category/highlights/metadata) or empty marker. Whitelist structural tags and class/id/hash-or-magnet href; remove all scripts, styles, ads, external resources, handlers and CSRF fields."
+    }
+  ],
+  "test_mutations": "Synthetic challenge/contradictions/hostile base are created in YihuagongTest; not real site responses."
+}

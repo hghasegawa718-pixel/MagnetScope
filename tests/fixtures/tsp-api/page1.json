@@ -1,0 +1,389 @@
+{
+  "query": "ubuntu",
+  "count": 314,
+  "limit": 20,
+  "offset": 0,
+  "took_ms": 4457,
+  "torrents": [
+    {
+      "magnet": "magnet:?xt=urn:btih:dafc8c076ca2f3ed376eeae7c76a0d6be2415c45&dn=ubuntu-26.04-desktop-amd64.iso",
+      "infohash": "dafc8c076ca2f3ed376eeae7c76a0d6be2415c45",
+      "name": "ubuntu-26.04-desktop-amd64.iso",
+      "size_bytes": 6517612871,
+      "category": "software",
+      "seeders": 141,
+      "leechers": 103,
+      "completed": 136,
+      "first_seen": "2026-04-25T16:35:00.000Z",
+      "scraped_at": "2026-11-19T20:53:31.794Z",
+      "description_url": "https://knaben.xyz/thepiratebay/description.php?id=82917197",
+      "sources": [
+        "knaben"
+      ],
+      "measured": true
+    },
+    {
+      "magnet": "magnet:?xt=urn:btih:e1fc140a6391357fa1cf08ddb70274f9c05eb88b&dn=ubuntu-26.04-live-server-amd64.iso",
+      "infohash": "e1fc140a6391357fa1cf08ddb70274f9c05eb88b",
+      "name": "ubuntu-26.04-live-server-amd64.iso",
+      "category": "software",
+      "seeders": 97,
+      "leechers": 66,
+      "first_seen": "2026-07-20T00:00:00.000Z",
+      "scraped_at": "2026-11-19T20:53:31.794Z",
+      "description_url": "https://www.torrentkitty.tv/information/E1FC140A6391357FA1CF08DDB70274F9C05EB88B",
+      "sources": [
+        "torrentkitty"
+      ],
+      "measured": true
+    },
+    {
+      "magnet": "magnet:?xt=urn:btih:4a3f5e08bcef825718eda30637230585e3330599&dn=ubuntu-24.04.1-desktop-amd64.iso",
+      "infohash": "4a3f5e08bcef825718eda30637230585e3330599",
+      "name": "ubuntu-24.04.1-desktop-amd64.iso",
+      "size_bytes": 6203355136,
+      "files": 1,
+      "category": "software",
+      "seeders": 56,
+      "leechers": 7,
+      "completed": 87,
+      "first_seen": "2024-09-08T18:18:48.000Z",
+      "scraped_at": "2026-11-19T20:53:31.794Z",
+      "description_url": "https://thepiratebay.org/description.php?id=76519964",
+      "sources": [
+        "knaben",
+        "piratebay"
+      ],
+      "measured": true
+    },
+    {
+      "magnet": "magnet:?xt=urn:btih:95c6c298c84fee2eee10c044d673537da158f0f8&dn=ubuntu-22.04.5-live-server-amd64.iso",
+      "infohash": "95c6c298c84fee2eee10c044d673537da158f0f8",
+      "name": "ubuntu-22.04.5-live-server-amd64.iso",
+      "category": "software",
+      "seeders": 48,
+      "leechers": 32,
+      "first_seen": "2024-11-23T00:00:00.000Z",
+      "scraped_at": "2026-11-19T20:53:31.794Z",
+      "description_url": "https://www.torrentkitty.tv/information/95C6C298C84FEE2EEE10C044D673537DA158F0F8",
+      "sources": [
+        "torrentkitty"
+      ],
+      "measured": true
+    },
+    {
+      "magnet": "magnet:?xt=urn:btih:232cd67eb3ffbd7c37bf9ec3ee887417e5ae1ee6&dn=Clinton%20D.%2C%20Negus%20C.%20Ubuntu%20Linux%20Bible%2011ed%202025",
+      "infohash": "232cd67eb3ffbd7c37bf9ec3ee887417e5ae1ee6",
+      "name": "Clinton D., Negus C. Ubuntu Linux Bible 11ed 2025",
+      "size_bytes": 8554738,
+      "files": 1,
+      "category": "software",
+      "seeders": 33,
+      "leechers": 5,
+      "completed": 50,
+      "first_seen": "2025-12-12T08:02:08.000Z",
+      "scraped_at": "2026-11-19T20:53:31.794Z",
+      "description_url": "https://knaben.xyz/thepiratebay/description.php?id=81462446",
+      "sources": [
+        "knaben",
+        "piratebay",
+        "torrentscsv"
+      ],
+      "measured": true
+    },
+    {
+      "magnet": "magnet:?xt=urn:btih:5f5e8848426129ab63cb4db717bb54193c1c1ad7&dn=ubuntu-20.04.6-desktop-amd64.iso",
+      "infohash": "5f5e8848426129ab63cb4db717bb54193c1c1ad7",
+      "name": "ubuntu-20.04.6-desktop-amd64.iso",
+      "size_bytes": 4348654387,
+      "files": 1,
+      "category": "software",
+      "seeders": 27,
+      "leechers": 100,
+      "completed": 423,
+      "first_seen": "2023-10-09T00:00:00.000Z",
+      "scraped_at": "2026-11-19T20:53:31.794Z",
+      "description_url": "https://knaben.xyz/thepiratebay/description.php?id=72774917",
+      "sources": [
+        "knaben",
+        "piratebay",
+        "torrentkitty"
+      ],
+      "measured": true
+    },
+    {
+      "magnet": "magnet:?xt=urn:btih:3f9aac158c7de8dfcab171ea58a17aabdf7fbc93&dn=ubuntu-24.10-desktop-amd64.iso",
+      "infohash": "3f9aac158c7de8dfcab171ea58a17aabdf7fbc93",
+      "name": "ubuntu-24.10-desktop-amd64.iso",
+      "category": "software",
+      "seeders": 23,
+      "leechers": 17,
+      "first_seen": "2025-01-07T00:00:00.000Z",
+      "scraped_at": "2026-11-19T20:53:31.794Z",
+      "description_url": "https://www.torrentkitty.tv/information/3F9AAC158C7DE8DFCAB171EA58A17AABDF7FBC93",
+      "sources": [
+        "torrentkitty"
+      ],
+      "measured": true
+    },
+    {
+      "magnet": "magnet:?xt=urn:btih:2c6b6858d61da9543d4231a71db4b1c9264b0685&dn=Ubuntu%2022.04%20LTS",
+      "infohash": "2c6b6858d61da9543d4231a71db4b1c9264b0685",
+      "name": "Ubuntu 22.04 LTS",
+      "size_bytes": 3654957056,
+      "files": 1,
+      "category": "software",
+      "seeders": 22,
+      "leechers": 11,
+      "completed": 1053,
+      "first_seen": "2022-05-18T12:33:51.000Z",
+      "scraped_at": "2026-11-19T20:53:31.794Z",
+      "description_url": "https://thepiratebay.org/description.php?id=59191690",
+      "sources": [
+        "knaben",
+        "piratebay"
+      ],
+      "measured": true
+    },
+    {
+      "magnet": "magnet:?xt=urn:btih:cfb0ce978c1c8ec691d76e207f349337bce6efc4&dn=ubuntu-20.04.6-live-server-amd64.iso",
+      "infohash": "cfb0ce978c1c8ec691d76e207f349337bce6efc4",
+      "name": "ubuntu-20.04.6-live-server-amd64.iso",
+      "category": "software",
+      "seeders": 20,
+      "leechers": 9,
+      "first_seen": "2023-10-23T00:00:00.000Z",
+      "scraped_at": "2026-11-19T20:53:31.794Z",
+      "description_url": "https://www.torrentkitty.tv/information/CFB0CE978C1C8EC691D76E207F349337BCE6EFC4",
+      "sources": [
+        "torrentkitty"
+      ],
+      "measured": true
+    },
+    {
+      "magnet": "magnet:?xt=urn:btih:29f629d0586efe2f2327ecd7dbc63797437aacde&dn=Udemy%20-%20The%20Complete%20Ubuntu%20Linux%20Server%20Administration%20Course",
+      "infohash": "29f629d0586efe2f2327ecd7dbc63797437aacde",
+      "name": "Udemy - The Complete Ubuntu Linux Server Administration Course",
+      "size_bytes": 1112120097,
+      "files": 4,
+      "category": "software",
+      "seeders": 19,
+      "leechers": 0,
+      "completed": 302,
+      "first_seen": "2018-07-13T14:41:16.000Z",
+      "scraped_at": "2026-11-19T20:53:31.794Z",
+      "description_url": "https://knaben.xyz/thepiratebay/description.php?id=23148099",
+      "sources": [
+        "knaben",
+        "piratebay",
+        "torrentdownloads",
+        "torrentscsv"
+      ],
+      "measured": true
+    },
+    {
+      "magnet": "magnet:?xt=urn:btih:41e6cd50ccec55cd5704c5e3d176e7b59317a3fb&dn=ubuntu-24.04.1-live-server-amd64.iso",
+      "infohash": "41e6cd50ccec55cd5704c5e3d176e7b59317a3fb",
+      "name": "ubuntu-24.04.1-live-server-amd64.iso",
+      "category": "software",
+      "seeders": 17,
+      "leechers": 20,
+      "first_seen": "2024-09-08T00:00:00.000Z",
+      "scraped_at": "2026-11-19T20:53:31.794Z",
+      "description_url": "https://www.torrentkitty.tv/information/41E6CD50CCEC55CD5704C5E3D176E7B59317A3FB",
+      "sources": [
+        "torrentkitty"
+      ],
+      "measured": true
+    },
+    {
+      "magnet": "magnet:?xt=urn:btih:8586fe65d6b589aca262dbbc164570c335bd7d37&dn=ubuntucinnamon-26.04-desktop-amd64.iso",
+      "infohash": "8586fe65d6b589aca262dbbc164570c335bd7d37",
+      "name": "ubuntucinnamon-26.04-desktop-amd64.iso",
+      "size_bytes": 5658619412,
+      "category": "software",
+      "seeders": 16,
+      "leechers": 1,
+      "completed": 1,
+      "first_seen": "2026-04-24T17:18:00.000Z",
+      "scraped_at": "2026-11-19T20:53:31.794Z",
+      "description_url": "https://knaben.xyz/thepiratebay/description.php?id=82906353",
+      "sources": [
+        "knaben"
+      ],
+      "measured": true
+    },
+    {
+      "magnet": "magnet:?xt=urn:btih:bc26c6bc83d0ca1a7bf9875df1ffc3fed81ff555&dn=ubuntu-18.04.6-desktop-amd64.iso",
+      "infohash": "bc26c6bc83d0ca1a7bf9875df1ffc3fed81ff555",
+      "name": "ubuntu-18.04.6-desktop-amd64.iso",
+      "category": "software",
+      "seeders": 16,
+      "leechers": 12,
+      "first_seen": "2023-10-23T00:00:00.000Z",
+      "scraped_at": "2026-11-19T20:53:31.794Z",
+      "description_url": "https://www.torrentkitty.tv/information/BC26C6BC83D0CA1A7BF9875DF1FFC3FED81FF555",
+      "sources": [
+        "torrentkitty"
+      ],
+      "measured": true
+    },
+    {
+      "magnet": "magnet:?xt=urn:btih:45bb7b3ac77116ef4e7ec743e2a8319caddf87b1&dn=Ubuntu%20Linux%20Bible%2011E%20by%20David%20Clinton%20(epub)(Nonfiction).epub",
+      "infohash": "45bb7b3ac77116ef4e7ec743e2a8319caddf87b1",
+      "name": "Ubuntu Linux Bible 11E by David Clinton (epub)(Nonfiction).epub",
+      "size_bytes": 8488590,
+      "category": "document",
+      "seeders": 15,
+      "leechers": 1,
+      "completed": 131,
+      "first_seen": "2026-10-01T04:47:25.000Z",
+      "scraped_at": "2026-11-19T20:53:31.794Z",
+      "description_url": "https://www.torrentdownloads.pro/torrent/1705747268/Ubuntu-Linux-Bible-11E-by-David-Clinton-%28epub%29%28Nonfiction%29-epub",
+      "sources": [
+        "torrentdownloads",
+        "torrentscsv"
+      ],
+      "measured": true
+    },
+    {
+      "magnet": "magnet:?xt=urn:btih:537041e44c4c97af0f244ce86ee05c6996910a72&dn=ubuntu-14.04.6-desktop-i386.iso",
+      "infohash": "537041e44c4c97af0f244ce86ee05c6996910a72",
+      "name": "ubuntu-14.04.6-desktop-i386.iso",
+      "category": "software",
+      "seeders": 11,
+      "leechers": 4,
+      "first_seen": "2023-10-23T00:00:00.000Z",
+      "scraped_at": "2026-11-19T20:53:31.794Z",
+      "description_url": "https://www.torrentkitty.tv/information/537041E44C4C97AF0F244CE86EE05C6996910A72",
+      "sources": [
+        "torrentkitty"
+      ],
+      "measured": true
+    },
+    {
+      "magnet": "magnet:?xt=urn:btih:c426b415d030710df9335daa38b2b12dbd0d48fb&dn=Linux%20Command%20Line%20(Hands-On)%20Ubuntu%20Linux%20%26%20Linux%20Scripting",
+      "infohash": "c426b415d030710df9335daa38b2b12dbd0d48fb",
+      "name": "Linux Command Line (Hands-On) Ubuntu Linux & Linux Scripting",
+      "size_bytes": 2469606195,
+      "files": 85,
+      "category": "software",
+      "seeders": 10,
+      "leechers": 1,
+      "completed": 34,
+      "first_seen": "2023-08-14T00:00:00.000Z",
+      "scraped_at": "2026-11-19T20:53:31.794Z",
+      "description_url": "https://knaben.xyz/thepiratebay/description.php?id=71222161",
+      "sources": [
+        "knaben",
+        "piratebay"
+      ],
+      "measured": true
+    },
+    {
+      "magnet": "magnet:?xt=urn:btih:22b8f63218f1e726ec2f1fb9b38239f95fc6a629&dn=Mastering%20Ubuntu%20Server%2C%203rd%20Edition",
+      "infohash": "22b8f63218f1e726ec2f1fb9b38239f95fc6a629",
+      "name": "Mastering Ubuntu Server, 3rd Edition",
+      "size_bytes": 20501290,
+      "files": 1,
+      "category": "software",
+      "seeders": 10,
+      "leechers": 1,
+      "completed": 65,
+      "first_seen": "2021-01-02T16:24:16.000Z",
+      "scraped_at": "2026-11-19T20:53:31.794Z",
+      "description_url": "https://knaben.xyz/thepiratebay/description.php?id=39481492",
+      "sources": [
+        "knaben",
+        "piratebay",
+        "torrentdownloads",
+        "torrentscsv"
+      ],
+      "measured": true
+    },
+    {
+      "magnet": "magnet:?xt=urn:btih:7b6cae55db21441f06ea00a25c2a21e11752eee2&dn=VanDine%20K.%20The%20Ultimate%20Ubuntu%20Handbook.%20A%20complete%20guide%20to%20Ubuntu%2024.04%2C..2025",
+      "infohash": "7b6cae55db21441f06ea00a25c2a21e11752eee2",
+      "name": "VanDine K. The Ultimate Ubuntu Handbook. A complete guide to Ubuntu 24.04,..2025",
+      "size_bytes": 11523850,
+      "files": 1,
+      "category": "software",
+      "seeders": 10,
+      "leechers": 1,
+      "completed": 19,
+      "first_seen": "2025-08-04T00:00:00.000Z",
+      "scraped_at": "2026-11-19T20:53:31.794Z",
+      "description_url": "https://knaben.xyz/thepiratebay/description.php?id=80062964",
+      "sources": [
+        "knaben",
+        "piratebay",
+        "torrentdownloads",
+        "torrentscsv"
+      ],
+      "measured": true
+    },
+    {
+      "magnet": "magnet:?xt=urn:btih:357b547d828ab8daa31c032e578e13cb71e2585d&dn=%5Bcomputer-internet%5D%20The%20Official%20Ubuntu%20Server%20Book%20(Second%20Edition)%20by%20Kyle%20Rankin%20EPUB",
+      "infohash": "357b547d828ab8daa31c032e578e13cb71e2585d",
+      "name": "[computer-internet] The Official Ubuntu Server Book (Second Edition) by Kyle Rankin EPUB",
+      "size_bytes": 6205349,
+      "category": "software",
+      "seeders": 10,
+      "leechers": 4,
+      "completed": 80,
+      "first_seen": "2025-02-01T06:53:23.000Z",
+      "scraped_at": "2026-11-19T20:53:31.794Z",
+      "description_url": "https://www.torrentdownloads.pro/torrent/1705087405/%5Bputer-inter%5D-The-Official-Ubuntu-Server-Book-%28Second-Edition%29-by-Kyle-Rankin-EPUB",
+      "sources": [
+        "torrentdownloads",
+        "torrentscsv"
+      ],
+      "measured": true
+    },
+    {
+      "magnet": "magnet:?xt=urn:btih:d540fc48eb12f2833163eed6421d449dd8f1ce1f&dn=Ubuntu%20desktop%2019.04%20(64bit)",
+      "infohash": "d540fc48eb12f2833163eed6421d449dd8f1ce1f",
+      "name": "Ubuntu desktop 19.04 (64bit)",
+      "size_bytes": 2093796556,
+      "files": 1,
+      "category": "software",
+      "seeders": 9,
+      "leechers": 2,
+      "completed": 24,
+      "first_seen": "2019-08-20T00:00:00.000Z",
+      "scraped_at": "2026-11-19T20:53:31.794Z",
+      "description_url": "https://knaben.xyz/thepiratebay/description.php?id=34348921",
+      "sources": [
+        "knaben",
+        "piratebay",
+        "torrentscsv"
+      ],
+      "measured": true
+    }
+  ],
+  "engines": [
+    "1tamilmv-hindi",
+    "1tamilmv-malayalam",
+    "1tamilmv-tamil",
+    "1tamilmv-telugu",
+    "dmhy",
+    "eztvx",
+    "knaben",
+    "nyaa",
+    "piratebay",
+    "rutor",
+    "sukebei",
+    "torrentdownloads",
+    "torrentkitty",
+    "torrentscsv",
+    "yts"
+  ],
+  "failures": {
+    "animetosho": [
+      "feed.animetosho.org answered 530"
+    ],
+    "bitsearch": [
+      "relay: quota: 9 of 1000 requests left until 2026-11-20T00:00:00.000Z; not asked again before then"
+    ]
+  }
+}
