@@ -15,7 +15,20 @@ import java.util.TimeZone;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/** TorrentZeta uses a public Google Custom Search widget over LinuxTracker torrent pages. */
+/**
+ * TorrentZeta searches LinuxTracker torrent pages.
+ *
+ * <p>0.1.977: this used to go exclusively through a public Google Custom Search widget
+ * (cx {@code 000495191132523084442:xfmovb88toi}). That index stopped returning LinuxTracker
+ * pages — the token call still succeeds, but {@code results} carries no 40-hex, so the source
+ * threw "CSE 结果没有可识别的 BTIH；页面合同可能已变化" on every sweep.
+ *
+ * <p>LinuxTracker itself still serves a normal searchable index
+ * ({@code index.php?page=torrents&search=…}) whose rows are
+ * {@code <a class="torrent-name" href="/torrents/<40-hex>/">}. Querying it directly keeps the
+ * same product intent without depending on somebody else's CSE, and the CSE path is kept as a
+ * fallback for if that index ever comes back.
+ */
 public final class TorrentZetaSource implements SearchCore.Source {
     public interface Fetcher {
         byte[] get(String url, Map<String, String> headers) throws IOException;
@@ -35,6 +48,11 @@ public final class TorrentZetaSource implements SearchCore.Source {
     private final Fetcher fetcher;
 
     public TorrentZetaSource() { this(TorrentZetaSource::defaultFetch); }
+    /** The Google CSE token and result calls are fast through the solved bridge
+     *  but outlive the device watchdog on the handset's direct link. */
+    public static TorrentZetaSource withBridge(String bridge) {
+        return new TorrentZetaSource((url, headers) -> SolverBridge.getNoDns(bridge, url, 9000));
+    }
     TorrentZetaSource(Fetcher fetcher) { this.fetcher = fetcher; }
 
     private static byte[] defaultFetch(String url, Map<String, String> headers) throws IOException {
@@ -50,7 +68,61 @@ public final class TorrentZetaSource implements SearchCore.Source {
         SearchCore.requirePage(page);
         String q = query == null ? "" : query.trim();
         if (q.isEmpty()) throw new IOException("关键词不能为空");
+        // Direct LinuxTracker first: it is the content this source is about, and it does not
+        // depend on the dead CSE index. Fall back to the CSE path if the site is unreachable.
+        try {
+            List<SearchCore.Result> direct = searchLinuxTracker(q, page);
+            if (!direct.isEmpty()) return direct;
+        } catch (IOException directFailed) {
+            if (SearchCore.isCancellation(directFailed)) throw new java.io.InterruptedIOException("已取消");
+        }
+        return searchViaCse(q, page);
+    }
 
+    /** LinuxTracker's own search page: one anchor per row, hash embedded in the detail path. */
+    private static final Pattern LT_HREF = Pattern.compile("/torrents/([a-fA-F0-9]{40})/");
+    private static final String LT_SEARCH = "https://linuxtracker.org/index.php?page=torrents&search=";
+
+    static String linuxTrackerUrl(String query, int page) {
+        return LT_SEARCH + SearchCore.enc(query) + "&category=0"
+            + (page > 1 ? "&active=1&order=0&by=0&page=" + page : "");
+    }
+
+    List<SearchCore.Result> searchLinuxTracker(String q, int page) throws IOException {
+        Map<String, String> headers = new HashMap<String, String>();
+        headers.put("Accept-Language", "en-US,en;q=0.9");
+        headers.put("Accept", "text/html,application/xhtml+xml");
+        String url = linuxTrackerUrl(q, page);
+        String body = new String(fetcher.get(url, headers), StandardCharsets.UTF_8);
+        List<SearchCore.Result> rows = new ArrayList<SearchCore.Result>();
+        for (org.jsoup.nodes.Element link : org.jsoup.Jsoup.parse(body, "https://linuxtracker.org/")
+                .select("a.torrent-name[href]")) {
+            if (Thread.currentThread().isInterrupted()) throw new java.io.InterruptedIOException("已取消");
+            Matcher m = LT_HREF.matcher(link.attr("href"));
+            if (!m.find()) continue;
+            String title = link.text().trim();
+            if (title.isEmpty()) continue;
+            String btih = m.group(1).toLowerCase(Locale.ROOT);
+            SearchCore.Result row = new SearchCore.Result(title,
+                "magnet:?xt=urn:btih:" + btih + "&dn=" + SearchCore.enc(title),
+                "https://linuxtracker.org/torrents/" + btih + "/", LABEL,
+                "LinuxTracker 公开搜索页；BTIH 来自详情链接 · 未测做种状态");
+            row.addFileName(title);
+            org.jsoup.nodes.Element cell = link.parent();
+            if (cell != null) {
+                org.jsoup.nodes.Element meta = cell.selectFirst("span.torrent-mobile-meta");
+                if (meta != null) {
+                    long size = SearchCore.parseSize(meta.text());
+                    if (size > 0) row.sizeBytes = size;
+                }
+            }
+            rows.add(row);
+        }
+        if (rows.isEmpty()) throw new IOException("LinuxTracker 搜索页未给出 /torrents/<hash>/ 结果");
+        return rows;
+    }
+
+    List<SearchCore.Result> searchViaCse(String q, int page) throws Exception {
         Map<String, String> headers = new HashMap<String, String>();
         headers.put("Accept-Language", "en-US,en;q=0.9");
         headers.put("Referer", "https://torrentzeta.com/");

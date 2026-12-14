@@ -29,9 +29,9 @@ public final class SearchCore {
      * network-security config carries the matching per-host cleartext exception; this set keeps
      * the same boundary in the Java client, so no other host can silently downgrade.
      */
-    static final String USER_AGENT = "MagnetScope/0.1.802 (public search client)";
+    static final String USER_AGENT = "MagnetScope/0.1.1020 (public search client)";
     private static final Set<String> CLEARTEXT_HOSTS = new java.util.HashSet<String>(java.util.Arrays.asList(
-        "eclso.fun", "ebb.la", "new-rutor.org", "m0m0m0m.mnmnmnmnmn.com", "m0m0m1m.mnmnmnmnmn.com"));
+        "eclso.fun", "ebb.la", "new-rutor.org", "www.dhtshare9.xyz", "dhtshare9.xyz", "m0m0m0m.mnmnmnmnmn.com", "m0m0m1m.mnmnmnmnmn.com"));
     static boolean cleartextAllowed(String host) {
         return host != null && CLEARTEXT_HOSTS.contains(host.toLowerCase(Locale.ROOT));
     }
@@ -1427,8 +1427,37 @@ public final class SearchCore {
     /** Direct sources keep a snappy 12-second display budget; active online bridge sources get cold-solve headroom. */
     public static final int SOURCE_DISPLAY_BUDGET_MS = 12000;
     public static final int BRIDGE_SOLVE_BUDGET_MS = 40000;
-    public static final int SLOW_BRIDGE_BUDGET_MS = 40000;
-    public static boolean isSlowBridgeSource(String id) { return "heimacili".equals(id) || "heimamo".equals(id) || "laowangzo".equals(id) || "xiongmaozz".equals(id) || "xiongmaogb".equals(id) || "xiongmaoun".equals(id) || "xiongmaoso_top".equals(id) || "skrbt".equals(id) || "skrbtcc".equals(id) || "lemon".equals(id) || "wuqian".equals(id) || "wuqiandb".equals(id) || "lemonsoso".equals(id) || "lemonuo".equals(id) || "laowangso".equals(id) || "laowangbt".equals(id) || "laowangso_top".equals(id) || "laowangun".equals(id) || "skrbtun".equals(id) || "openbt".equals(id) || "openbtao".equals(id) || "maxlv".equals(id) || "zhongziso".equals(id) || "zhongzidi".equals(id) || "m888".equals(id) || "m888net".equals(id) || "magnetdog_clg38".equals(id); }
+    // 0.1.900: measured cold solves on 2026-12-09 took 33.6 s (heimacili.search),
+    // 34.7 s (wuqianso.org) and 58.3 s (wuqiandb.cc). At a 40 s cap those rounds
+    // were cut off mid-solve and reported "当前链路不可达" — a transport error for
+    // what is really a slow-but-honest upstream. 65 s lets the slowest mirror
+    // finish and answer "0 条" truthfully instead of faking a link failure.
+    public static final int SLOW_BRIDGE_BUDGET_MS = 65000;
+    // Camoufox must stay serial: two concurrent challenge solves from one egress
+    // are re-walled (measured: 2/2 failed in parallel, 4/4 passed serially). The
+    // two torrentkitty CSV sources therefore queue behind each other (~32 s each),
+    // so bridged CSV sources get their own, larger cap.
+    public static final int CSV_BRIDGE_BUDGET_MS = 190000;
+    // 0.1.911: CSV rows specify their own search+detail contract (looptorrent detail:wpdetail
+    // limit=3, xxxclub detail:xxxclub, pornotorrent limit=8 …). Measured search legs answer in
+    // 0.6-4.2 s, but the detail pass pushes them past the global 12 s display budget, which
+    // surfaced as "2 条（部分超时已截断）" instead of a failure. Give direct CSV rows a
+    // separate, slightly larger cap.
+    public static final int CSV_DIRECT_BUDGET_MS = 26000;
+    // 0.1.912: these direct sources are not slow at the HTTP level (0.6-4.2 s measured),
+    // they just walk several pages per query. Under the 12 s display budget their real
+    // rows were reported as "22 条（部分超时已截断）" — results present, row still counted
+    // as a failure. Give them the same wider cap as bridged CSV rows.
+    public static boolean isSlowDirectSource(String id) {
+        return "zeromagnet".equals(id) || "zeromagnetv2".equals(id) || "ocili".equals(id) || "clm50".equals(id) || "pandacd".equals(id)
+            || "showrss".equals(id) || "sokitty".equals(id) || "torrent911".equals(id)
+            || "shizaproject".equals(id) || "missbt".equals(id)
+            || "jacred".equals(id) || "kiteyuan".equals(id) || "mole".equals(id)
+            || "magnetq".equals(id) || "findmagnet".equals(id)
+            || "cilixiazai".equals(id) || "fanhaolou".equals(id) || "xccl".equals(id);
+    }
+    public static boolean isSlowBridgeSource(String id) { return "heimacili".equals(id) || "heimamo".equals(id) || "laowangzo".equals(id) || "xiongmaozz".equals(id) || "xiongmaogb".equals(id) || "xiongmaoun".equals(id) || "xiongmaoso_top".equals(id) || "skrbt".equals(id) || "skrbtcc".equals(id) || "lemon".equals(id) || "wuqian".equals(id) || "wuqiandb".equals(id) || "lemonsoso".equals(id) || "lemonuo".equals(id) || "laowangso".equals(id) || "laowangbt".equals(id) || "laowangso_top".equals(id) || "laowangun".equals(id) || "skrbtun".equals(id) || "openbt".equals(id) || "openbtao".equals(id) || "maxlv".equals(id) || "zhongziso".equals(id) || "zhongzidi".equals(id) || "m888".equals(id) || "m888net".equals(id) || "magnetdog_clg38".equals(id) || "magnetdog_clg34".equals(id) || "cilixiazai".equals(id) || "magnetdog_relay".equals(id) || "audiobookbay".equals(id) || "bitcq".equals(id) || "langzhu".equals(id) || "torrentela".equals(id) || "vsthouse".equals(id) || "clmclm".equals(id) || "bt52_zsky".equals(id) || "zsky_yhg007".equals(id)
+            || "zsky_cn".equals(id) || "btcltt_zsky".equals(id) || "1337x".equals(id) || "btbot".equals(id) || "torrentparadise".equals(id) || "peerzone".equals(id); }
     public static int watchdogBudgetMs(String solverBridge, boolean bridgeSource, int sourceTimeout) {
         boolean bridgeOnline = bridgeSource && solverBridge != null && !solverBridge.trim().isEmpty()
             && !SolverBridge.isBridgeOffline(solverBridge);
@@ -1438,9 +1467,22 @@ public final class SearchCore {
         return Math.max(1000, Math.min(SOURCE_DISPLAY_BUDGET_MS, sourceTimeout));
     }
     public static int watchdogBudgetMs(String solverBridge, boolean bridgeSource, int sourceTimeout, String sourceId) {
-        if (isSlowBridgeSource(sourceId) && bridgeSource && solverBridge != null && !solverBridge.trim().isEmpty()
-                && !SolverBridge.isBridgeOffline(solverBridge))
-            return Math.max(1000, Math.min(SLOW_BRIDGE_BUDGET_MS, Math.max(sourceTimeout, SLOW_BRIDGE_BUDGET_MS)));
+        boolean bridged = bridgeSource && solverBridge != null && !solverBridge.trim().isEmpty();
+        if (!bridged && sourceId != null
+                && (sourceId.startsWith("csv_") || isSlowDirectSource(sourceId))) {
+            return Math.max(SOURCE_DISPLAY_BUDGET_MS, CSV_DIRECT_BUDGET_MS);
+        }
+        // 0.1.916: bridged CSV rows (ebb.la & friends) still fell through to the generic
+        // 40 s bridge budget and were reported as "4 条（部分超时已截断）· 40.004s" —
+        // the detail pass needed ~22 s but the row was cut at 40 s mid-flight.
+        if (bridged && sourceId != null && sourceId.startsWith("csv_")) {
+            return Math.max(BRIDGE_SOLVE_BUDGET_MS, CSV_BRIDGE_BUDGET_MS);
+        }
+        if (isSlowBridgeSource(sourceId) && bridged
+                && !SolverBridge.isBridgeOffline(solverBridge)) {
+            int cap = (sourceId != null && sourceId.startsWith("csv_")) ? CSV_BRIDGE_BUDGET_MS : SLOW_BRIDGE_BUDGET_MS;
+            return Math.max(1000, Math.min(cap, Math.max(sourceTimeout, cap)));
+        }
         return watchdogBudgetMs(solverBridge, bridgeSource, sourceTimeout);
     }
     private static final char[] UPPER_HEX = "0123456789ABCDEF".toCharArray();
@@ -2375,7 +2417,13 @@ public final class SearchCore {
     private static final ThreadPoolExecutor DNS_POOL = createDnsPool();
     private static ThreadPoolExecutor createDnsPool() {
         java.util.concurrent.atomic.AtomicInteger seq = new java.util.concurrent.atomic.AtomicInteger(1);
-        ThreadPoolExecutor p = new ThreadPoolExecutor(48, 48, 20L, TimeUnit.SECONDS, new LinkedBlockingQueue<>(), r -> {
+        // 0.1.971: this was 48 threads, and every caller waited only 3 s (see DNS_TIMEOUT_MS).
+        // A 187-source sweep issues its first page for all of them at once, so the pool queued
+        // three extra batches behind a 3 s wait — sources in batch 2..4 always threw
+        // "DNS 解析超时". Measured on Round 209: 85 of 86 timeouts were exactly that message,
+        // i.e. 85 sources were failing on local thread-pool starvation, not on the network.
+        // Widen the pool past the sweep size so a first-page burst never queues.
+        ThreadPoolExecutor p = new ThreadPoolExecutor(192, 192, 20L, TimeUnit.SECONDS, new LinkedBlockingQueue<>(), r -> {
             Thread t = new Thread(r, "ms-dns-" + seq.getAndIncrement());
             t.setDaemon(true);
             return t;
@@ -2383,6 +2431,8 @@ public final class SearchCore {
         p.allowCoreThreadTimeOut(true);
         return p;
     }
+    /** 0.1.971: raised from 3000 ms — a real resolver round trip behind a proxy can exceed it. */
+    private static final long DNS_TIMEOUT_MS = 8000L;
     private static InetAddress[] resolveHostBounded(final String ascii, long timeoutMs) throws IOException {
         if (Thread.currentThread().isInterrupted() || isScopeCancelled()) throw new InterruptedIOException("已取消");
         java.util.concurrent.CompletableFuture<InetAddress[]> shared = INFLIGHT_DNS.get(ascii);
@@ -2426,7 +2476,7 @@ public final class SearchCore {
         Long validUntil = VALIDATED_DNS_CACHE.get(ascii);
         long nowNs = System.nanoTime();
         if (validUntil != null && nowNs - validUntil < 0L) return;
-        InetAddress[] addrs = resolveHostBounded(ascii, 3000L);
+        InetAddress[] addrs = resolveHostBounded(ascii, DNS_TIMEOUT_MS);
         if (addrs == null || addrs.length == 0) throw new UnknownHostException(ascii);
         for (InetAddress addr : addrs) {
             byte[] raw = addr.getAddress();
@@ -2457,7 +2507,7 @@ public final class SearchCore {
         long nowNs = System.nanoTime();
         if (validUntil != null && nowNs - validUntil < 0L) return false;
         try {
-            InetAddress[] addrs = resolveHostBounded(ascii, 2500L);
+            InetAddress[] addrs = resolveHostBounded(ascii, DNS_TIMEOUT_MS);
             if (addrs == null || addrs.length == 0) return true;
             for (InetAddress addr : addrs) {
                 byte[] raw = addr.getAddress();
@@ -2482,7 +2532,13 @@ public final class SearchCore {
         String scheme = target.getProtocol() == null ? "" : target.getProtocol().toLowerCase(Locale.ROOT);
         String host = target.getHost();
         if (sawHttps && "http".equals(scheme)) {
-            throw new IOException("拒绝从 HTTPS 降级重定向至明文 HTTP");
+            // 0.1.977: dhtshare9.xyz publishes its search index only over cleartext and answers
+            // an HTTPS request with a 302 to http://. Hosts that are already on the cleartext
+            // allowlist (with the matching network-security exception) may take that downgrade;
+            // every other host is still refused here, which is the common case.
+            if (!(allowWhitelistedHttp && cleartextAllowed(host))) {
+                throw new IOException("拒绝从 HTTPS 降级重定向至明文 HTTP");
+            }
         }
         boolean transportOk = "https".equals(scheme)
             || (allowWhitelistedHttp && !sawHttps && "http".equals(scheme) && cleartextAllowed(host));
@@ -2525,6 +2581,17 @@ public final class SearchCore {
         if (directFailure instanceof HttpStatusFailure
             && (((HttpStatusFailure) directFailure).accessRestricted()
                 || ((HttpStatusFailure) directFailure).status == 404)) throw directFailure;
+        if (directFailure instanceof SocketTimeoutException
+                || directFailure instanceof java.io.EOFException
+                || (directFailure instanceof java.net.SocketException
+                    && !(directFailure instanceof java.net.ConnectException)
+                    && !(directFailure instanceof java.net.NoRouteToHostException))) {
+            try { return getDirect(url, headers, Math.min(readMs, 4500)); }
+            catch (IOException retryFailure) {
+                if (isCancellation(retryFailure)) throw new InterruptedIOException("已取消");
+                directFailure = retryFailure;
+            }
+        }
         String relay = bodyRelay.trim();
         if (!relay.isEmpty()) {
             try { return getRelay(relay, url); }
@@ -2844,8 +2911,11 @@ public final class SearchCore {
         return new ArrayList<>(rows.values());
     }
     public static final class Xccl implements Source {
+        public interface Fetcher { byte[] get(String url) throws IOException; }
         private final List<String> origins;
-        public Xccl(List<String> origins){this.origins=new ArrayList<>(origins);}
+        private final Fetcher fetcher;
+        public Xccl(List<String> origins){this(null,origins);}
+        public Xccl(Fetcher fetcher,List<String> origins){this.fetcher=fetcher;this.origins=new ArrayList<>(origins);}
         public String id(){return "xccl";} public String label(){return "小草 / Bthub";}
         public boolean enabledByDefault(){return false;}
         public List<Result> search(String query,int page)throws Exception {
@@ -2853,10 +2923,9 @@ public final class SearchCore {
             List<String> errors=new ArrayList<>();
             for(String origin:origins) {
                 try {String url=origin+"/search/kw-"+enc(query)+"-"+page+".html";
-                    return parseXccl(decodeHtml(get(url)),origin);
+                    return parseXccl(decodeHtml(fetcher==null?get(url):fetcher.get(url)),origin);
                 } catch(IOException e){
                     if(Thread.currentThread().isInterrupted())throw e;
-                    if(e instanceof HttpStatusFailure && ((HttpStatusFailure)e).accessRestricted())throw e;
                     errors.add(URI.create(origin).getHost()+": "+describeFailure(e));
                 }
             }throw new IOException(SearchCore.join("; ",errors));

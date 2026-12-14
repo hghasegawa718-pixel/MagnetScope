@@ -61,7 +61,7 @@ public final class VerifiedSweepSource implements SearchCore.Source {
     private static final Pattern QUOTED_MAGNET = Pattern.compile("\"(magnet:\\?xt=urn:btih:[^\"\\s]+)\"");
     private static final Pattern NUXT_RECORD = Pattern.compile("\"hash\":(\\d+),\"name\":(\\d+),\"size\":(\\d+),\"files\":(\\d+),\"addedAt\":(\\d+)");
     private static final Pattern TROVE_MAGNET = Pattern.compile("magnet:\\?xt=urn:btih:[a-fA-F0-9]{40}[^\"\\s]*");
-    private static final Pattern TROVE_TITLE = Pattern.compile("\"title\":\"([^\"]{4,250})\"");
+    private static final Pattern TROVE_TITLE = Pattern.compile("\"title\":\"([^\"]{1,250})\"");
     private static final Pattern TROVE_SIZE = Pattern.compile("\"total_size_bytes\":(\\d+)");
     private static final Pattern TROVE_TIME = Pattern.compile("\"create_time\":(\\d+)");
     private static final Pattern TROVE_SEED = Pattern.compile("\"seed\":(\\d+)");
@@ -167,32 +167,80 @@ public final class VerifiedSweepSource implements SearchCore.Source {
         return s.replace("\\\"", "\"").replace("\\\\", "\\").replace("\\n", "\n").replace("\\/", "/");
     }
 
-    /** Trove embeds JSON records with escaped quotes and full metadata. */
-    private void parseTrove(String html, String url, LinkedHashMap<String,SearchCore.Result> rows) {
-        String d = html.replace("\\\"", "\"");
+    /** Trove embeds JSON records with escaped quotes and full metadata (keys may be alphabetical or title-first). */
+    static void parseTroveRecordWindow(String d, String url, String label, String note, LinkedHashMap<String,SearchCore.Result> rows) {
         Matcher mag = TROVE_MAGNET.matcher(d);
+        int prevObjEnd = 0;
+        String[] recordStarts = {"{\"create_time\":", "{\"title\":", "{\"description\":"};
         while (mag.find()) {
             String magnet = mag.group().replace("&amp;", "&");
-            int start = Math.max(0, mag.start() - 400);
-            String before = d.substring(start, mag.start());
+            int objStart = Math.max(prevObjEnd, mag.start() - 2400);
+            int bestStart = -1;
+            for (String marker : recordStarts) {
+                int pos = d.lastIndexOf(marker, mag.start());
+                if (pos >= prevObjEnd && pos > bestStart) bestStart = pos;
+            }
+            if (bestStart >= 0) objStart = bestStart;
+
+            int objEnd = Math.min(d.length(), mag.end() + 1600);
+            for (String marker : recordStarts) {
+                int pos = d.indexOf(marker, mag.end());
+                if (pos >= 0 && pos < objEnd) objEnd = pos;
+            }
+            int nextRes = d.indexOf("\"resource_url\":", mag.end());
+            if (nextRes >= 0 && nextRes < objEnd) objEnd = nextRes;
+            prevObjEnd = mag.end();
+
+            String after = d.substring(mag.end(), objEnd);
+            String before = d.substring(objStart, mag.start());
+
             String title = "";
-            Matcher tm = TROVE_TITLE.matcher(before);
-            if (tm.find()) title = tm.group(1);
+            Matcher tmAfter = TROVE_TITLE.matcher(after);
+            if (tmAfter.find()) {
+                title = tmAfter.group(1);
+            } else {
+                Matcher tmBefore = TROVE_TITLE.matcher(before);
+                while (tmBefore.find()) title = tmBefore.group(1);
+            }
             if (title.isEmpty()) continue;
-            int stop = Math.min(d.length(), mag.end() + 700);
-            String after = d.substring(mag.end(), stop);
+
             SearchCore.Result r;
             try { r = new SearchCore.Result(title, magnet, url, label, note); }
             catch (RuntimeException invalidMagnet) { continue; }
             Matcher sm = TROVE_SIZE.matcher(after);
-            if (sm.find()) { try { r.sizeBytes = Long.parseLong(sm.group(1)); } catch (NumberFormatException ignored) { } }
+            if (sm.find()) {
+                try { r.sizeBytes = Long.parseLong(sm.group(1)); } catch (NumberFormatException ignored) { }
+            } else {
+                Matcher smBefore = TROVE_SIZE.matcher(before);
+                String szVal = null;
+                while (smBefore.find()) szVal = smBefore.group(1);
+                if (szVal != null) { try { r.sizeBytes = Long.parseLong(szVal); } catch (NumberFormatException ignored) { } }
+            }
             Matcher cm = TROVE_TIME.matcher(after);
-            if (cm.find()) { try { r.dateMs = Long.parseLong(cm.group(1)) * 1000; } catch (NumberFormatException ignored) { } }
+            if (cm.find()) {
+                try { r.dateMs = Long.parseLong(cm.group(1)) * 1000L; } catch (NumberFormatException ignored) { }
+            } else {
+                Matcher cmBefore = TROVE_TIME.matcher(before);
+                String tsVal = null;
+                while (cmBefore.find()) tsVal = cmBefore.group(1);
+                if (tsVal != null) { try { r.dateMs = Long.parseLong(tsVal) * 1000L; } catch (NumberFormatException ignored) { } }
+            }
             Matcher seed = TROVE_SEED.matcher(after);
-            if (seed.find()) r.seeders = SearchCore.parseInt(seed.group(1));
+            if (seed.find()) {
+                r.seeders = SearchCore.parseInt(seed.group(1));
+            } else {
+                Matcher seedBefore = TROVE_SEED.matcher(before);
+                String seedVal = null;
+                while (seedBefore.find()) seedVal = seedBefore.group(1);
+                if (seedVal != null) r.seeders = SearchCore.parseInt(seedVal);
+            }
             SearchCore.Result previous = rows.putIfAbsent(r.key, r);
             if (previous != null) previous.merge(r);
         }
+    }
+
+    private void parseTrove(String html, String url, LinkedHashMap<String,SearchCore.Result> rows) {
+        parseTroveRecordWindow(html.replace("\\\"", "\""), url, label, note, rows);
     }
 
     private void parseHtml(String html, String url, LinkedHashMap<String,SearchCore.Result> rows) {

@@ -45,7 +45,7 @@ public final class TspApiSource implements SearchCore.Source {
     public static TspApiSource withBridge(String bridge) {
         if (bridge == null || bridge.trim().isEmpty()) return new TspApiSource();
         return new TspApiSource(new Fetcher() {
-            public byte[] get(String url) throws IOException { return new SolverBridge(bridge).get(url); }
+            public byte[] get(String url) throws IOException { return SolverBridge.getNoDns(bridge, url, 9000); }
             public byte[] post(String url, String body) throws IOException { return SolverBridge.post(bridge, url, body, null); }
         }, true, new TspApiSource());
     }

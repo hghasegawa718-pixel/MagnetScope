@@ -15,7 +15,16 @@ import org.jsoup.nodes.Element;
 /** Seed8/zzb family: base64 keyword search, BTIH on /seed/{id} detail pages. */
 public final class ZzbSource implements SearchCore.Source {
     private static final Pattern PAT_HOISTED_1 = Pattern.compile("点击：\\s*(\\d+)");
-    private static final List<String> ORIGINS = java.util.Arrays.asList("https://zzb05.top", "https://zhongziba.cc");
+    // 0.1.978: zzb05.top and zhongziba.cc both stopped answering (https 502 / http no route for
+    // two sweeps). The 种子吧 index moved to zzb01.top — its own front page lists
+    // "常用地址 zhongziba.cc 或 seed8.org" while zzb01.top serves the real thing:
+    //   GET https://zzb01.top/search?wd=<base64>&sort=rel&page=1  -> 200, 15 div.media-body rows,
+    //   15 /seed/ links, search-file and search-info all present (page 2 identical).
+    // Detail pages carry real magnets: /seed/1vjLZN -> 132D60F8AAEC5DE69025E28B3CA2F30513EA292C.
+    // zzb01.top goes first because the other two are dead; they stay as a fallback in case the
+    // host rotates back.
+    private static final List<String> ORIGINS = java.util.Arrays.asList(
+        "https://zzb01.top", "https://zzb05.top", "https://zhongziba.cc");
     private static final String LABEL = "种子吧（zzb05）";
     private static final Pattern HASH = Pattern.compile("(?i)urn:btih:([a-f0-9]{40})");
     private static final Pattern DATE = Pattern.compile("(\\d{4}-\\d{2}-\\d{2})");

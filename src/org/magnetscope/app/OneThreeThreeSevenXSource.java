@@ -22,6 +22,10 @@ import org.jsoup.nodes.Element;
 public final class OneThreeThreeSevenXSource implements SearchCore.Source {
     private static final String ORIGIN = "https://1337x.st";
     private static final String LABEL = "1337x";
+    // 0.1.928: 1337x rate-limits the detail burst. Dumping three consecutive detail
+    // pages produced one real page (26,766 B, 2 magnet anchors) and one
+    // "Access denied | 1337x.st used Cloudflare to restrict access" (7,356 B).
+    // Eight details yield the same two magnets as two details, at 40 s instead of 0.25 s.
     private static final int MAX_DETAILS = 2;
     private static final long DETAIL_BUDGET_MS = 110_000L;
     private static final Pattern MAGNET_HASH = Pattern.compile("(?i)xt=urn:btih:([a-f0-9]{40})");
@@ -48,6 +52,7 @@ public final class OneThreeThreeSevenXSource implements SearchCore.Source {
     /** One call carrying the cleared search page and its detail pages. */
     public interface CfPages { SolverBridge.Cf1337Page get(String query, int page) throws IOException; }
     private final CfPages cfPages;
+    private final String origin;
     private final int maxDetails;
     private final long detailBudgetMs;
 
@@ -55,6 +60,9 @@ public final class OneThreeThreeSevenXSource implements SearchCore.Source {
     OneThreeThreeSevenXSource(Fetcher fetcher) { this(fetcher, fetcher, MAX_DETAILS, DETAIL_BUDGET_MS); }
     OneThreeThreeSevenXSource(Fetcher fetcher, Fetcher detailFetcher) { this(fetcher, detailFetcher, MAX_DETAILS, DETAIL_BUDGET_MS); }
     OneThreeThreeSevenXSource(Fetcher fetcher, int maxDetails, long detailBudgetMs) { this(fetcher, fetcher, null, null, maxDetails, detailBudgetMs); }
+    OneThreeThreeSevenXSource(Fetcher fetcher, int maxDetails, long detailBudgetMs, String origin) {
+        this(fetcher, fetcher, null, null, null, origin, maxDetails, detailBudgetMs);
+    }
     OneThreeThreeSevenXSource(Fetcher fetcher, Fetcher detailFetcher, int maxDetails, long detailBudgetMs) {
         this(fetcher, detailFetcher, null, null, maxDetails, detailBudgetMs);
     }
@@ -67,6 +75,14 @@ public final class OneThreeThreeSevenXSource implements SearchCore.Source {
     }
     public static OneThreeThreeSevenXSource withBatch(Fetcher fetcher, DetailBatch detailBatch) {
         return new OneThreeThreeSevenXSource(fetcher, fetcher, null, detailBatch, 8, 12_000L);
+    }
+    /** Current 1337x mirror served through the bridge's real browser session. */
+    public static OneThreeThreeSevenXSource withBridgeFetcher(String bridge) {
+        // 1337x.to / 1337x.st time out; the official x1337x.ws mirror serves
+        // both search and detail pages with a real BTIH through the main
+        // Scrapling session (verified 200 + 40-hex hash on device bridge).
+        return new OneThreeThreeSevenXSource(url -> SolverBridge.getNoDns(bridge, url, 25000), 2, 25_000L,
+            "https://x1337x.ws");
     }
     public static OneThreeThreeSevenXSource withCfState(String bridge) {
         return new OneThreeThreeSevenXSource(SearchCore::get, SearchCore::get, null, null,
@@ -85,8 +101,13 @@ public final class OneThreeThreeSevenXSource implements SearchCore.Source {
     }
     private OneThreeThreeSevenXSource(Fetcher searchFetcher, Fetcher detailFetcher, SessionPages sessionPages,
                                       DetailBatch detailBatch, CfPages cfPages, int maxDetails, long detailBudgetMs) {
+        this(searchFetcher, detailFetcher, sessionPages, detailBatch, cfPages, ORIGIN, maxDetails, detailBudgetMs);
+    }
+    private OneThreeThreeSevenXSource(Fetcher searchFetcher, Fetcher detailFetcher, SessionPages sessionPages,
+                                      DetailBatch detailBatch, CfPages cfPages, String origin,
+                                      int maxDetails, long detailBudgetMs) {
         this.fetcher = searchFetcher; this.detailFetcher = detailFetcher; this.sessionPages = sessionPages;
-        this.detailBatch = detailBatch; this.cfPages = cfPages;
+        this.detailBatch = detailBatch; this.cfPages = cfPages; this.origin = origin;
         this.maxDetails = maxDetails; this.detailBudgetMs = detailBudgetMs;
     }
 
@@ -97,7 +118,7 @@ public final class OneThreeThreeSevenXSource implements SearchCore.Source {
     @Override public List<SearchCore.Result> search(String query, int page) throws IOException {
         SearchCore.requirePage(page);
         if (query == null || query.trim().isEmpty()) throw new IllegalArgumentException("搜索词不能为空");
-        String url = ORIGIN + "/search/" + SearchCore.encPathSegment(query.trim()) + "/" + page + "/";
+        String url = origin + "/search/" + SearchCore.encPathSegment(query.trim()) + "/" + page + "/";
         if (cfPages != null) {
             try {
                 SolverBridge.Cf1337Page solved = cfPages.get(query.trim(), page);
@@ -189,7 +210,7 @@ public final class OneThreeThreeSevenXSource implements SearchCore.Source {
             if (title.isEmpty() || !id.find()) continue;
             Element seeds = tr.selectFirst(".coll-2");
             Element size = tr.selectFirst(".coll-4");
-            targets.add(new String[] { title, ORIGIN + "/torrent/" + id.group(1) + "/-/",
+            targets.add(new String[] { title, origin + "/torrent/" + id.group(1) + "/-/",
                 seeds == null ? "" : seeds.text(), size == null ? "" : size.ownText() });
         }
         if (targets.isEmpty()) return new ArrayList<>(rows.values());
@@ -232,7 +253,7 @@ public final class OneThreeThreeSevenXSource implements SearchCore.Source {
             if (title.isEmpty() || !id.find()) continue;
             Element seeds = tr.selectFirst(".coll-2");
             Element size = tr.selectFirst(".coll-4");
-            String[] target = new String[] { title, ORIGIN + "/torrent/" + id.group(1) + "/-/",
+            String[] target = new String[] { title, origin + "/torrent/" + id.group(1) + "/-/",
                 seeds == null ? "" : seeds.text(), size == null ? "" : size.ownText() };
             unique.putIfAbsent(target[1], target);
         }
@@ -261,7 +282,7 @@ public final class OneThreeThreeSevenXSource implements SearchCore.Source {
             if (title.isEmpty() || !id.find()) continue;
             Element seeds = tr.selectFirst(".coll-2");
             Element size = tr.selectFirst(".coll-4");
-            targets.add(new String[] { title, ORIGIN + "/torrent/" + id.group(1) + "/-/",
+            targets.add(new String[] { title, origin + "/torrent/" + id.group(1) + "/-/",
                 seeds == null ? "" : seeds.text(), size == null ? "" : size.ownText() });
         }
         if (targets.isEmpty()) return new ArrayList<SearchCore.Result>(rows.values());
@@ -319,3 +340,4 @@ public final class OneThreeThreeSevenXSource implements SearchCore.Source {
         return result;
     }
 }
+

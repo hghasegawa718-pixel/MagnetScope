@@ -7,7 +7,11 @@ import java.util.List;
 public final class MagnetDogRelaySource implements SearchCore.Source {
     private final MagnetDogSource delegate;
 
-    public MagnetDogRelaySource() { this(new MagnetDogSource()); }
+    public MagnetDogRelaySource() {
+        // clg38.xyz is WAF-blocked; clg34.cc is the verified live search contract.
+        // Keep the relay-first path but fall back to the working mirror.
+        this(new MagnetDogSource("https://clg34.cc", "magnetdog_clg34", "磁力狗(clg34)"));
+    }
     MagnetDogRelaySource(MagnetDogSource delegate) { this.delegate = delegate; }
 
     @Override public String id() { return "magnetdog_relay"; }

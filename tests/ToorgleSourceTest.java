@@ -60,6 +60,10 @@ public final class ToorgleSourceTest {
         final List<String> urls = Collections.synchronizedList(new ArrayList<String>());
         ToorgleSource source = new ToorgleSource((url, headers) -> {
             urls.add(url);
+            // 0.1.991: detail rows now try the TPB JSON API first. This fixture test is about the
+            // HTML contract, so refuse the API probe and let the source fall back to the detail
+            // pages it is asserting on.
+            if (url.contains("apibay.org")) throw new java.io.IOException("no API in this fixture test");
             if (url.contains("q=debian")) return read(dir, "search-debian-p1.html");
             if (url.contains("page=2")) return read(dir, "search-ubuntu-p2.html");
             if (url.contains("q=zzz")) return read(dir, "search-empty.html");
@@ -75,7 +79,33 @@ public final class ToorgleSourceTest {
         check(ubuntu.get(0).title.contains("Ubuntu 11.04 x32"), "Toorgle uses the third-party detail title");
         check(ubuntu.get(0).sizeBytes > 0 && ubuntu.get(0).seeders == 0 && ubuntu.get(0).dateMs > 0,
                 "Toorgle parses published size, seeders and upload date");
-        check(urls.size() == 11 && urls.get(0).contains("q=ubuntu"), "Toorgle reads search then ten detail pages");
+        List<String> detailFetches = new ArrayList<String>();
+        for (String u : urls) if (!u.contains("apibay.org")) detailFetches.add(u);
+        check(detailFetches.size() == 11 && detailFetches.get(0).contains("q=ubuntu"),
+                "Toorgle reads search then ten detail pages");
+        // The API branch must stand on its own: no HTML detail fetch when apibay answers.
+        // Each id gets its own info_hash so the ten rows stay distinct after de-duplication.
+        final java.util.concurrent.atomic.AtomicInteger apiSeq = new java.util.concurrent.atomic.AtomicInteger();
+        ToorgleSource viaApi = new ToorgleSource((url, headers) -> {
+            if (url.contains("apibay.org")) {
+                int n = apiSeq.incrementAndGet();
+                String hash = String.format("C87BA9523D37B0FBCCEB30F0C4D11E917D9ED%03d", n);
+                String body = "{\"id\":7212232,\"name\":\"Ubuntu 11.04 x32\",\"info_hash\":\"" + hash
+                    + "\",\"size\":718583808,\"added\":1335272821}";
+                return body.getBytes(java.nio.charset.StandardCharsets.UTF_8);
+            }
+            if (url.contains("q=ubuntu")) return read(dir, "search-ubuntu-p1.html");
+            throw new java.io.IOException("HTML detail must not be needed: " + url);
+        });
+        List<SearchCore.Result> apiRows = viaApi.search("ubuntu", 1);
+        check(apiRows.size() == 10, "apibay JSON answers every detail row without an HTML fetch");
+        check(apiRows.get(0).key.startsWith("urn:btih:c87ba9523d37b0fbcceb30f0c4d11e917d9ed"),
+                "apibay row normalizes the info_hash");
+        check(apiRows.get(0).sizeBytes == 718583808L, "apibay row keeps the published size");
+        check(ToorgleSource.tpbIdOf("https://www1.thepiratebay3.to/torrent/7212232/Ubuntu").equals("7212232"),
+                "TPB id is extracted from the detail URL");
+        check(ToorgleSource.parseApibay("{\"id\":0,\"info_hash\":\"0000000000000000000000000000000000000000\"}",
+                "u", "L") == null, "apibay's all-zero no-result reply is rejected");
         List<SearchCore.Result> debian = source.search("debian", 1);
         check(debian.size() == 10 && Collections.disjoint(keys(ubuntu), keys(debian)),
                 "Toorgle keyword binding returns a disjoint debian set");

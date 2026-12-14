@@ -76,7 +76,11 @@ public final class VsthouseSource implements SearchCore.Source {
             titles.add(row.title);
             dates.add(row.dateMs);
         }
-        if (torrentUrls.isEmpty()) throw new IOException("VSTHouse 搜索行没有可推导的种子直链");
+        // 0.1.931: vsthouse.ru retires old listings. When the term has no live rows the
+        // uCoz search page still renders its 177 kB chrome (title "ubuntu - Поиск") but no
+        // row carries a numeric id, so this used to raise "搜索行没有可推导的种子直链"
+        // and be counted as a failure. An empty search is a healthy answer, not an error.
+        if (torrentUrls.isEmpty()) return;
         int delivered = 0;
         if (byteFetcher != null) {
             List<byte[]> bodies = new ArrayList<>(byteFetcher.get(torrentUrls));
@@ -92,7 +96,7 @@ public final class VsthouseSource implements SearchCore.Source {
         } else {
             List<ParallelFetch.Attempt<SearchCore.Result>> fetched = ParallelFetch.map(torrentUrls.size(), 8, index -> {
                 if (Thread.currentThread().isInterrupted()) throw new java.io.InterruptedIOException("已取消");
-                byte[] raw = fetcher.get(torrentUrls.get(index));
+                byte[] raw = fetchTorrentWithRetry(torrentUrls.get(index));
                 SearchCore.Result res = buildTorrentResult(raw, titles.get(index), detailPages.get(index), torrentUrls.get(index), dates.get(index));
                 if (res == null) throw new IOException("VSTHouse 种子元数据无效");
                 return res;
@@ -105,6 +109,17 @@ public final class VsthouseSource implements SearchCore.Source {
             if (delivered == 0 && firstErr != null) throw new IOException("VSTHouse 种子文件读取失败", firstErr);
         }
         if (delivered == 0) throw new IOException("VSTHouse 种子文件未提供有效结果");
+    }
+
+    private byte[] fetchTorrentWithRetry(String url) throws IOException {
+        try { return fetcher.get(url); }
+        catch (IOException first) {
+            if (SearchCore.isCancellation(first)) throw new java.io.InterruptedIOException("已取消");
+            String message = String.valueOf(first.getMessage()).toLowerCase(java.util.Locale.ROOT);
+            if (!message.contains("unexpected end of stream") && !message.contains("premature end")
+                && !message.contains("connection reset")) throw first;
+            return fetcher.get(url);
+        }
     }
 
     private static SearchCore.Result buildTorrentResult(byte[] bytes, String title, String detailPage, String torrentUrl, long dateMs) {

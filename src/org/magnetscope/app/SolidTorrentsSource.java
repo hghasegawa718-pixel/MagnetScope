@@ -23,6 +23,14 @@ public final class SolidTorrentsSource implements SearchCore.Source {
     private static final String ORIGIN_TO = "https://solidtorrents.to";
     private static final String LABEL = "SolidTorrents";
     private static final Pattern BTIH = Pattern.compile("[a-fA-F0-9]{40}");
+    /** 0.1.943: the JSON API (/api/v1/search) is dead — every attempt ends in SSLError — but the
+     * HTML search page still answers 200 with ~199 kB and 20 rows. Each row links
+     * `/download/torrent/<40hex>?title=<slug>`, so both the BTIH and a usable title are in the
+     * markup. Before this fallback the source burned 17 pages x ~5 s of failures per round and
+     * contributed nothing (measured: pages=17, ms=90286, contribution=0). */
+    private static final Pattern HTML_ROW = Pattern.compile(
+        "/download/torrent/([a-fA-F0-9]{40})\\?title=([^\"&]+)");
+
     private static final String[] JINA_ENDPOINTS = {
         "https://r.jinaai.cn/", "https://r.jina.ai/"
     };
@@ -103,10 +111,48 @@ public final class SolidTorrentsSource implements SearchCore.Source {
             }
             if (body == null) throw proxyFailure != null ? proxyFailure : directFailure;
         }
+        if (body == null) {
+            // 0.1.943: HTML fallback before giving up. The JSON API is unreachable from every
+            // route above, but /search?q= renders the same rows server-side.
+            List<SearchCore.Result> htmlRows = tryHtml(query.trim(), encoded, page);
+            if (!htmlRows.isEmpty()) return htmlRows;
+        }
         if (body == null) throw directFailure != null ? directFailure : new IOException("SolidTorrents 不可达");
         Page response = parse(body, page, encoded);
         if (!response.hasNext) return response.rows;
         return response.rows;
+    }
+
+    /**
+     * HTML fallback: read the server-rendered search page and rebuild magnets from
+     * `/download/torrent/&lt;40hex&gt;?title=&lt;slug&gt;`. No detail page is needed — the BTIH is
+     * already in the row link, which is why this costs one request instead of twenty.
+     */
+    private List<SearchCore.Result> tryHtml(String query, String encoded, int page) {
+        String[] bases = {ORIGIN, ORIGIN_TO};
+        for (String base : bases) {
+            String url = base + "/search?q=" + encoded + "&page=" + page;
+            String html;
+            try {
+                html = new String(fetcher.get(url), StandardCharsets.UTF_8);
+            } catch (IOException failure) {
+                if (SearchCore.isCancellation(failure)) return new ArrayList<SearchCore.Result>();
+                continue;
+            }
+            java.util.regex.Matcher m = HTML_ROW.matcher(html);
+            LinkedHashMap<String, SearchCore.Result> rows = new LinkedHashMap<String, SearchCore.Result>();
+            while (m.find() && rows.size() < 40) {
+                String hash = m.group(1).toUpperCase(Locale.ROOT);
+                String title = m.group(2).replace("-", " ").replace("_", " ").trim();
+                if (title.isEmpty()) title = hash;
+                String magnet = "magnet:?xt=urn:btih:" + hash + "&dn=" + SearchCore.enc(title);
+                SearchCore.Result row = new SearchCore.Result(title, magnet, url, LABEL,
+                    "BTIH 来自 SolidTorrents 搜索页的下载直链 · HTML 回退路径");
+                rows.putIfAbsent(row.key, row);
+            }
+            if (!rows.isEmpty()) return new ArrayList<SearchCore.Result>(rows.values());
+        }
+        return new ArrayList<SearchCore.Result>();
     }
 
     /**

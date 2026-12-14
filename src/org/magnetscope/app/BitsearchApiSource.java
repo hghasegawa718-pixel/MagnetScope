@@ -49,11 +49,78 @@ public final class BitsearchApiSource implements SearchCore.Source {
         }
 
         String url = ORIGIN + "/api/v1/search?q=" + encoded + "&limit=20&page=" + page;
-        Page response = parse(new String(fetcher.get(url), StandardCharsets.UTF_8), page, encoded);
+        // 0.1.963: the JSON API endpoint now rejects the handset/bridge TLS handshake
+        // ("SSL_ERROR_SYSCALL: Connection closed abruptly") while the server-rendered search
+        // page still answers 200. Measured through CloakBrowser: /search?q=ubuntu returns
+        // 198,825 B containing 40 complete <a href="magnet:?xt=urn:btih:..."> links.
+        // Try HTML first when the API fails, and page through it with &page=N.
+        byte[] raw;
+        try {
+            raw = fetcher.get(url);
+        } catch (IOException apiFailure) {
+            List<SearchCore.Result> fallback = parseHtml(fetcher.get(
+                ORIGIN + "/search?q=" + encoded + (page > 1 ? "&page=" + page : "")));
+            if (fallback.isEmpty()) throw apiFailure;
+            synchronized (this) { current.lastPage = page; }
+            return fallback;
+        }
+        // 0.1.963: the API endpoint now answers 200 with HTML instead of failing outright, so
+        // parse() throws org.json.JSONException ("Value <html>... cannot be JSONObject"), which
+        // is a RuntimeException and slips past an IOException-only catch. Catch both and fall
+        // back to the server-rendered page.
+        Page response;
+        try {
+            response = parse(new String(raw, StandardCharsets.UTF_8), page, encoded);
+        } catch (IOException contractChanged) {
+            List<SearchCore.Result> fallback = parseHtml(fetcher.get(
+                ORIGIN + "/search?q=" + encoded + (page > 1 ? "&page=" + page : "")));
+            if (fallback.isEmpty()) throw contractChanged;
+            synchronized (this) { current.lastPage = page; }
+            return fallback;
+        } catch (RuntimeException contractChanged) {
+            // android.jar declares JSONException extends Exception while the plain-JVM test
+            // jar declares it extends RuntimeException, so the two cannot share one multi-catch
+            // clause. Catch RuntimeException here and convert.
+            List<SearchCore.Result> fallback = parseHtml(fetcher.get(
+                ORIGIN + "/search?q=" + encoded + (page > 1 ? "&page=" + page : "")));
+            if (fallback.isEmpty()) {
+                throw new IOException("Bitsearch API 返回非 JSON 且搜索页无内联磁链", contractChanged);
+            }
+            synchronized (this) { current.lastPage = page; }
+            return fallback;
+        }
         if (!response.hasNext) {
             synchronized (this) { current.lastPage = Math.min(page, current.lastPage); }
         }
         return response.rows;
+    }
+
+    /** Extract the ready-made magnet links the search page renders inline. */
+    private static List<SearchCore.Result> parseHtml(byte[] raw) {
+        String html = new String(raw, StandardCharsets.UTF_8);
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile(
+            "href=\"(magnet:\\?xt=urn:btih:([a-fA-F0-9]{40})[^\"]*)\"").matcher(html);
+        LinkedHashMap<String, SearchCore.Result> rows = new LinkedHashMap<String, SearchCore.Result>();
+        while (m.find()) {
+            String hash = m.group(2).toLowerCase(Locale.ROOT);
+            if (rows.containsKey(hash)) continue;
+            String magnet = m.group(1).replace("&amp;", "&");
+            String title = hash;
+            int dn = magnet.indexOf("&dn=");
+            if (dn > 0) {
+                String tail = magnet.substring(dn + 4);
+                int amp = tail.indexOf('&');
+                String rawTitle = amp > 0 ? tail.substring(0, amp) : tail;
+                try { title = SearchCore.decode(rawTitle); } catch (IllegalArgumentException ignored) { }
+            }
+            try {
+                SearchCore.Result row = new SearchCore.Result(title, magnet,
+                    ORIGIN + "/torrent/" + hash, LABEL, "Bitsearch 搜索页内联磁链");
+                row.addFileName(title);
+                rows.put(hash, row);
+            } catch (IllegalArgumentException ignored) { }
+        }
+        return new ArrayList<SearchCore.Result>(rows.values());
     }
 
     private static Page parse(String body, int requestedPage, String query) throws IOException {

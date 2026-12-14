@@ -41,7 +41,11 @@ public final class BitlordSearchSource implements SearchCore.Source {
 
     @Override public String id() { return "bitlordsearch"; }
     @Override public String label() { return "BitlordSearch"; }
-    @Override public boolean enabledByDefault() { return false; }
+    // 0.1.993: 0.1.992 and earlier left this off and gated the Turnstile solve behind a
+    // pref that also defaulted to off, so the source could only ever report
+    // "需在搜索源设置中开启浏览器验证" — a failure the user had to fix by hand. The widget is
+    // solved inside the app (BitlordTurnstile), so there is nothing to opt into.
+    @Override public boolean enabledByDefault() { return true; }
 
     @Override public List<SearchCore.Result> search(String query, int page) throws IOException {
         SearchCore.requirePage(page);

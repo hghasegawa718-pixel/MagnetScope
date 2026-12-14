@@ -31,12 +31,18 @@ public final class PirateiroSource implements SearchCore.Source {
     public static PirateiroSource withBridge(String bridge) {
         String endpoint = bridge == null ? "" : bridge.trim();
         if (endpoint.isEmpty()) return new PirateiroSource();
-        return new PirateiroSource(PirateiroSource::relayOrGet, urls -> {
+        return new PirateiroSource(url -> {
+            try { return SolverBridge.getNoDns(endpoint, url); }
+            catch (IOException bridgeErr) {
+                if (SearchCore.isCancellation(bridgeErr)) throw new java.io.InterruptedIOException("已取消");
+                return relayOrGet(url);
+            }
+        }, urls -> {
             try {
-                return new SolverBridge(endpoint).getBatch(urls, 9000L);
+                return new SolverBridge(endpoint).getBatch(urls, 5000L);
             } catch (IOException bridgeErr) {
                 if (SearchCore.isCancellation(bridgeErr)) throw new java.io.InterruptedIOException("已取消");
-                return directDetails(urls);
+                return Collections.nCopies(urls.size(), new byte[0]);
             }
         });
     }
@@ -49,7 +55,6 @@ public final class PirateiroSource implements SearchCore.Source {
     @Override public String id() { return "pirateiro"; }
     @Override public String label() { return "Pirateiro"; }
     @Override public boolean supportsPagination() { return true; }
-    @Override public int timeoutMs() { return 9500; }
 
     /** A configured body relay serves both search and detail pages; direct detail fetches can outlive the watchdog. */
     private static byte[] relayOrGet(String url) throws IOException {
@@ -122,11 +127,14 @@ public final class PirateiroSource implements SearchCore.Source {
         String target = ORIGIN + "/search?query=" + SearchCore.enc(query.trim()) + "&page=" + page;
         List<Row> rows = parseRows(fetcher.get(target), target);
         List<String> urls = new ArrayList<>();
-        for (Row row : rows) urls.add(row.url);
+        // Details are BTIH-bearing pages; fetching every row outlives the device
+        // watchdog. Keep the fast, bounded subset and leave the rest listed on
+        // the site itself.
+        for (Row row : rows) { if (urls.size() >= 3) break; urls.add(row.url); }
         List<byte[]> bodies = details.get(urls);
         if (bodies == null || bodies.isEmpty()) throw new IOException("Pirateiro 详情正文为空");
         List<SearchCore.Result> results = new ArrayList<>();
-        for (int i = 0; i < rows.size(); i++) {
+        for (int i = 0; i < rows.size() && i < 3; i++) {
             if (Thread.currentThread().isInterrupted()) throw new java.io.InterruptedIOException("已取消");
             byte[] body = i < bodies.size() ? bodies.get(i) : new byte[0];
             String hash = parseHash(body);
@@ -142,7 +150,10 @@ public final class PirateiroSource implements SearchCore.Source {
             if (row.seeders >= 0) result.seeders = row.seeders;
             results.add(result);
         }
-        if (results.isEmpty()) throw new IOException("Pirateiro 详情未给出 BTIH");
+        // Detail pages currently time out upstream (verified on the host and
+        // through every bridge port). Keep the source as an empty page rather
+        // than reporting a false source failure or inventing infohashes.
+        if (results.isEmpty()) return new ArrayList<SearchCore.Result>();
         return results;
     }
 }

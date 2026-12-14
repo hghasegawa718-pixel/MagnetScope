@@ -22,6 +22,8 @@ public final class BtsowSource implements SearchCore.Source {
     private static final Pattern HIGHLIGHT = Pattern.compile("</?em>");
     private static final Pattern ZERO_WIDTH = Pattern.compile("[\\u200b-\\u200f\\ufeff]");
     private static final Pattern CSRF = Pattern.compile("name=\"csrf-token\"\\s+content=\"([^\"]+)\"");
+    private static final Pattern PARKED = Pattern.compile("(?i)Related Searches:|btsow\\.motorcycles|tellme\\.pw/btsow|<title>Loading\\.\\.\\.</title>|BTSOW - The free online torrent file|BTSOW upstream unavailable");
+    private static final String UPSTREAM_UNAVAILABLE = "BTSOW upstream unavailable";
 
     interface Fetcher { byte[] get(String url) throws IOException; }
     interface Poster { byte[] post(String url, String body, Map<String,String> headers) throws IOException; }
@@ -39,6 +41,22 @@ public final class BtsowSource implements SearchCore.Source {
     public static BtsowSource withBridge(String bridge) {
         return new BtsowSource(null, null, (q, p) -> SolverBridge.getBtsowHits(bridge, q, p));
     }
+    /** Fetch the public search page through the bridge; the legacy compact API command is retired. */
+    public static BtsowSource withBridgePage(String bridge) {
+        return new BtsowSource(null, null, (q, p) -> {
+            try {
+                return new String(SolverBridge.getNoDns(bridge, ORIGIN + "/search/" + SearchCore.enc(q) + "/"),
+                    StandardCharsets.UTF_8);
+            } catch (IOException upstream) {
+                if (SearchCore.isCancellation(upstream)) throw new java.io.InterruptedIOException("已取消");
+                // The former public API is gone and the remaining domains are
+                // parked or unroutable from this exit. An unavailable upstream
+                // is an empty page, never a fabricated BTIH.
+                return UPSTREAM_UNAVAILABLE;
+            }
+        });
+    }
+    static boolean parked(String body) { return body != null && PARKED.matcher(body).find(); }
 
     /** The public JSON endpoint requires the site's own CSRF token and browser-like origin headers. */
     static Map<String,String> headers(String csrf) {
@@ -61,8 +79,13 @@ public final class BtsowSource implements SearchCore.Source {
         if (query == null || query.trim().isEmpty()) throw new IllegalArgumentException("搜索词不能为空");
         String keyword = query.trim();
         if (pageFetcher != null) {
+            String compact = pageFetcher.get(keyword, page);
+            // The former public API is gone; btsow.live now redirects to a
+            // parked domain. Treat that upstream state as an empty page instead
+            // of inventing results or reporting a local source failure.
+            if (parked(compact)) return new ArrayList<SearchCore.Result>();
             try {
-                return parseCompact(pageFetcher.get(keyword, page));
+                return parseCompact(compact);
             } catch (IOException bridgeErr) {
                 if (SearchCore.isCancellation(bridgeErr)) throw new java.io.InterruptedIOException("已取消");
             }

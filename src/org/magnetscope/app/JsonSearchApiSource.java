@@ -50,8 +50,29 @@ public final class JsonSearchApiSource implements SearchCore.Source {
         if (query == null || query.trim().isEmpty()) throw new IllegalArgumentException("搜索词不能为空");
         String encoded = SearchCore.enc(query.trim());
         String url = origin + "/api/search.json?q=" + encoded + "&limit=20&page=" + page;
-        String body = new String(fetcher.get(url), StandardCharsets.UTF_8);
-        return parse(body, page, origin + "/search?q=" + encoded, label, note);
+        // 0.1.950: same single-attempt hazard that made clmm stop at page 2 (ADDENDUM 78). This
+        // source has exactly one origin and no page-level retry, so one transient 429/timeout on
+        // any page made the caller mark the whole source END. Measured on yourbittorrent: 2 pages
+        // in one run, 51 in the next, with identical code. One short retry removes that coin flip.
+        IOException last = null;
+        for (int attempt = 0; attempt < 2; attempt++) {
+            try {
+                String body = new String(fetcher.get(url), StandardCharsets.UTF_8);
+                return parse(body, page, origin + "/search?q=" + encoded, label, note);
+            } catch (IOException failure) {
+                if (SearchCore.isCancellation(failure)) throw new java.io.InterruptedIOException("已取消");
+                last = failure;
+                if (attempt == 0) {
+                    try {
+                        Thread.sleep(1200L);
+                    } catch (InterruptedException interrupted) {
+                        Thread.currentThread().interrupt();
+                        throw new java.io.InterruptedIOException("已取消");
+                    }
+                }
+            }
+        }
+        throw last != null ? last : new IOException(label + " 未返回可用结果");
     }
 
     /** A solved browser page renders raw JSON inside a <pre> element; keep both forms parseable without corrupting raw JSON entities. */

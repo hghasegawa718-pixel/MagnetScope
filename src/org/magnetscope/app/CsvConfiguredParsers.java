@@ -22,16 +22,18 @@ final class CsvConfiguredParsers {
     private static final Pattern ZSKY_LINK = Pattern.compile("(?i)/hash/([a-f0-9]{40})\\.html");
     private static final Pattern DATA_MAGNET_BTIH = Pattern.compile("(?i)xt=urn:btih:([a-f0-9]{40})");
     private static final Pattern TORRENTSTORE_HREF = Pattern.compile("(?i).*\\d{6,}\\.html");
+    private static final Pattern RINTOR_DETAIL_HREF = Pattern.compile("(?i)/\\d+-[^/]+\\.html(?:\\?.*)?$");
     private static final Pattern HASHDETAIL_HREF = Pattern.compile("(?i).*/(?:bt|information)/[a-f0-9]{40}");
     private static final Pattern HASHPATH_HREF = Pattern.compile("(?i)/(?:magnet/)?([a-f0-9]{40})(?:$|\\.html|\\?)");
     private static final Pattern FILE_PARAM_MAGNET = Pattern.compile("file=(magnet[^\"'&\\s]+)");
     private static final Pattern ENCODED_DATA_LINK = Pattern.compile("data-link=\"([A-Za-z0-9+/=_-]{40,})\"");
     private static final Pattern MAGNET_BTIH = Pattern.compile("(?i)magnet:\\?xt=urn:btih:([a-f0-9]{40})");
-    private static final Pattern MAGNET_XT = Pattern.compile("(?i)magnet:\\?xt=([a-f0-9]{40})");
+    private static final Pattern MAGNET_XT = Pattern.compile("(?i)magnet:\\?xt=(?:urn:)?([a-f0-9]{40})");
+    private static final Pattern LEGACY_URN_MAGNET = Pattern.compile("(?i)magnet:\\?xt=urn:([a-f0-9]{40})");
     private static final Pattern BARE_HASH = Pattern.compile("(?i)(?:hash:\\s*|xt=urn:btih:)([a-f0-9]{40})");
     private static final Pattern INFO_HASH_TD = Pattern.compile("(?i)Info\\s*Hash:\\s*</td>\\s*<td>\\s*([a-f0-9]{40})");
     private static final java.util.Set<String> DIRECT_ADAPTERS = new java.util.HashSet<>(java.util.Arrays.asList(
-        "magnet", "html", "zsky", "hashpath", "dmhy", "json", "jsonmagnet"
+        "magnet", "html", "zsky", "hashpath", "dmhy", "json", "jsonmagnet", "btsearch"
     ));
     private static final java.util.Set<String> DETAIL_KINDS = new java.util.HashSet<>(java.util.Arrays.asList(
         "sharkibox", "xxxclub", "ultradox", "selezen", "rintor", "magnetq", "torrenttop",
@@ -52,6 +54,48 @@ final class CsvConfiguredParsers {
 
     static List<SearchCore.Result> magnet(String body, String url, String label) throws IOException {
         return SearchCore.parseMagnetPage(body, url, label, false);
+    }
+
+    /**
+     * btsearch.top streams one JSON record per SSE line, e.g.
+     * {@code data: {"source":"…","engine_id":"piratebay","name":"Dune Part Two (2024) …","size":2968337547,
+     * "seeds":1751,"leech":548,"epoch":"1712378383","download_url":"magnet:?xt=urn:btih:…"}}.
+     *
+     * <p>The generic {@link SearchCore#parseMagnetPage} cannot read this: it walks {@code a[href]} anchors,
+     * and there are none — the magnet lives in a JSON field. That mismatch is why the source reported
+     * "未取得可识别磁链" in R265 while the same URL measured 200 / 71,879 B / 100 magnets at the bridge.
+     */
+    static List<SearchCore.Result> btsearch(String body, String url, String label) throws IOException {
+        LinkedHashMap<String, SearchCore.Result> out = new LinkedHashMap<>();
+        for (String line : body.split("\n")) {
+            String s = line.trim();
+            if (!s.startsWith("data:")) continue;
+            String json = s.substring(5).trim();
+            if (!json.startsWith("{")) continue;
+            try {
+                org.json.JSONObject row = new org.json.JSONObject(json);
+                String magnet = row.optString("download_url", "");
+                if (magnet.length() < 12 || !magnet.regionMatches(true, 0, "magnet:?", 0, 8)) continue;
+                String name = row.optString("name", "").trim();
+                if (name.isEmpty()) name = magnet;
+                SearchCore.Result result = new SearchCore.Result(name, magnet, url, label,
+                    "btsearch SSE 记录 · 做种数由站点报告");
+                long size = row.optLong("size", -1L);
+                if (size > 0L) result.sizeBytes = size;
+                int seeds = row.optInt("seeds", -1);
+                if (seeds >= 0) result.seeders = seeds;
+                long epoch = row.optLong("epoch", -1L);
+                if (epoch > 0L) result.dateMs = epoch * 1000L;
+                out.putIfAbsent(result.key, result);
+            } catch (Exception ignored) {
+                // a partial line, the trailing "event: success" block, or a malformed record:
+                // android.jar declares JSONException extends Exception while json-20240303.jar
+                // declares it extends RuntimeException, so catching Exception covers both without
+                // the unreachable-catch error a multi-catch would raise.
+            }
+        }
+        if (out.isEmpty()) throw new IOException("btsearch 未返回可用记录");
+        return new ArrayList<>(out.values());
     }
 
     /** zSky-family boards: /hash/<btih>.html links; the card heading is the release title. */
@@ -393,6 +437,16 @@ final class CsvConfiguredParsers {
                 if (title.isEmpty()) continue;
                 out.add(new Ref(abs(baseUrl, a.attr("href")), title));
             }
+            if (out.isEmpty()) {
+                for (Element a : doc.select("a[href]")) {
+                    String href = a.attr("href");
+                    if (!RINTOR_DETAIL_HREF.matcher(href).find()) continue;
+                    String title = a.text().trim();
+                    if (title.isEmpty() && a.hasAttr("title")) title = a.attr("title").trim();
+                    if (title.length() < 4) continue;
+                    out.add(new Ref(abs(baseUrl, href), title.split("\\n", 2)[0].trim()));
+                }
+            }
         } else if ("magnetq".equals(kind)) {
             for (Element card : doc.select("article.result")) {
                 Element a = card.selectFirst("a[href^=/download/]");
@@ -442,8 +496,14 @@ final class CsvConfiguredParsers {
                 out.add(new Ref(abs(baseUrl, href), title.split("\\n", 2)[0].trim()));
             }
         } else if ("pornotorrent".equals(kind)) {
-            for (Element a : doc.select("h3 a[href]")) {
+            // 0.1.1013: the site's result grid is <article class="cp-card"><a class="cp-card__link"
+            // href="…"> — the old `h3 a[href]` selector matched nothing, so the source parsed zero
+            // detail links and therefore reported zero magnets even once the page was rendered
+            // properly. Keep the h3 form as a fallback for the older markup.
+            for (Element a : doc.select("a.cp-card__link[href], h3 a[href]")) {
                 String title = a.text().trim();
+                if (title.isEmpty() && a.hasAttr("aria-label")) title = a.attr("aria-label").trim();
+                if (title.isEmpty() && a.hasAttr("title")) title = a.attr("title").trim();
                 if (title.length() < 4) continue;
                 out.add(new Ref(abs(baseUrl, a.attr("href")), title));
             }
@@ -529,13 +589,27 @@ final class CsvConfiguredParsers {
         LinkedHashMap<String, Ref> dedup = new LinkedHashMap<>();
         for (Ref ref : out) {
             if (ref == null || !SearchCore.canFetchUrl(ref.url)) continue;
-            if (enforceSameDomain && !sameRegistrableDomain(baseUrl, ref.url)) continue;
+            if (enforceSameDomain && !sameRegistrableDomain(baseUrl, ref.url)
+                    && !("torrenttip".equals(kind) && sameMirrorBrand(baseUrl, ref.url))) continue;
             Ref prev = dedup.get(ref.url);
             if (prev == null || (prev.title.isEmpty() && !ref.title.isEmpty())) {
                 dedup.put(ref.url, ref);
             }
         }
         return new ArrayList<>(dedup.values());
+    }
+
+    /** Numeric mirrors such as torrentbam258.top -> torrentbam259.top keep the same brand. */
+    static boolean sameMirrorBrand(String baseUrl, String candidateUrl) {
+        if (baseUrl == null || candidateUrl == null) return false;
+        try {
+            String a = new java.net.URL(baseUrl).getHost().toLowerCase(Locale.ROOT);
+            String b = new java.net.URL(candidateUrl).getHost().toLowerCase(Locale.ROOT);
+            if (a.isEmpty() || b.isEmpty() || SearchCore.isBlockedHost(b)) return false;
+            return a.replaceAll("[0-9]+", "").equals(b.replaceAll("[0-9]+", ""));
+        } catch (Exception e) {
+            return false;
+        }
     }
 
     static boolean sameRegistrableDomain(String baseUrl, String candidateUrl) {
@@ -567,6 +641,42 @@ final class CsvConfiguredParsers {
             sb.append(labels[i]);
         }
         return sb.toString();
+    }
+
+    /** Some torrent engines emit urn:<hash> and forget the btih URN type; repair only that exact form. */
+    private static String repairLegacyUrnMagnet(String raw) {
+        if (raw == null) return raw;
+        Matcher m = LEGACY_URN_MAGNET.matcher(raw);
+        if (!m.find()) return raw;
+        return new StringBuilder(raw.length() + 5)
+            .append(raw, 0, m.start())
+            .append("magnet:?xt=urn:btih:")
+            .append(m.group(1).toLowerCase(Locale.ROOT))
+            .append(raw, m.end(), raw.length()).toString();
+    }
+
+    private static boolean isPublisherTorrentLink(String href) {
+        return href != null && href.regionMatches(true, 0, "https://dc.filesbest.xyz/download/", 0, 34);
+    }
+
+    /** Attach a publisher .torrent link only when its page-to-result pairing is unambiguous. */
+    private static void attachPublisherTorrentLinks(List<SearchCore.Result> rows, Document doc, String pageUrl) {
+        if (rows == null || rows.isEmpty() || doc == null) return;
+        Element scope = doc.selectFirst("main, article, #content, .content, .entry-content, .torrent-detail, .post, .download, .movie-info");
+        if (scope == null) scope = doc;
+        List<String> links = new ArrayList<>();
+        for (Element a : scope.select("a[href]")) {
+            String href = a.attr("href").trim();
+            if (!isPublisherTorrentLink(href)) continue;
+            String full = abs(pageUrl, href);
+            if (!links.contains(full)) links.add(full);
+        }
+        if (links.isEmpty()) return;
+        if (rows.size() == 1) {
+            rows.get(0).torrentUrl = links.get(0);
+        } else if (rows.size() == links.size()) {
+            for (int i = 0; i < rows.size(); i++) rows.get(i).torrentUrl = links.get(i);
+        }
     }
 
     private static String abs(String base, String href) {
@@ -661,18 +771,24 @@ final class CsvConfiguredParsers {
                 String hash = bare.group(1).toLowerCase(Locale.ROOT);
                 if (isAllSameHex(hash)) throw new IOException("详情页全零哈希无效");
                 String title = baseTitle.isEmpty() ? hash : baseTitle;
-                return java.util.Collections.singletonList(new SearchCore.Result(
+                List<SearchCore.Result> bareRows = java.util.Collections.singletonList(new SearchCore.Result(
                     title, "magnet:?xt=urn:btih:" + hash + "&dn=" + SearchCore.enc(title),
                     url, label, "详情页散列规范化的磁链 · 未测做种状态"));
+                attachPublisherTorrentLinks(bareRows, doc, url);
+                return bareRows;
             }
             String hash = m.group(1).toLowerCase(Locale.ROOT);
             if (isAllSameHex(hash)) throw new IOException("详情页全零哈希无效");
             String title = baseTitle.isEmpty() ? hash : baseTitle;
-            return java.util.Collections.singletonList(new SearchCore.Result(
+            List<SearchCore.Result> urnRows = java.util.Collections.singletonList(new SearchCore.Result(
                 title, "magnet:?xt=urn:btih:" + hash + "&dn=" + SearchCore.enc(title),
                 url, label, "详情页磁链 · 未测做种状态"));
+            attachPublisherTorrentLinks(urnRows, doc, url);
+            return urnRows;
         }
-        return new ArrayList<>(unique.values());
+        List<SearchCore.Result> collected = new ArrayList<>(unique.values());
+        attachPublisherTorrentLinks(collected, doc, url);
+        return collected;
     }
 
     private static void collectDetailAnchors(Element scope, String url, String baseTitle, String label,
@@ -699,7 +815,7 @@ final class CsvConfiguredParsers {
     private static void addDetailCandidate(LinkedHashMap<String, SearchCore.Result> unique, String rawMagnet,
                                            String fallbackTitle, String url, String label) {
         try {
-            String norm = SearchCore.normalizeMagnet(rawMagnet);
+            String norm = SearchCore.normalizeMagnet(repairLegacyUrnMagnet(rawMagnet));
             String title = fallbackTitle == null ? "" : fallbackTitle.trim();
             if (title.isEmpty()) {
                 String hash = MagnetToolkit.extractInfoHash(norm);
@@ -725,6 +841,7 @@ final class CsvConfiguredParsers {
             }
             return new ArrayList<SearchCore.Result>(hp.values());
         }
+        if ("btsearch".equals(kind)) return btsearch(body, url, label);
         if ("dmhy".equals(kind)) return dataMagnet(body, url, label);
         if ("json".equals(kind)) return json(body, url, label);
         if ("jsonmagnet".equals(kind)) return jsonMagnet(body, url, label);

@@ -46,6 +46,19 @@ public final class SearchScheduling {
         m.put("csv_c0164", "yts");
         m.put("csv_c0170", "yts");
         m.put("csv_c0171", "yts");
+        // ThatCdn family: mirrors of the same Cloudflare-protected catalogue.
+        // Solving all of them concurrently exhausts the shared browser session.
+        m.put("xiongmaogb", "xiongmaozz");
+        m.put("xiongmaoun", "xiongmaozz");
+        m.put("xiongmaoso_top", "xiongmaozz");
+        m.put("lemonsoso", "lemon");
+        m.put("lemonuo", "lemon");
+        m.put("wuqiandb", "wuqian");
+        m.put("laowangbt", "laowangso");
+        m.put("laowangso_top", "laowangso");
+        m.put("laowangun", "laowangso");
+        m.put("skrbtcc", "skrbt");
+        m.put("skrbtun", "skrbt");
         // ThePirateBay CSV & sweep clones
         m.put("tpb10", "piratebay");
         m.put("csv_c0048", "piratebay");
@@ -84,7 +97,10 @@ public final class SearchScheduling {
         m.put("csv_c9901", "limetorrents");
         m.put("csv_c0103", "torrentzota");
         // TorrentKitty CSV mirror family (single CSV primary csv_c0095, no multi-hop chains)
-        m.put("csv_c0019", "csv_c0095");
+        // 0.1.1010: csv_c0019 was aliased to csv_c0095 back when it was a catalogue-only
+        // duplicate. It is now clgclg.com (磁力狗) with its own live contract
+        // (/search?q= -> 20 /hash/ links), so the alias is removed or the source never registers.
+
         m.put("csv_c0021", "csv_c0095");
         m.put("csv_c0022", "csv_c0095");
         m.put("csv_c0034", "csv_c0095");
@@ -133,6 +149,7 @@ public final class SearchScheduling {
         m.put("m888net", "m888");
         m.put("openbtao", "openbt");
         m.put("magnetdog_relay", "magnetdog_clg38");
+        m.put("magnetdog_clg34", "magnetdog_clg38");
         m.put("zeromagnet", "zeromagnetv2");
         m.put("zeromagnet_9mag", "zeromagnetv2");
         m.put("mnplay", "magnetsearch");

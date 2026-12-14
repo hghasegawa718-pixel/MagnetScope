@@ -7,6 +7,8 @@ import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
@@ -36,6 +38,13 @@ public final class CsvSiteRegistry {
         /** True only when template is a valid HTTP(S) URL permitted by SearchCore and adapter is handled by CsvConfiguredParsers. */
         public boolean runnable() {
             if (!ready()) return false;
+            // Retired xiongmao mirrors now only serve a "latest address" landing
+            // page or a safety-centre redirect. The live domains are registered
+            // directly as ThatCdnMirrorSource sources, so keep these catalogue
+            // rows visible but out of the search fan-out.
+            if ("xiongmaoox.top".equals(domain) || "xiongmaozz.top".equals(domain)
+                    || "xiongmaogb.top".equals(domain) || "yu88psf7.1111075.xyz".equals(domain)
+                    || "mu19zyru.1024209.xyz".equals(domain)) return false;
             String tpl = template.trim();
             if (!tpl.startsWith("https://") && !tpl.startsWith("http://")) return false;
             if (adapter.startsWith("postdetail:") && (postBody == null || postBody.trim().isEmpty())) return false;
@@ -85,6 +94,39 @@ public final class CsvSiteRegistry {
         return expanded;
     }
 
+    /**
+     * Strip oversized <script> blocks (>16 KiB) on >120 KiB HTML pages (e.g. sharkibox/workino/worldivx
+     * 640 KiB obfuscated script payloads) before Jsoup parsing on low-core devices, preserving any
+     * script that actually carries magnet:? or info_hash data.
+     */
+    static String stripOversizedScripts(String html) {
+        if (html == null || html.length() < 120_000) return html;
+        String lower = html.toLowerCase(Locale.ROOT);
+        int cursor = 0;
+        StringBuilder out = null;
+        while (cursor < html.length()) {
+            int start = lower.indexOf("<script", cursor);
+            if (start < 0) break;
+            int end = lower.indexOf("</script>", start + 7);
+            if (end < 0) break;
+            int afterEnd = end + 9;
+            if (afterEnd - start > 16_384) {
+                String segLower = lower.substring(start, afterEnd);
+                if (!segLower.contains("magnet:?") && !segLower.contains("info_hash") && !segLower.contains("urn:btih:")) {
+                    if (out == null) out = new StringBuilder(Math.min(html.length(), 131_072));
+                    out.append(html, cursor, start);
+                    cursor = afterEnd;
+                    continue;
+                }
+            }
+            if (out != null) out.append(html, cursor, afterEnd);
+            cursor = afterEnd;
+        }
+        if (out == null) return html;
+        if (cursor < html.length()) out.append(html, cursor, html.length());
+        return out.toString();
+    }
+
     private static boolean isChallengeOrBrokenBody(String body) {
         if (body == null || body.length() < 200) return true;
         String lower = body.toLowerCase(Locale.ROOT);
@@ -121,13 +163,38 @@ public final class CsvSiteRegistry {
     /** Present in the sources list without making unverified domains participate in search. */
     public static final class RegisteredSource implements SearchCore.Source {
         private final Entry entry;
-        public RegisteredSource(Entry entry) { this.entry = entry; }
+        public interface Fetcher { byte[] get(String url) throws IOException; }
+        private final Fetcher fetcher;
+        public interface Poster { byte[] post(String url, String body) throws IOException; }
+        private final Poster poster;
+        public RegisteredSource(Entry entry) { this(entry, null, null); }
+        public RegisteredSource(Entry entry, Fetcher fetcher) { this(entry, fetcher, null); }
+        public RegisteredSource(Entry entry, Fetcher fetcher, Poster poster) {
+            this.entry = entry;
+            this.fetcher = fetcher;
+            this.poster = poster;
+        }
+        private byte[] fetch(String url) throws IOException {
+            if (fetcher != null) return fetcher.get(url);
+            try {
+                return SearchCore.get(url);
+            } catch (java.net.SocketTimeoutException firstTimeout) {
+                if (SearchCore.isCancellation(firstTimeout) || url == null || !url.startsWith("http://")) throw firstTimeout;
+                return SearchCore.get(url);
+            }
+        }
         public Entry entry() { return entry; }
         @Override public String id() { return "csv_" + entry.id.toLowerCase(Locale.ROOT); }
         @Override public String label() { return "[CSV] " + entry.label() + (entry.runnable() ? "" : " · 目录项"); }
         @Override public boolean enabledByDefault() { return entry.defaultOn && entry.runnable(); }
         @Override public boolean isRunnable() { return entry.runnable(); }
         @Override public boolean supportsPagination() {
+            // 0.1.961: these two WordPress sites answer 200 for ?s=<q>&paged=1 but 404 for
+            // paged=2 (verified directly, both hosts, both /page/2/ and &paged=2 forms). Their
+            // detail pages still carry magnets, so the source itself works — advertising
+            // pagination just turned the non-existent page 2 into a quiet-limit failure.
+            String dom = entry.domain == null ? "" : entry.domain.toLowerCase(Locale.ROOT);
+            if (dom.contains("looptorrent.net") || dom.contains("vsttorrentz.net")) return false;
             return entry.template.contains("{page}")
                 || entry.template.contains("{page0}")
                 || entry.template.contains("{offset30}")
@@ -146,7 +213,8 @@ public final class CsvSiteRegistry {
             String body;
             if (entry.adapter.startsWith("postdetail:")) {
                 String form = expandPlaceholders(entry.postBody, qTrim, b64Val, page, false);
-                body = SearchCore.decodeHtml(SearchCore.post(url, form));
+                body = stripOversizedScripts(poster != null ? SearchCore.decodeHtml(poster.post(url, form))
+                    : SearchCore.decodeHtml(SearchCore.post(url, form)));
             } else if (entry.adapter.startsWith("jsonmagnet")) {
                 java.util.Map<String, String> headers = new java.util.LinkedHashMap<String, String>();
                 headers.put("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36");
@@ -154,22 +222,43 @@ public final class CsvSiteRegistry {
                 if (apiPos > 0) headers.put("Referer", entry.template.substring(0, apiPos) + "/search?q=" + SearchCore.enc(qTrim));
                 body = new String(SearchCore.getWithHeaders(url, headers), StandardCharsets.UTF_8);
             } else if ("json".equals(entry.adapter)) {
-                body = new String(SearchCore.get(url), StandardCharsets.UTF_8);
-            } else body = SearchCore.decodeHtml(SearchCore.get(url));
+                body = new String(fetch(url), StandardCharsets.UTF_8);
+            } else body = stripOversizedScripts(SearchCore.decodeHtml(fetch(url)));
             List<SearchCore.Result> rows;
             if (entry.adapter.startsWith("detail:") || entry.adapter.startsWith("postdetail:")) {
                 String detailKind = entry.adapter.startsWith("postdetail:") ? entry.adapter.substring(11) : entry.adapter.substring(7);
                 List<CsvConfiguredParsers.Ref> refs = CsvConfiguredParsers.detailLinks(detailKind, body, url);
                 if (refs.isEmpty()) {
-                    if (!isChallengeOrBrokenBody(body)) return Collections.emptyList();
+                    if (!isChallengeOrBrokenBody(body)) {
+                        // 0.1.1019: this used to return silently, which made "source produced nothing"
+                        // indistinguishable from "the fetch never reached a usable page". sharkibox.ws
+                        // went through this branch for two releases: the in-app WebView solved its
+                        // Cloudflare check (no exception, quiet=0) yet nothing was parsed, and there was
+                        // no way to see what the page actually contained. Log the head so one round is
+                        // enough to read the site's real search path.
+                        try {
+                            String head = body.length() > 200 ? body.substring(0, 200) : body;
+                            android.util.Log.d("MagnetScopeTiming", "csv-empty-refs id=" + entry.id
+                                + " kind=" + detailKind + " bytes=" + body.length() + " url=" + url
+                                + " head=" + head.replace('\n', ' ').replace('\r', ' '));
+                        } catch (Throwable ignored) { }
+                        return Collections.emptyList();
+                    }
+                    StringBuilder hrefSample = new StringBuilder();
+                    Matcher hm = Pattern.compile("(?is)<a[^>]+href=[\"']([^\"']+)[\"']").matcher(body);
+                    for (int n = 0; hm.find() && n < 12; n++) {
+                        if (hrefSample.length() > 0) hrefSample.append('|');
+                        hrefSample.append(hm.group(1));
+                    }
                     throw new IOException("搜索页无详情链接；url=" + url
-                        + "；bodyBytes=" + body.length() + "；样例=" + body.substring(0, Math.min(160, body.length())));
+                        + "；bodyBytes=" + body.length() + "；href=" + hrefSample
+                        + "；样例=" + body.substring(0, Math.min(160, body.length())));
                 }
                 int count = Math.min(refs.size(), entry.detailLimit);
                 List<ParallelFetch.Attempt<List<SearchCore.Result>>> got = ParallelFetch.map(count, entry.detailWorkers, i -> {
                     CsvConfiguredParsers.Ref ref = refs.get(i);
                     if (!SearchCore.canFetchUrl(ref.url)) throw new IOException("详情地址无效或受限");
-                    String detail = SearchCore.decodeHtml(SearchCore.get(ref.url));
+                    String detail = stripOversizedScripts(SearchCore.decodeHtml(fetch(ref.url)));
                     List<SearchCore.Result> items = CsvConfiguredParsers.detailMagnets(detail, ref.url, ref.title, entry.label());
                     for (SearchCore.Result item : items) {
                         item.note = entry.status + " · " + item.note;
@@ -192,7 +281,34 @@ public final class CsvSiteRegistry {
                 }
                 rows = new ArrayList<>(unique.values());
             } else {
-                rows = CsvConfiguredParsers.parse(entry.adapter, body, url, entry.label());
+                // 0.1.983: one bad fetch used to end this source for the whole sweep. These pages
+                // come over a shared bridge, so a transient 200-with-wrong-body (challenge shell,
+                // half-rendered page, another target's cached 404) parses to zero rows and the
+                // source reported "未取得可识别磁链" — while the same URL answered normally when
+                // probed minutes later (torrentkitty.best 200/111,837 B/20 hex40,
+                // animes.garden 200/155,656 B, Plugintorrent 200/254,047 B; ADDENDUM 140).
+                // Refetch once before giving up on the page.
+                IOException parseFailure = null;
+                rows = null;
+                for (int attempt = 0; attempt < 2; attempt++) {
+                    try {
+                        if (attempt > 0) body = stripOversizedScripts(SearchCore.decodeHtml(fetch(url)));
+                        rows = CsvConfiguredParsers.parse(entry.adapter, body, url, entry.label());
+                        parseFailure = null;
+                        break;
+                    } catch (IOException failure) {
+                        if (SearchCore.isCancellation(failure)) throw failure;
+                        parseFailure = failure;
+                        if (attempt + 1 < 2) {
+                            try { Thread.sleep(450L); }
+                            catch (InterruptedException interrupted) {
+                                Thread.currentThread().interrupt();
+                                throw new java.io.InterruptedIOException("已取消");
+                            }
+                        }
+                    }
+                }
+                if (rows == null) throw parseFailure != null ? parseFailure : new IOException("CSV 源未返回结果");
                 for (SearchCore.Result row : rows) row.note = entry.status + " · " + row.note;
             }
             return rows;

@@ -28,10 +28,33 @@ public final class PublicDomainTorrentsSource implements SearchCore.Source {
     interface Fetcher { byte[] get(String url) throws IOException; }
 
     private final Fetcher fetcher;
+    private final Fetcher binaryFetcher;
 
-    public PublicDomainTorrentsSource() { this(SearchCore::get); }
+    public PublicDomainTorrentsSource() { this(SearchCore::get, SearchCore::get); }
 
-    PublicDomainTorrentsSource(Fetcher fetcher) { this.fetcher = fetcher; }
+    PublicDomainTorrentsSource(Fetcher fetcher) { this(fetcher, fetcher); }
+
+    PublicDomainTorrentsSource(Fetcher fetcher, Fetcher binaryFetcher) {
+        this.fetcher = fetcher;
+        this.binaryFetcher = binaryFetcher != null ? binaryFetcher : fetcher;
+    }
+
+    public static PublicDomainTorrentsSource withBinaryBridge(Fetcher htmlFetcher, final String bridge) {
+        return new PublicDomainTorrentsSource(htmlFetcher, url -> {
+            try {
+                byte[] direct = SearchCore.get(url);
+                if (direct != null && direct.length > 0 && direct[0] == 'd') return direct;
+            } catch (IOException directErr) {
+                if (SearchCore.isCancellation(directErr)) throw new java.io.InterruptedIOException("已取消");
+                if (bridge == null || bridge.trim().isEmpty()) throw directErr;
+            }
+            if (bridge != null && !bridge.trim().isEmpty()) {
+                List<byte[]> batch = SolverBridge.getBytesBatch(bridge, java.util.Arrays.asList(url));
+                if (!batch.isEmpty() && batch.get(0) != null && batch.get(0).length > 0) return batch.get(0);
+            }
+            throw new IOException("Public Domain Torrents 种子二进制拉取失败");
+        });
+    }
 
     @Override public String id() { return "publicdomaintorrents"; }
 
@@ -64,7 +87,7 @@ public final class PublicDomainTorrentsSource implements SearchCore.Source {
             String detail = pages.get(i);
             try {
                 String torrent = torrentUrl(html(detail));
-                SearchCore.Result result = SearchCore.torrent(fetcher.get(torrent), LABEL);
+                SearchCore.Result result = SearchCore.torrent(binaryFetcher.get(torrent), LABEL);
                 result.torrentUrl = torrent;
                 result.title = matches.get(detail);
                 result.page = detail;

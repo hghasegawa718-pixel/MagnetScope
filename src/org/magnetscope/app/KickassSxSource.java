@@ -37,23 +37,35 @@ public final class KickassSxSource implements SearchCore.Source {
             if (title.isEmpty()) title = LABEL;
             links.putIfAbsent(href, title);
         }
-        List<SearchCore.Result> rows = new ArrayList<>();
-        int used = 0;
+        final List<java.util.Map.Entry<String, String>> entries = new ArrayList<>();
         for (java.util.Map.Entry<String, String> e : links.entrySet()) {
-            if (used >= 10) break;
-            used++;
-            if (Thread.currentThread().isInterrupted()) throw new java.io.InterruptedIOException("已取消");
-            String detailUrl = ORIGIN + e.getKey();
-            String detail = new String(fetcher.get(detailUrl), StandardCharsets.UTF_8);
-            Matcher m = PAT_HOISTED_2.matcher(detail);
-            if (!m.find()) continue;
-            String magnet = m.group().replace("&amp;", "&");
-            SearchCore.Result r;
-            try { r = new SearchCore.Result(e.getValue(), magnet, detailUrl, LABEL,
-                    "BTIH 来自 kickass.sx 详情页 · 未测做种状态"); }
-            catch (RuntimeException bad) { continue; }
-            rows.add(r);
+            if (entries.size() >= 10) break;
+            entries.add(e);
         }
-        return rows;
+        List<ParallelFetch.Attempt<SearchCore.Result>> attempts = ParallelFetch.map(entries.size(), 6,
+            new ParallelFetch.Work<SearchCore.Result>() {
+                @Override public SearchCore.Result run(int index) throws IOException {
+                    if (Thread.currentThread().isInterrupted()) throw new java.io.InterruptedIOException("已取消");
+                    java.util.Map.Entry<String, String> e = entries.get(index);
+                    String detailUrl = ORIGIN + e.getKey();
+                    String detail = new String(fetcher.get(detailUrl), StandardCharsets.UTF_8);
+                    Matcher m = PAT_HOISTED_2.matcher(detail);
+                    if (!m.find()) return null;
+                    String magnet = m.group().replace("&amp;", "&");
+                    try {
+                        return new SearchCore.Result(e.getValue(), magnet, detailUrl, LABEL,
+                            "BTIH 来自 kickass.sx 详情页 · 未测做种状态");
+                    } catch (RuntimeException bad) {
+                        return null;
+                    }
+                }
+            });
+        LinkedHashMap<String, SearchCore.Result> rows = new LinkedHashMap<>();
+        for (ParallelFetch.Attempt<SearchCore.Result> attempt : attempts) {
+            if (attempt == null || attempt.value == null) continue;
+            SearchCore.Result prev = rows.putIfAbsent(attempt.value.key, attempt.value);
+            if (prev != null) prev.merge(attempt.value);
+        }
+        return new ArrayList<>(rows.values());
     }
 }

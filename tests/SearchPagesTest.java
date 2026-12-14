@@ -64,7 +64,9 @@ public final class SearchPagesTest {
                 "a blank bridge address uses the 12-second direct budget");
         check(SearchCore.SOURCE_DISPLAY_BUDGET_MS==12000,
                 "the per-source direct display budget is 12 seconds");
-        check(SearchCore.watchdogBudgetMs("http://127.0.0.1:8194", true, 60000, "magnetdog_clg38")==40000,
-                "slow bridge sources receive the bounded 40-second cold-solve budget when bridge is configured");
+        check(SearchCore.watchdogBudgetMs("http://127.0.0.1:8194", true, 60000, "magnetdog_clg38")==65000,
+                "slow bridge sources receive the widened 65-second cold-solve budget when bridge is configured");
+        check(SearchCore.watchdogBudgetMs("http://127.0.0.1:8194", true, 60000, "1337x")==65000,
+                "ordinary bridge sources keep the bounded 40-second cold-solve budget");
     }
 }

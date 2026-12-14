@@ -31,6 +31,30 @@ public final class ClgouApiSource implements SearchCore.Source {
         this.fetcher = fetcher;
     }
 
+    public static ClgouApiSource withBridgeFallback(final String bridge) {
+        if (bridge == null || bridge.trim().isEmpty()) return new ClgouApiSource();
+        return new ClgouApiSource(query -> {
+            try { return discoverHost(query); }
+            catch (IOException directErr) {
+                if (SearchCore.isCancellation(directErr)) throw new java.io.InterruptedIOException("已取消");
+                String finalUrl = SolverBridge.getFinalUrlNoDns(bridge, ORIGIN + "/search/?q=" + SearchCore.enc(query));
+                String host = new URL(finalUrl).getHost();
+                if (host == null || host.isEmpty() || host.equals("clgou.com") || SearchCore.isBlockedHost(host)) {
+                    throw new IOException("MagnetDog 搜索入口未给出落地域：" + host);
+                }
+                return host;
+            }
+        }, (host, body) -> {
+            try { return postJson(host, body); }
+            catch (IOException directErr) {
+                if (SearchCore.isCancellation(directErr)) throw new java.io.InterruptedIOException("已取消");
+                java.util.Map<String, String> hdrs = new java.util.LinkedHashMap<String, String>();
+                hdrs.put("Content-Type", "application/json; charset=UTF-8");
+                return SolverBridge.postNoDns(bridge, "https://" + host + "/api/v1/search", body, hdrs);
+            }
+        });
+    }
+
     @Override public String id() { return "clgou_api"; }
     @Override public String label() { return "MagnetDog（clgou API）"; }
     @Override public boolean supportsPagination() { return true; }

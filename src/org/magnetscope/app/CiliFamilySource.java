@@ -17,8 +17,30 @@ import org.jsoup.select.Elements;
 public final class CiliFamilySource implements SearchCore.Source {
     interface Fetcher { byte[] get(String url) throws IOException; }
     private static final Pattern HASH = Pattern.compile("(?i)magnet:\\?xt=urn:btih:([a-fA-F0-9]{40})");
+    private static final Pattern ATOB = Pattern.compile("window\\.atob\\([\"']([A-Za-z0-9+/=]+)[\"']\\)");
     private static final Pattern DATE = Pattern.compile("(\\d{4}-\\d{2}-\\d{2})");
     private static final Pattern SIZE_VALUE = Pattern.compile("([0-9]+(?:[.,][0-9]+)?\\s*[A-Za-z]{1,3})");
+
+    static String extractDetailHash(String body) {
+        if (body == null || body.isEmpty()) return "";
+        Matcher direct = HASH.matcher(body);
+        if (direct.find()) return direct.group(1).toLowerCase(Locale.ROOT);
+        Matcher atob = ATOB.matcher(body);
+        while (atob.find()) {
+            try {
+                String raw = new String(B64.decode(atob.group(1)), StandardCharsets.UTF_8);
+                String decoded;
+                try {
+                    decoded = SearchCore.decode(raw.replace("+", "%2B"));
+                } catch (RuntimeException badPercent) {
+                    decoded = raw;
+                }
+                Matcher inner = HASH.matcher(decoded);
+                if (inner.find()) return inner.group(1).toLowerCase(Locale.ROOT);
+            } catch (RuntimeException ignored) { }
+        }
+        return "";
+    }
 
     private final String id, label, origin, kind;
     private final Fetcher fetcher;
@@ -58,9 +80,8 @@ public final class CiliFamilySource implements SearchCore.Source {
         List<ParallelFetch.Attempt<SearchCore.Result>> magnets = ParallelFetch.map(limit, 8, index -> {
             Ref ref = refs.get(index);
             String body = new String(fetcher.get(ref.detail), StandardCharsets.UTF_8);
-            Matcher m = HASH.matcher(body);
-            if (!m.find()) throw new IOException(label + " 详情页未给出磁链");
-            String hash = m.group(1).toLowerCase(Locale.ROOT);
+            String hash = extractDetailHash(body);
+            if (hash.isEmpty()) throw new IOException(label + " 详情页未给出磁链");
             String magnet = "magnet:?xt=urn:btih:" + hash + "&dn=" + SearchCore.enc(ref.title);
             SearchCore.Result r = new SearchCore.Result(ref.title, magnet, ref.detail, label,
                 "BTIH 来自公开详情页，标题、大小与日期来自搜索页 · 未测做种状态");

@@ -30,6 +30,7 @@ public final class PornXLabSource implements SearchCore.Source {
 
     private static final String PTORRENTS_ORIGIN = "https://www.ptorrents.com";
     private final Fetcher fetcher;
+    private final Fetcher binaryFetcher;
     private final String origin, sourceId, sourceLabel;
     private final int candidateLimit;
 
@@ -38,8 +39,12 @@ public final class PornXLabSource implements SearchCore.Source {
         this(fetcher, ORIGIN, "pornxlab", LABEL, 20);
     }
     public PornXLabSource(Fetcher fetcher, String origin, String sourceId, String sourceLabel, int candidateLimit) {
+        this(fetcher, fetcher, origin, sourceId, sourceLabel, candidateLimit);
+    }
+    PornXLabSource(Fetcher fetcher, Fetcher binaryFetcher, String origin, String sourceId, String sourceLabel, int candidateLimit) {
         if (fetcher == null || origin == null || origin.isEmpty()) throw new IllegalArgumentException("fetcher/origin required");
         this.fetcher = fetcher;
+        this.binaryFetcher = binaryFetcher != null ? binaryFetcher : fetcher;
         this.origin = origin.endsWith("/") ? origin.substring(0, origin.length() - 1) : origin;
         this.sourceId = sourceId == null || sourceId.isEmpty() ? "pornxlab" : sourceId;
         this.sourceLabel = sourceLabel == null || sourceLabel.isEmpty() ? LABEL : sourceLabel;
@@ -48,6 +53,28 @@ public final class PornXLabSource implements SearchCore.Source {
     /** Jackett's por nxlab definition lists ptorrents.com as the legacy mirror of the same catalogue. */
     public static PornXLabSource ptorrents(Fetcher fetcher) {
         return new PornXLabSource(fetcher, PTORRENTS_ORIGIN, "ptorrents", "PornXLab（ptorrents）", 12);
+    }
+    public static PornXLabSource withBinaryBridge(Fetcher htmlFetcher, String bridge) {
+        return new PornXLabSource(htmlFetcher, rawTorrentFetcher(bridge), ORIGIN, "pornxlab", LABEL, 20);
+    }
+    public static PornXLabSource ptorrentsWithBinaryBridge(Fetcher htmlFetcher, String bridge) {
+        return new PornXLabSource(htmlFetcher, rawTorrentFetcher(bridge), PTORRENTS_ORIGIN, "ptorrents", "PornXLab（ptorrents）", 12);
+    }
+    private static Fetcher rawTorrentFetcher(final String bridge) {
+        return url -> {
+            try {
+                byte[] direct = SearchCore.get(url);
+                if (direct != null && direct.length > 0 && direct[0] == 'd') return direct;
+            } catch (IOException directErr) {
+                if (SearchCore.isCancellation(directErr)) throw new java.io.InterruptedIOException("已取消");
+                if (bridge == null || bridge.trim().isEmpty()) throw directErr;
+            }
+            if (bridge != null && !bridge.trim().isEmpty()) {
+                List<byte[]> batch = SolverBridge.getBytesBatch(bridge, Arrays.asList(url));
+                if (!batch.isEmpty() && batch.get(0) != null && batch.get(0).length > 0) return batch.get(0);
+            }
+            throw new IOException("PornXLab 种子二进制拉取失败");
+        };
     }
 
     @Override public String id() { return sourceId; }
@@ -70,7 +97,7 @@ public final class PornXLabSource implements SearchCore.Source {
             selected.size(), 8, index -> {
                 Candidate candidate = selected.get(index);
                 String direct = directUrl(candidate.id);
-                SearchCore.Result row = parseTorrent(trimTrailingNul(fetcher.get(direct)), direct);
+                SearchCore.Result row = parseTorrent(trimTrailingNul(binaryFetcher.get(direct)), direct);
                 if (row == null) return null;
                 row.title = candidate.title;
                 row.page = candidate.detail;

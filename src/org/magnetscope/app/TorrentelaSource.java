@@ -21,7 +21,7 @@ public final class TorrentelaSource implements SearchCore.Source {
     public interface Fetcher { byte[] get(String url, Map<String, String> headers) throws IOException; }
     private static final String ORIGIN = "https://torrentela.com";
     private static final String LABEL = "Torrentela";
-    private static final int DETAIL_LIMIT = 24;
+    private static final int DETAIL_LIMIT = 12;
     private static final Pattern LINK = Pattern.compile("(?is)href=[\"'](/(?:[a-z]{2}/)?torrent/[^\"']+\\.html)[\"']");
     private static final Pattern MAGNET = Pattern.compile("(?is)href=[\"'](magnet:\\?xt=urn:btih:[^\"']+)[\"']");
     private static final Pattern BTIH = Pattern.compile("(?i)(?<![a-f0-9])[a-f0-9]{40}(?![a-f0-9])");
@@ -44,7 +44,6 @@ public final class TorrentelaSource implements SearchCore.Source {
     @Override public String id() { return "torrentela"; }
     @Override public String label() { return LABEL; }
     @Override public boolean supportsPagination() { return true; }
-    @Override public int timeoutMs() { return 9000; }
 
     @Override public List<SearchCore.Result> search(String query, int page) throws Exception {
         SearchCore.requirePage(page);

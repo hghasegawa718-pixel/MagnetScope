@@ -42,17 +42,38 @@ public final class BtdigSource implements SearchCore.Source {
         SearchCore.requirePage(page);
         if (query == null || query.trim().isEmpty()) throw new IllegalArgumentException("搜索词不能为空");
         String url = ORIGIN + "/search?q=" + SearchCore.enc(query.trim()) + "&p=" + (page - 1) + "&order=0";
-        String html = new String(fetcher.get(url), StandardCharsets.UTF_8);
-        List<SearchCore.Result> rows = parse(html, url);
-        // Any response with a BTDig search form is plausible. A challenge or a
-        // parked page has neither the form nor result rows.
-        boolean plausible = (html.contains("/search") && (html.contains("name=\"q\"") || html.contains("one_result")))
-                || html.contains("결과가 없습니다");
-        if (!plausible) throw new IOException("BTDig 搜索结果格式无法识别");
-        if (html.contains("one_result") && rows.isEmpty() && !html.contains("결과가 없습니다")) {
-            throw new IOException("BTDig 搜索结果格式无法识别");
+        // 0.1.951: same single-attempt hazard as clmm (ADDENDUM 78) and yourbittorrent (82).
+        // btdig normally pages to 102, but in Round 143 it stopped at page 17 with an
+        // "格式无法识别" failure — one bad response ended the whole 85-page tail (-615 unique).
+        // One short retry on the transient shape/challenge errors turns that into a recoverable blip.
+        IOException last = null;
+        for (int attempt = 0; attempt < 2; attempt++) {
+            try {
+                String html = new String(fetcher.get(url), StandardCharsets.UTF_8);
+                List<SearchCore.Result> rows = parse(html, url);
+                // Any response with a BTDig search form is plausible. A challenge or a
+                // parked page has neither the form nor result rows.
+                boolean plausible = (html.contains("/search") && (html.contains("name=\"q\"") || html.contains("one_result")))
+                        || html.contains("결과가 없습니다");
+                if (!plausible) throw new IOException("BTDig 搜索结果格式无法识别");
+                if (html.contains("one_result") && rows.isEmpty() && !html.contains("결과가 없습니다")) {
+                    throw new IOException("BTDig 搜索结果格式无法识别");
+                }
+                return rows;
+            } catch (IOException failure) {
+                if (SearchCore.isCancellation(failure)) throw new java.io.InterruptedIOException("已取消");
+                last = failure;
+                if (attempt == 0) {
+                    try {
+                        Thread.sleep(1200L);
+                    } catch (InterruptedException interrupted) {
+                        Thread.currentThread().interrupt();
+                        throw new java.io.InterruptedIOException("已取消");
+                    }
+                }
+            }
         }
-        return rows;
+        throw last != null ? last : new IOException("BTDig 未返回可用结果");
     }
 
     static List<SearchCore.Result> parse(String html, String sourceUrl) {

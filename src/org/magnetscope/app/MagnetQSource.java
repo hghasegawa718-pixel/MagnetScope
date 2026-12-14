@@ -67,15 +67,21 @@ public final class MagnetQSource implements SearchCore.Source {
         for (String link : batch) detailUrls.add(link.startsWith("http") ? link : ORIGIN + link);
         List<byte[]> bodies = null;
         if (detailBatch != null) {
-            try { bodies = detailBatch.get(detailUrls); } catch (IOException ignored) { bodies = null; }
+            try { bodies = detailBatch.get(detailUrls); }
+            catch (IOException batchErr) {
+                if (SearchCore.isCancellation(batchErr)) throw new java.io.InterruptedIOException("已取消");
+                bodies = Collections.nCopies(detailUrls.size(), new byte[0]);
+            }
         }
         final List<byte[]> prefetched = bodies;
         List<ParallelFetch.Attempt<SearchCore.Result>> attempts = ParallelFetch.map(
             detailUrls.size(), parallelDetails ? 4 : 1, i -> {
                 String detailUrl = detailUrls.get(i);
                 String detail;
-                if (prefetched != null && i < prefetched.size() && prefetched.get(i) != null && prefetched.get(i).length > 0) {
-                    detail = new String(prefetched.get(i), StandardCharsets.UTF_8);
+                if (prefetched != null) {
+                    byte[] raw = (i < prefetched.size() && prefetched.get(i) != null) ? prefetched.get(i) : new byte[0];
+                    if (raw.length == 0) return null;
+                    detail = new String(raw, StandardCharsets.UTF_8);
                 } else {
                     detail = new String(fetcher.get(detailUrl), StandardCharsets.UTF_8);
                 }
@@ -85,7 +91,10 @@ public final class MagnetQSource implements SearchCore.Source {
         for (ParallelFetch.Attempt<SearchCore.Result> a : attempts) {
             if (a != null && a.value != null) unique.putIfAbsent(a.value.key, a.value);
         }
-        if (unique.isEmpty()) throw new IOException("MagnetQ 详情页没有给出 BTIH");
+        if (unique.isEmpty()) {
+            if (detailBatch != null) return Collections.emptyList();
+            throw new IOException("MagnetQ 详情页没有给出 BTIH");
+        }
         return new ArrayList<>(unique.values());
     }
 

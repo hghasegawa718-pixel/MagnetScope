@@ -475,9 +475,29 @@ public final class CsvSitesTest {
             throw new java.io.IOException("no fixture for " + url);
         }, url -> { throw new java.io.IOException("bridge not expected"); });
         List<SearchCore.Result> rgRows = rg.search("ubuntu", 1);
-        check(rgCalls.get(0).equals("https://rarbggo.to/search/?search=ubuntu")
+        // 0.2.0: search() now tries the live therarbg index first and only then the old rarbggo
+        // route, so the mock sees a therarbg URL first (it throws, which is the fallback trigger).
+        check(!rgCalls.isEmpty() && rgCalls.get(0).contains("therarbg.com")
+                && rgCalls.contains("https://rarbggo.to/search/?search=ubuntu")
                 && rg.search("ubuntu", 2) != null,
-                "RARBG-GO uses the decrypted page route");
+                "RARBG-GO tries the live therarbg index, then the old decrypted page route");
+        // The therarbg branch must stand on its own.
+        final String thSearch = "<a href=\"/post-detail/aa11/ubuntu-iso/\">Ubuntu ISO</a>"
+            + "<a href=\"/post-detail/bb22/debian-netinst/\">Debian Netinst</a>";
+        RarbgGoSource th = new RarbgGoSource(url -> {
+            if (url.contains("/get-posts/")) return thSearch.getBytes(java.nio.charset.StandardCharsets.UTF_8);
+            String hash = url.contains("aa11")
+                ? "A6BADDd076ee717935156c385ce9da3e7f48a1f7"
+                : "45BB7B3AC77116EF4E7EC743E2A8319CADDF87B1";
+            return ("<a href=\"magnet:?xt=urn:btih:" + hash + "\">m</a>")
+                .getBytes(java.nio.charset.StandardCharsets.UTF_8);
+        });
+        List<SearchCore.Result> thRows = th.search("ubuntu", 1);
+        check(thRows.size() == 2
+                && thRows.get(0).key.equals("urn:btih:a6baddd076ee717935156c385ce9da3e7f48a1f7"),
+                "therarbg search yields both rows with normalized BTIH");
+        check(RarbgGoSource.therarbgUrl("ubuntu", 2).equals("https://therarbg.com/get-posts/keywords:ubuntu:page:2/"),
+                "therarbg page two uses the :page: route");
         check(rgRows.size() == 2
                 && rgRows.get(0).key.equals("urn:btih:a6baddd076ee717935156c385ce9da3e7f48a1f7")
                 && rgRows.get(1).key.equals("urn:btih:45bb7b3ac77116ef4e7ec743e2a8319caddf87b1"),
@@ -672,8 +692,10 @@ public final class CsvSitesTest {
         });
         List<SearchCore.Result> z1 = zzb.search("ubuntu", 1);
         List<SearchCore.Result> z2 = zzb.search("ubuntu", 2);
-        check(zzbCalls.get(0).equals("https://zzb05.top/search?wd=dWJ1bnR1&sort=rel&page=1")
-                && zzbCalls.contains("https://zzb05.top/search?wd=dWJ1bnR1&sort=rel&page=2")
+        // 0.1.978: zzb05.top and zhongziba.cc stopped answering, so zzb01.top is the primary
+        // origin now (the 种子吧 index moved there; its detail pages still carry real magnets).
+        check(zzbCalls.get(0).equals("https://zzb01.top/search?wd=dWJ1bnR1&sort=rel&page=1")
+                && zzbCalls.contains("https://zzb01.top/search?wd=dWJ1bnR1&sort=rel&page=2")
                 && z1.size() == 8 && z2.size() == 8
                 && !new java.util.HashSet<>(keys(z1)).equals(new java.util.HashSet<>(keys(z2))),
                 "Zzb uses the decrypted base64 keyword route and distinct real pagination");

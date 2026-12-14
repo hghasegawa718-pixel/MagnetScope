@@ -67,7 +67,29 @@ public final class ZskyIndexSource implements SearchCore.Source {
         String encoded = SearchCore.encPathSegment(query.trim()).replace("-", "%2D");
         final List<String> urls = new ArrayList<>();
         for (String origin : origins) urls.add(origin + "/search-" + encoded + "-0-0-" + page + ".html");
-        return fetchFirst(urls);
+        // 0.1.949: single-origin mirrors have no fallback, so a transient 429 ("Verifying your
+        // request") used to abort the whole page and the caller marked the source END. Measured on
+        // clmmbt.com: page 2 returned 429 while pages 3 and 4 each served 20 fresh /hash/ rows.
+        // One short retry recovers those pages instead of losing the entire tail.
+        IOException last = null;
+        for (int attempt = 0; attempt < 2; attempt++) {
+            try {
+                return fetchFirst(urls);
+            } catch (IOException failure) {
+                if (SearchCore.isCancellation(failure)) throw new InterruptedIOException("已取消");
+                last = failure;
+                if (urls.size() > 1) throw failure;   // multi-origin already raced all mirrors
+                if (attempt == 0) {
+                    try {
+                        Thread.sleep(1200L);
+                    } catch (InterruptedException interrupted) {
+                        Thread.currentThread().interrupt();
+                        throw new InterruptedIOException("已取消");
+                    }
+                }
+            }
+        }
+        throw last != null ? last : new IOException(label + " 未返回可用结果");
     }
 
     private static boolean isValidZskyBody(String body) {

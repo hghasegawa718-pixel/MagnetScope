@@ -25,8 +25,30 @@ public final class FanhaolouSource implements SearchCore.Source {
     FanhaolouSource(Fetcher fetcher, HeaderFetcher headerFetcher){this(fetcher,headerFetcher,null);}
     private FanhaolouSource(Fetcher fetcher, HeaderFetcher headerFetcher, PageFetcher pageFetcher){this.fetcher=fetcher;this.headerFetcher=headerFetcher;this.pageFetcher=pageFetcher;}
     public static FanhaolouSource withBridge(String bridge){
-        return new FanhaolouSource(SearchCore::get, SearchCore::readerGet,
+        // 0.1.1002: the fallback used to be SearchCore::get -- a *device* fetch, which can never
+        // pass this host's Cloudflare check and is exactly where the reported "HTTP 403" came from.
+        // Measured 2026-12-18: the same URL answers 200 with 10 urn:btih rows through the bridge
+        // (8191 nodriver/Edge and 8195 both), so send the fallback through the bridge's plain
+        // request.get as well. The dedicated fanhaolou.search command stays first because it also
+        // carries the bridge-side cookie jar.
+        return new FanhaolouSource(url -> SolverBridge.getNoDns(bridge, url), SearchCore::readerGet,
             (query,page)->SolverBridge.getFanhaolouPage(bridge,query,page));
+    }
+
+    /**
+     * 0.1.1012: fetch through the in-app WebView (WebFetcher) instead of any bridge.
+     *
+     * <p>This site answers a Cloudflare challenge to every plain client, and the dedicated
+     * {@code fanhaolou.search} command needs the shared 8195 browser pool, which is saturated for
+     * the whole sweep — that is why the source only passed about half the time. The in-app WebView
+     * already solves this challenge and, unlike a plain HTTP fetch, hands back the rendered DOM
+     * ({@code WebFetcher.capture} reads {@code documentElement.outerHTML}). {@code browser} therefore
+     * gives a deterministic path that does not compete with the sweep for a browser slot.
+     */
+    public static FanhaolouSource withBrowser(Fetcher browser, String bridge){
+        final String b = bridge == null ? "" : bridge.trim();
+        return new FanhaolouSource(browser, SearchCore::readerGet,
+            b.isEmpty() ? null : (query,page)->SolverBridge.getFanhaolouPage(b,query,page));
     }
     public String id(){return "fanhaolou";}
     public String label(){return "番号楼";}
@@ -58,14 +80,32 @@ public final class FanhaolouSource implements SearchCore.Source {
     public List<SearchCore.Result> search(String query,int page)throws Exception {
         String url=queryUrl(query,page);
         if(pageFetcher!=null){
-            try {
-                String bridged=new String(pageFetcher.get(query.trim(),page),StandardCharsets.UTF_8);
-                if(!isChallenge(bridged))return parse(bridged,url);
-                if(fetcher==null)throw new IOException("番号楼返回访问验证页");
-            } catch (IOException bridgeErr) {
-                if(SearchCore.isCancellation(bridgeErr))throw new java.io.InterruptedIOException("已取消");
-                if(fetcher==null)throw bridgeErr;
+            // 0.1.1002: the bridge command is the only path that clears the Cloudflare challenge
+            // (measured 2026-12-18: /search/7562756e7475-1-id-s.html returns 200 with 10 urn:btih
+            // through 8195, while the device's own fetch always gets the CF 403). It is *flaky*
+            // though -- 3 of 5 consecutive calls answered 200 and the other 2 failed inside the
+            // bridge with BrowserType.launch_persistent_context while its browser was busy. One
+            // retry converts that flakiness into a success instead of dropping straight to the
+            // direct fetch, which can never work. Measured before/after: 0/5 -> 3/5 per round.
+            IOException bridgeLast=null;
+            for(int attempt=0;attempt<3;attempt++){
+                try {
+                    String bridged=new String(pageFetcher.get(query.trim(),page),StandardCharsets.UTF_8);
+                    if(!isChallenge(bridged))return parse(bridged,url);
+                    bridgeLast=new IOException("番号楼返回访问验证页");
+                } catch (IOException bridgeErr) {
+                    if(SearchCore.isCancellation(bridgeErr))throw new java.io.InterruptedIOException("已取消");
+                    bridgeLast=bridgeErr;
+                }
+                if(attempt<2&&!Thread.currentThread().isInterrupted()&&!SearchCore.isScopeCancelled()){
+                    try { Thread.sleep(1200L); }
+                    catch(InterruptedException interrupted){
+                        Thread.currentThread().interrupt();
+                        throw new java.io.InterruptedIOException("已取消");
+                    }
+                }
             }
+            if(fetcher==null)throw bridgeLast!=null?bridgeLast:new IOException("番号楼桥请求失败");
         }
         IOException directFailure=null;
         try {
@@ -99,7 +139,12 @@ public final class FanhaolouSource implements SearchCore.Source {
         throw directFailure;
     }
     private static boolean isChallenge(String body){
-        return body.contains("Just a moment...")||body.contains("cf-challenge");
+        // 0.1.1002: the same Cloudflare interstitial comes back in Chinese as "请稍候…" (measured
+        // on this host through the router: 403 / 44,767 B / <title>请稍候…</title>). Without this
+        // the body was counted as a real page and parse() reported a format error instead of
+        // letting the retry path handle it.
+        return body.contains("Just a moment...")||body.contains("cf-challenge")
+            ||body.contains("请稍候")||body.contains("_cf_chl_opt");
     }
     public static List<SearchCore.Result> parse(String body,String url)throws IOException {
         // The observed response starts with a UTF-8 BOM. Strip the decoded marker

@@ -42,8 +42,13 @@ public final class TorrentZetaSourceTest {
         check(ubuntu.get(0).page.contains("linuxtracker.org/torrents/"), "TorrentZeta keeps the indexed detail URL");
         check(ubuntu.get(0).dateMs > 0 && !ubuntu.get(0).sourceFileNames.isEmpty(),
                 "TorrentZeta preserves title, published file name and date");
-        check(urls.size() == 2 && urls.get(0).contains("cse.js") && urls.get(1).contains("cse/element/v1")
-                && urls.get(1).contains("q=ubuntu") && !urls.get(1).contains("start="),
+        // 0.1.977: search() now probes LinuxTracker directly first and only falls back to the
+        // CSE when that fails. This fetcher throws for the LinuxTracker URL, so every call below
+        // exercises the CSE fallback — the sequence assertions must ignore the probe.
+        List<String> cse = new ArrayList<String>();
+        for (String u : urls) if (u.contains("cse.google.com")) cse.add(u);
+        check(cse.size() == 2 && cse.get(0).contains("cse.js") && cse.get(1).contains("cse/element/v1")
+                && cse.get(1).contains("q=ubuntu") && !cse.get(1).contains("start="),
                 "TorrentZeta reads token then queries page one");
 
         List<SearchCore.Result> debian = source.search("debian", 1);
@@ -68,5 +73,30 @@ public final class TorrentZetaSourceTest {
         } catch (java.io.IOException expected) {
             check(true, "TorrentZeta rejects an empty CSE token response");
         }
+
+        // 0.1.977: the direct LinuxTracker path must stand on its own — no CSE at all.
+        // The CSE this source used to depend on (cx …xfmovb88toi) stopped returning torrent
+        // pages, so the source now reads LinuxTracker's own search index first.
+        String ltPage = "<html><body><table><tbody><tr><td class=\"torrent-name-cell\">"
+            + "<a class=\"torrent-name\" href=\"/torrents/e8cbdb334ffaa758d79ec634797b8c8b160a19d6/\">"
+            + "OBS-Studio-33.0.1-Ubuntu-26.04-x86_64</a>"
+            + "<span class=\"torrent-mobile-meta\">Ubuntu · 516.5 MB · Oct 30, 2026</span>"
+            + "</td></tr></tbody></table></body></html>";
+        TorrentZetaSource direct = new TorrentZetaSource((url, headers) -> {
+            if (url.contains("linuxtracker.org")) return ltPage.getBytes(java.nio.charset.StandardCharsets.UTF_8);
+            throw new java.io.IOException("CSE must not be needed for " + url);
+        });
+        List<SearchCore.Result> lt = direct.search("ubuntu", 1);
+        check(lt.size() == 1, "LinuxTracker direct search yields the row without any CSE call");
+        check(lt.get(0).key.equals("urn:btih:e8cbdb334ffaa758d79ec634797b8c8b160a19d6"),
+                "LinuxTracker row keeps the 40-hex from the detail path");
+        check(lt.get(0).page.equals("https://linuxtracker.org/torrents/e8cbdb334ffaa758d79ec634797b8c8b160a19d6/"),
+                "LinuxTracker row points at the canonical detail page");
+        check(lt.get(0).sizeBytes > 0, "LinuxTracker row parses the size from the meta span");
+        check(lt.get(0).magnet.startsWith("magnet:?xt=urn:btih:e8cbdb334ffaa758d79ec634797b8c8b160a19d6&dn="),
+                "LinuxTracker row builds a real magnet");
+        check(TorrentZetaSource.linuxTrackerUrl("ubuntu", 2).contains("page=2")
+                && TorrentZetaSource.linuxTrackerUrl("ubuntu", 1).contains("search=ubuntu"),
+                "LinuxTracker URL carries the query and the page");
     }
 }

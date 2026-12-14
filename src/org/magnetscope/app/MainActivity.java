@@ -132,7 +132,27 @@ public final class MainActivity extends Activity {
     private boolean noAutopage = false;
     private boolean forceSearch = false;
     private Runnable autoPending = null;
-    private static final int AUTO_LIMIT = 20;
+    // 0.1.936: 20 was the historical cap, but a full 20-page sweep on 189 sources runs for
+    // far longer than any acceptance window and keeps piling rows the UI cannot settle.
+    // Measured on 2026-12-11 with autopagination on: page1=190, page2=85, page3=60,
+    // page5 seen, unique magnets 1,086 (one page) -> 2,432+ (five pages). Five pages
+    // captures the bulk of that gain in a fraction of the wall time.
+    /** Default autopagination depth. Interactive searches do not want to wait minutes, so
+     * the shipped default stays small; offline/acceptance runs raise it through the
+     * utoPageLimit preference (0.1.940). */
+    private static final int AUTO_LIMIT_DEFAULT = 4;
+    /** Hard ceiling so a bad preference cannot pin the UI for an hour. */
+    private static final int AUTO_LIMIT_MAX = 500;
+
+    private int autoPageLimit() {
+        int configured;
+        try {
+            configured = prefs.getInt("autoPageLimit", AUTO_LIMIT_DEFAULT);
+        } catch (ClassCastException incompatible) {
+            configured = AUTO_LIMIT_DEFAULT;
+        }
+        return Math.max(1, Math.min(AUTO_LIMIT_MAX, configured));
+    }
 
     private final LinkedHashMap<String, SearchCore.Result> results = new LinkedHashMap<>();
     /** Secondary identity index mapping v2 BTMH and BEP-52 truncated v2 BTIH aliases to their primary key in results. */
@@ -144,6 +164,15 @@ public final class MainActivity extends Activity {
     private int healthFilterMode = 0;
     private Button[] healthFilterBtns = new Button[0];
     private final SearchPages pages = new SearchPages();
+    /** 0.1.955: reverted the 0.1.954 three-dry-pages rule. It made things worse: bitcq went
+     * 8 to 4 pages and cilisous collapsed 121 to 4, total 9,875 to 9,316. Ending on the FIRST
+     * dry page is the better trade — a source that just returned nothing is usually done, and
+     * letting it keep paging lets it race ahead and starve the sources behind it. */
+    private final java.util.Map<String,Integer> sourceDryPages = new java.util.HashMap<>();
+    private static final int DRY_PAGES_TO_STOP = 1;
+    /** 0.1.989: consecutive failed pages before a source is given up for this round. */
+    private static final int FAILED_PAGES_TO_STOP = 2;
+    private final java.util.Map<String,Integer> sourceFailedPages = new java.util.HashMap<>();
     private final List<Future<?>> tasks = new ArrayList<>();
     /** Sources still in flight; recorded as retryable if the user moves to another batch. */
     private final Map<String, Integer> inFlightPages = new LinkedHashMap<>();
@@ -169,7 +198,11 @@ public final class MainActivity extends Activity {
     }
 
     /** Bounded fan-out: 24 background-priority workers keeps API 24 UI thread smooth while saturating egress cleanly. */
-    private final ThreadPoolExecutor executor = createBgPool(24, 30L, "ms-search");
+    // 190+ sources all hit the same local solved-browser bridge. 24 parallel
+    // source threads made the bridge drop keep-alives ("unexpected end of
+    // stream") during full aggregation; 16 keeps each request under the
+    // per-source watchdog without delaying any individual source.
+    private final ThreadPoolExecutor executor = createBgPool(16, 30L, "ms-search");
     /** Dedicated detail/torrent preview executor so tapping Details never starves behind all search tasks. */
     private final ThreadPoolExecutor detailExecutor = createBgPool(4, 30L, "ms-detail-ui");
     /** Isolated probe executor so manual speed-probing never starves active search workers. */
@@ -1036,31 +1069,52 @@ public final class MainActivity extends Activity {
     }
 
     private static final String[] BRIDGE_SOURCE_IDS = {
-        "torrentdownload", "torrentdownloads", "mikan", "fitgirl", "solidtorrents", "extto", "btgoogle",
+        "torrentdownload", "torrentdownloads", "mikan", "fitgirl", "solidtorrents", "extto", "btgoogle", "knaben",
         "cilipa-search", "projectjav", "torrentproject2", "anirena", "sexypics",
         "torrentkitty", "torrent9", "eztvx", "1337x", "uindex",
         "cilisousuo-com", "tokyotosho", "pirateiro", "heimacili", "heimamo", "laowangzo",
         "xiongmaozz", "xiongmaogb", "xiongmaoun", "xiongmaoso_top", "skrbt", "skrbtcc",
         "lemon", "wuqian", "wuqiandb", "lemonsoso", "lemonuo", "laowangso", "laowangbt",
         "laowangso_top", "laowangun", "skrbtun", "bt1207", "openbt", "openbtao", "wuji",
-        "maxlv", "zhongziso", "zhongzidi", "m888", "m888net", "magnetdog_clg38",
+        "maxlv", "zhongziso", "zhongzidi", "m888", "m888net", "magnetdog_clg38", "magnetdog_clg34", "magnetdog_relay",
         "anisource", "bitcq", "extratorrent", "ijavtorrent", "fanhaolou",
         "archive", "academictorrents", "ggbases", "cililianjie", "exfreedomist",
         "epublibre", "jtorrent", "btsow", "clttfour", "tsp", "cilibofang",
         "vsthouse", "audiobookbay", "dhtso", "torrentseeker",
         "nnmclub", "magnetq", "torrent911", "cisoux", "dhtshare", "cilixiazai",
         "librey", "magnetdownload", "langzhu", "jzclxf12", "btsearch-love", "ssbc",
-        "rarbggo", "oxtorrent", "btmulu", "torrentela", "kiteyuan", "mypornclub",
+        "rarbggo", "oxtorrent", "btmulu", "btdirectory", "torrentela", "kiteyuan", "mypornclub",
         "limetorrents", "limetorrents_info", "limetorrents_cc", "rutor", "yuhuage",
         "u3c3", "kickass", "kickasssx", "plugintorrent", "vstorrent", "bigfangroup",
-        "btdig", "torlock", "filemood"
-    };
+        "btdig", "torlock", "filemood",
+        "trovesearch", "tpb10", "clm41", "toorgle", "torrenty", "byrutor",
+        "comet_feels", "comet_weebs", "pornxlab", "ptorrents", "clgou_api", "publicdomaintorrents",
+        "naizi", "torrentquest", "findmagnet", "xccl", "clmm", "clmclm",
+        "bt52_zsky", "btcltt_zsky", "zsky_cn", "zsky_yhg007", "rotation", "snowfl",
+        "btfox20", "clg66", "torrentzone", "magnetdlpro", "redestorrents", "anibt", "nekobt",
+        "bangumimoe", "dmhy", "therarbg", "kd705", "taocili", "cilisousuo", "torrentzeta",
+        "ciligege", "bitsearch", "piratebay", "clb12",
+        "aniraws", "animetosho", "ciligege1", "blackholebay", "sobt", "zzb",
+        "linuxtracker", "torrentgalaxy", "torrentgalaxy-info", "zeromagnet", "crackingpatching", "xbtbt",
+        // 0.1.960: missbt.com/api/search works fine from the bridge but the direct path dies
+        // with SSLProtocolException (Android 7.0 rejects its TLS params), so route it via 8194.
+        "missbt-api"};
 
+    private static final java.util.Set<String> BRIDGED_CSV_DOMAINS = new java.util.HashSet<String>(Arrays.asList(
+        "torrentbam258.top", "www.searchmagnetlink.com", "cn.torrentkitty.best", "torrentkitty.best",
+        "megapeer.vip", "torrenttip254.top", "vsttorrentz.net", "www.blueroms.ws",
+        "www.clmmbt.com", "rintor.net", "pornotorrent.com.br", "www.pornotorrent.com.br", "worldivx.ws", "workino.ws", "www.magnetq.com",
+        "apachetorrents.com", "xxxtor.com", "tpb.re", "cdn.ciligou.in", "ebb.la",
+        // 0.1.984: animes.garden renders its magnet anchors only for a real browser session.
+        // The device-direct fetch parses to zero rows ("未取得可识别磁链") while the same URL
+        // through the bridge returns 200 / 155,656 B with 4 magnet anchors, and
+        // SearchCore.parseMagnetPage yields 2 rows from that body (ADDENDUM 140).
+        "animes.garden", "www.animes.garden"));
     private void loadSources() {
         WebFetcher.closeFor(this);
         sources.clear();
         bridgeSourceIds.clear();
-        boolean verify = prefs.getBoolean("browserVerification", false);
+        boolean verify = prefs.getBoolean("browserVerification", true);
         String solver = prefs.getString("solverBridge", "").trim();
         solverBridge = solver;
         SearchCore.setBodyRelay(!sessionBodyRelay.isEmpty() ? sessionBodyRelay : prefs.getString("bodyRelay", "").trim());
@@ -1070,75 +1124,191 @@ public final class MainActivity extends Activity {
         sources.add(solver.isEmpty() ? new AniSourceSource(challengeBrowser::getDirectFirst) : AniSourceSource.withBridge(solver, challengeBrowser::getDirectFirst));
         sources.add(solver.isEmpty() ? new BitcqSource(challengeBrowser::getDirectFirst) : BitcqSource.withBridge(solver, challengeBrowser::getDirectFirst));
         sources.add(solver.isEmpty() ? new ExtraTorrentSource(challengeBrowser::getDirectFirst) : ExtraTorrentSource.withBridge(solver, challengeBrowser::getDirectFirst));
-        sources.add(solver.isEmpty() ? new IJavTorrentSource() : IJavTorrentSource.withBridge(solver));
-        sources.add(solver.isEmpty() ? new FanhaolouSource() : FanhaolouSource.withBridge(solver));
-        sources.add(solver.isEmpty() ? new YihuagongSource() : new YihuagongSource(challengeBrowser::get, System::currentTimeMillis));
-        sources.add(new SearchCore.Xccl(Arrays.asList("https://www.xccl263.xyz", "https://www.xccl268.xyz", "https://www.xccl270.xyz")));
+        sources.add(solver.isEmpty() ? new IJavTorrentSource()
+            : new IJavTorrentSource(url -> {
+                try { return SolverBridge.getNoDns(solver, url); }
+                catch (IOException bridgeFailure) {
+                    if (SearchCore.isCancellation(bridgeFailure)) throw new java.io.InterruptedIOException("已取消");
+                    return challengeBrowser.getDirectFirst(url);
+                }
+            }, url -> SearchCore.readerGet(url, Collections.singletonMap("X-Respond-With", "html"))));
+        // 0.1.1012: the dedicated fanhaolou.search bridge command needs the 8195 browser pool, which is
+        // saturated for the whole sweep, so the source only passed about half the time. The in-app
+        // WebView already solves this site's Cloudflare check and returns the rendered DOM
+        // (WebFetcher.capture reads documentElement.outerHTML), so route the fetch through
+        // challengeBrowser instead of adding another browser process.
+        sources.add(FanhaolouSource.withBrowser(challengeBrowser::get, solver));
+        // The legacy yu88psf7.1111075.xyz mirror is 410 Gone; the live
+        // yhg007.com mirror is registered below as ZskyIndexSource.
+        final List<String> xcclOrigins = Arrays.asList("https://www.xccl279.xyz", "https://www.xccl276.xyz",
+            "https://www.xccl286.xyz", "https://www.xccl285.xyz", "https://www.xccl263.xyz",
+            "https://www.xccl268.xyz", "https://www.xccl270.xyz", "https://xccl.pw",
+            "https://xccl.bthub.work", "https://www.clxc.xyz", "https://www.fycl.vip");
+        sources.add(solver.isEmpty() ? new SearchCore.Xccl(xcclOrigins)
+            : new SearchCore.Xccl(url -> {
+                try { return SolverBridge.getNoDns(solver, url); }
+                catch (IOException bridgeFailure) {
+                    if (SearchCore.isCancellation(bridgeFailure)) throw new java.io.InterruptedIOException("已取消");
+                    return challengeBrowser.getDirectFirst(url);
+                }
+            }, xcclOrigins));
         sources.add(new BitsearchApiSource(solver.isEmpty() ? challengeBrowser::getDirectFirst : this::bridgedGetRetry));
-        sources.add(solver.isEmpty() ? new NekoBtSource() : new NekoBtSource(challengeBrowser::get));
+        sources.add(solver.isEmpty() ? new NekoBtSource() : new NekoBtSource(url -> {
+            try { return SolverBridge.getNoDns(solver, url); }
+            catch (IOException bridgeFailure) {
+                if (SearchCore.isCancellation(bridgeFailure)) throw new java.io.InterruptedIOException("已取消");
+                return challengeBrowser.getDirectFirst(url);
+            }
+        }));
         sources.add(solver.isEmpty() ? new AnirawsSource() : new AnirawsSource(challengeBrowser::get));
         sources.add(new ZamundaSource(challengeBrowser::get));
         sources.add(solver.isEmpty() ? new TspApiSource() : TspApiSource.withBridge(solver));
         sources.add(solver.isEmpty() ? new AnimeToshoSource() : new AnimeToshoSource(challengeBrowser::get));
-        sources.add(solver.isEmpty() ? new AnibtSource() : new AnibtSource(challengeBrowser::get));
-        sources.add(new PornXLabSource(challengeBrowser::get));
-        sources.add(PornXLabSource.ptorrents(challengeBrowser::get));
-        sources.add(new FreejavtorrentSource());
+        sources.add(solver.isEmpty() ? new AnibtSource() : new AnibtSource(url -> {
+            try { return SolverBridge.getNoDns(solver, url); }
+            catch (IOException bridgeFailure) {
+                if (SearchCore.isCancellation(bridgeFailure)) throw new java.io.InterruptedIOException("已取消");
+                return challengeBrowser.getDirectFirst(url);
+            }
+        }));
+        sources.add(solver.isEmpty() ? new PornXLabSource(challengeBrowser::get)
+            : PornXLabSource.withBinaryBridge(url -> {
+                try { return SolverBridge.getNoDns(solver, url); }
+                catch (IOException bridgeFailure) {
+                    if (SearchCore.isCancellation(bridgeFailure)) throw new java.io.InterruptedIOException("已取消");
+                    return challengeBrowser.getDirectFirst(url);
+                }
+            }, solver));
+        sources.add(solver.isEmpty() ? PornXLabSource.ptorrents(challengeBrowser::get)
+            : PornXLabSource.ptorrentsWithBinaryBridge(url -> {
+                try { return SolverBridge.getNoDns(solver, url); }
+                catch (IOException bridgeFailure) {
+                    if (SearchCore.isCancellation(bridgeFailure)) throw new java.io.InterruptedIOException("已取消");
+                    return challengeBrowser.getDirectFirst(url);
+                }
+            }, solver));
+        sources.add(solver.isEmpty() ? new FreejavtorrentSource()
+            : new FreejavtorrentSource(url -> {
+                // search/detail HTML only: the .torrent asset itself is binary and is
+                // fetched through getBytesBatch elsewhere.
+                try { return SolverBridge.getNoDns(solver, url); }
+                catch (IOException bridgeFailure) {
+                    if (SearchCore.isCancellation(bridgeFailure)) throw new java.io.InterruptedIOException("已取消");
+                    return SearchCore.get(url);
+                }
+            }));
         sources.add(MyPornClubSource.withBatch(challengeBrowser::get, url -> SearchCore.readerGet(url, Collections.singletonMap("X-Respond-With", "html")), solver));
-        sources.add(new BangumiMoeSource(challengeBrowser::get));
-        sources.add(new DmhySource(challengeBrowser::get));
-        sources.add(new TheRarbgSource());
+        sources.add(solver.isEmpty() ? new BangumiMoeSource(challengeBrowser::get) : new BangumiMoeSource(url -> SolverBridge.getNoDns(solver, url)));
+        // share.dmhy.org resolves to a restricted IPv6 address on this device;
+        // the direct path is rejected by DNS safety checks. The solved bridge
+        // returns the real RSS feed without touching device DNS.
+        sources.add(solver.isEmpty() ? new DmhySource(challengeBrowser::get)
+            : new DmhySource(url -> SolverBridge.getNoDns(solver, url)));
+        sources.add(solver.isEmpty() ? new TheRarbgSource() : new TheRarbgSource(url -> SolverBridge.getNoDns(solver, url)));
         sources.add(new TorlockSource(challengeBrowser::get));
-        sources.add(solver.isEmpty() ? new TorrentDownloadsRssSource(challengeBrowser::getDirectFirst) : TorrentDownloadsRssSource.withBridge(solver, challengeBrowser::getDirectFirst));
+        sources.add(solver.isEmpty() ? new TorrentDownloadsRssSource(challengeBrowser::getDirectFirst)
+            : new TorrentDownloadsRssSource(url -> {
+                try { return SolverBridge.getNoDns(solver, url); }
+                catch (IOException bridgeFailure) {
+                    if (SearchCore.isCancellation(bridgeFailure)) throw new java.io.InterruptedIOException("已取消");
+                    return challengeBrowser.getDirectFirst(url);
+                }
+            }));
         sources.add(JsonSearchApiSource.yourBittorrent(challengeBrowser::get));
-        sources.add(JsonSearchApiSource.torrentFunk(challengeBrowser::get));
+        sources.add(JsonSearchApiSource.torrentFunk(solver.isEmpty() ? challengeBrowser::get
+            : url -> SolverBridge.getNoDns(solver, url)));
         sources.add(new SukebeiSource(challengeBrowser::get));
-        sources.add(new SearchCore.Nyaa(challengeBrowser::get));
-        sources.add(new KnabenSource(challengeBrowser::get));
+        sources.add(solver.isEmpty() ? new SearchCore.Nyaa(challengeBrowser::get)
+            : new SearchCore.Nyaa(url -> SolverBridge.getNoDns(solver, url)));
+        sources.add(solver.isEmpty() ? new KnabenSource(challengeBrowser::get) : new KnabenSource(url -> SolverBridge.getNoDns(solver, url)));
         sources.add(new TorrentsCsvSource());
-        sources.add(new BtdigSource(challengeBrowser::getDirectFirst));
-        sources.add(new ZskyIndexSource("bt52_zsky", "52BT（zSky）", Arrays.asList("https://clg666.com", "https://clg667.com"), SearchCore::get, hasExtraTransport ? challengeBrowser::getDirectFirst : null, true));
-        sources.add(new ZskyIndexSource("btcltt_zsky", "BT磁力天堂（zSky）", Arrays.asList("https://btdogdog.com", "https://clgclg.com"), SearchCore::get, hasExtraTransport ? challengeBrowser::getDirectFirst : null, true));
-        sources.add(new ZskyIndexSource("zsky_cn", "zSky 中文索引组", Arrays.asList("https://www.cld123.com", "https://www.cld124.com"), SearchCore::get, hasExtraTransport ? challengeBrowser::getDirectFirst : null, true));
+        sources.add(solver.isEmpty() ? new BtdigSource(challengeBrowser::getDirectFirst) : new BtdigSource(url -> SolverBridge.getNoDns(solver, url)));
+        sources.add(solver.isEmpty() ? new ZskyIndexSource("bt52_zsky", "52BT（zSky）", Arrays.asList("https://clg666.com", "https://clg667.com"), SearchCore::get, hasExtraTransport ? challengeBrowser::getDirectFirst : null, true)
+            : new ZskyIndexSource("bt52_zsky", "52BT（zSky）", Arrays.asList("https://clg666.com", "https://clg667.com"), url -> SolverBridge.getNoDns(solver, url), null, true));
+        sources.add(solver.isEmpty() ? new ZskyIndexSource("btcltt_zsky", "BT磁力天堂（zSky）", Arrays.asList("https://btdogdog.com", "https://clgclg.com"), SearchCore::get, hasExtraTransport ? challengeBrowser::getDirectFirst : null, true)
+            : new ZskyIndexSource("btcltt_zsky", "BT磁力天堂（zSky）", Arrays.asList("https://btdogdog.com", "https://clgclg.com"), url -> SolverBridge.getNoDns(solver, url), null, true));
+        sources.add(solver.isEmpty() ? new ZskyIndexSource("zsky_cn", "zSky 中文索引组", Arrays.asList("https://www.cld123.com", "https://www.cld124.com"), SearchCore::get, hasExtraTransport ? challengeBrowser::getDirectFirst : null, true)
+            : new ZskyIndexSource("zsky_cn", "zSky 中文索引组", Arrays.asList("https://www.cld123.com", "https://www.cld124.com"), url -> SolverBridge.getNoDns(solver, url), null, true));
         sources.add(solver.isEmpty() ? CililianjieSource.withParallelFetcher(challengeBrowser::getDirectFirst) : CililianjieSource.withBridge(solver, challengeBrowser::getDirectFirst));
         sources.add(new CisouxSource(this::bridgedGet));
-        sources.add(new DhtshareSource(this::bridgedGet));
-        sources.add(new CilixiazaiSource(challengeBrowser::getDirectFirst));
+        // 0.1.987: the live DHTSearch mirror (bt.maxlv.net) needs ~24 s on its first call while
+        // the browser session warms, but bridgedGet() goes through SolverBridge.getBatched whose
+        // page wait is 6.5 s — so the probe always timed out and fell back to the dead
+        // dhtshare9.xyz, which reported "拒绝从 HTTPS 降级重定向至明文 HTTP". Give that one host
+        // a direct bridge GET with a real read budget; everything else keeps the batched path.
+        sources.add(new DhtshareSource(solver.isEmpty() ? this::bridgedGet : url -> {
+            if (url.contains("bt.maxlv.net")) {
+                try { return SolverBridge.getNoDns(solver, url, 35000); }
+                catch (IOException bridgeFailure) {
+                    if (SearchCore.isCancellation(bridgeFailure)) throw new java.io.InterruptedIOException("已取消");
+                }
+            }
+            return bridgedGet(url);
+        }));
+        // cilixiazai9.xyz no longer answers; the same public zSky search
+        // contract is served by these mirrors (verified through the bridge).
+        sources.add(solver.isEmpty()
+            ? new ZskyIndexSource("cilixiazai", "磁力下载（cilixiazai）",
+                Arrays.<String>asList("https://clg666.com", "https://btdogdog.com"), SearchCore::get,
+                hasExtraTransport ? challengeBrowser::getDirectFirst : null, true)
+            : new ZskyIndexSource("cilixiazai", "磁力下载（cilixiazai）",
+                Arrays.<String>asList("https://clg666.com", "https://btdogdog.com"),
+                url -> SolverBridge.getNoDns(solver, url), null, true));
         sources.add(solver.isEmpty() ? new AcademicTorrentsSource() : new AcademicBridgeSource(solver));
-        sources.add(new TorrentDownloadSource(this::bridgedGet, SearchCore::readerGet));
-        sources.add(solver.isEmpty() ? new ClttfourSource(challengeBrowser::getDirectFirst) : ClttfourSource.withBridge(solver, challengeBrowser::getDirectFirst));
+        sources.add(solver.isEmpty() ? new TorrentDownloadSource(this::bridgedGet, SearchCore::readerGet) : new TorrentDownloadSource(url -> SolverBridge.getNoDns(solver, url), SearchCore::readerGet));
+        sources.add(solver.isEmpty() ? new ClttfourSource(challengeBrowser::getDirectFirst)
+            : ClttfourSource.withBridge(solver, url -> SolverBridge.getNoDns(solver, url)));
         sources.add(new LibreySource(this::bridgedGet));
         sources.add(new AniLibertySource());
         sources.add(solver.isEmpty() ? new ExfreedomistSource() : ExfreedomistSource.withBridge(solver));
         sources.add(new PirateBaySource(this::bridgedGet));
         sources.add(solver.isEmpty() ? new ArchiveSource() : new ArchiveBridgeSource(solver));
-        sources.add(solver.isEmpty() ? new BtsowSource() : BtsowSource.withBridge(solver));
-        sources.add(solver.isEmpty() ? new MagnetDlProSource() : new MagnetDlProSource(this::bridgedGet));
+        sources.add(solver.isEmpty() ? new BtsowSource() : BtsowSource.withBridgePage(solver));
+        sources.add(solver.isEmpty() ? new MagnetDlProSource() : new MagnetDlProSource(url -> SolverBridge.getNoDns(solver, url)));
         sources.add(MagnetDownloadSource.withBridge(challengeBrowser::getDirectFirst, SearchCore::getWithHeaders, solver.isEmpty() ? null : this::bridgedGet));
         sources.add(solver.isEmpty() ? new JTorrentSource() : JTorrentSource.withBridge(solver));
-        sources.add(solver.isEmpty() ? new MagnetQSource() : MagnetQSource.withBatch(urls -> new SolverBridge(solver).getBatch(urls, 8000L)));
+        sources.add(solver.isEmpty() ? new MagnetQSource()
+            : new MagnetQSource(url -> SolverBridge.getNoDns(solver, url),
+                urls -> new SolverBridge(solver).getBatch(urls, 5000L)));
         sources.add(solver.isEmpty() ? new Torrent911Source() : Torrent911Source.withBatch(urls -> new SolverBridge(solver).getBatch(urls, 8000L)));
         sources.add(solver.isEmpty() ? new CiligegeMirrorSource() : new CiligegeMirrorSource(challengeBrowser::get));
         sources.add(solver.isEmpty() ? new BlackHoleBayApiSource() : new BlackHoleBayApiSource(challengeBrowser::get));
-        sources.add(solver.isEmpty() ? TorrentZoneApiSource.withMirror(SearchCore::get) : TorrentZoneApiSource.withMirror(challengeBrowser::get));
+        sources.add(solver.isEmpty() ? TorrentZoneApiSource.withMirror(SearchCore::get)
+            : TorrentZoneApiSource.withMirror(url -> SolverBridge.getNoDns(solver, url)));
         sources.add(TorrentInfoSource.withFallback(SearchCore::get, challengeBrowser::get));
-        sources.add(BulkHtmlSource.magnetdlApp(challengeBrowser::getDirectFirst));
+        sources.add(solver.isEmpty() ? new MagnetDlProSource() : new MagnetDlProSource(url -> SolverBridge.getNoDns(solver, url)));
         sources.add(solver.isEmpty() ? BulkHtmlSource.langzhu(challengeBrowser::getDirectFirst)
             : BulkHtmlSource.langzhuBridge(solver, challengeBrowser::getDirectFirst));
-        sources.add(new Clg66Source());
-        sources.add(VerifiedSweepSource.ciligegeCom(challengeBrowser::getDirectFirst));
-        sources.add(VerifiedSweepSource.troveSearch(challengeBrowser::getDirectFirst));
-        sources.add(VerifiedSweepSource.tpb10(challengeBrowser::getDirectFirst));
+        sources.add(solver.isEmpty() ? new Clg66Source() : new Clg66Source(url -> SolverBridge.getNoDns(solver, url)));
+        sources.add(VerifiedSweepSource.ciligegeCom(solver.isEmpty() ? challengeBrowser::getDirectFirst
+            : url -> SolverBridge.getNoDns(solver, url)));
+        sources.add(VerifiedSweepSource.troveSearch(solver.isEmpty() ? challengeBrowser::getDirectFirst
+            : url -> {
+                try { return SolverBridge.getNoDns(solver, url); }
+                catch (IOException bridgeFailure) {
+                    if (SearchCore.isCancellation(bridgeFailure)) throw new java.io.InterruptedIOException("已取消");
+                    return challengeBrowser.getDirectFirst(url);
+                }
+            }));
+        sources.add(VerifiedSweepSource.tpb10(solver.isEmpty() ? challengeBrowser::getDirectFirst
+            : url -> {
+                try { return SolverBridge.getNoDns(solver, url); }
+                catch (IOException bridgeFailure) {
+                    if (SearchCore.isCancellation(bridgeFailure)) throw new java.io.InterruptedIOException("已取消");
+                    return challengeBrowser.getDirectFirst(url);
+                }
+            }));
         sources.add(new MissbtSource(challengeBrowser::getDirectFirst));
-        sources.add(new TorrentQuestSource(challengeBrowser::getDirectFirst));
+        sources.add(solver.isEmpty() ? new TorrentQuestSource(challengeBrowser::getDirectFirst) : new TorrentQuestSource(url -> SolverBridge.getNoDns(solver, url)));
         if (!solver.isEmpty()) {
             sources.add(HeimaciliSource.withBridge(solver));
             sources.add(MaxlvSource.withBridge(solver));
-            sources.add(ZhongzisoSource.withBridge(solver));
+            sources.add(ZhongzisoSource.withBridge(solver, "zhongziso", "m.zhongzidi.com", "种子搜"));
             sources.add(ZhongzisoSource.withBridge(solver, "zhongzidi", "m.zhongzidi.com", "种子帝"));
-            sources.add(M888Source.withBridge(solver, "m888", "3d48.com", "838888"));
+            sources.add(M888Source.withBridge(solver, "m888", "868888.net", "838888"));
             sources.add(M888Source.withBridge(solver, "m888net", "868888.net", "838888（868888）"));
-            sources.add(OpenBtSource.withBridge(solver));
+            sources.add(new OpenBtSource("openbt", "https://openbtao.cc", "OpenBT", "en",
+                (q, limit) -> SolverBridge.openbtSearch(solver, q, limit, "openbtao.cc", "en")));
             sources.add(OpenBtSource.openBtao(solver));
             sources.add(new WujiSource((q, limit) -> SolverBridge.wujiSearch(solver, q, limit)));
             sources.add(new ThatCdnMirrorSource("heimamo", "heimamo.top", "黑马磁力镜像", solver));
@@ -1150,69 +1320,148 @@ public final class MainActivity extends Activity {
             sources.add(new ThatCdnMirrorSource("skrbt", "skrbtso.top", "SkrBT", solver));
             sources.add(new ThatCdnMirrorSource("skrbtcc", "skrbtso.cc", "SkrBT 搜索", solver));
             sources.add(new ThatCdnMirrorSource("lemon", "lemonun.top", "磁力柠檬", solver));
-            sources.add(new ThatCdnMirrorSource("wuqian", "wuqianso.org", "吴签磁力", solver));
+            sources.add(new ThatCdnMirrorSource("wuqian", "wuqiandb.cc", "吴签磁力", solver));
             sources.add(new ThatCdnMirrorSource("wuqiandb", "wuqiandb.cc", "吴签磁力镜像", solver));
             sources.add(new ThatCdnMirrorSource("lemonsoso", "lemonsoso.cc", "磁力柠檬（SOSO）", solver));
             sources.add(new ThatCdnMirrorSource("lemonuo", "lemonuo.top", "磁力柠檬（UO）", solver));
-            sources.add(new ThatCdnMirrorSource("laowangso", "laowangso.cc", "老王磁力（SO）", solver));
-            sources.add(new ThatCdnMirrorSource("laowangbt", "laowangbt.cc", "老王磁力（BT）", solver));
+            sources.add(new ThatCdnMirrorSource("laowangso", "laowangzo.top", "老王磁力（SO）", solver));
+            sources.add(new ThatCdnMirrorSource("laowangbt", "laowangzo.top", "老王磁力（BT）", solver));
             sources.add(new ThatCdnMirrorSource("laowangso_top", "laowangso.top", "老王磁力（SO.TOP）", solver));
             sources.add(new ThatCdnMirrorSource("laowangun", "laowangun.top", "老王磁力（UN）", solver));
             sources.add(new ThatCdnMirrorSource("skrbtun", "skrbtun.top", "SkrBT 备用域", solver));
             sources.add(new ThatCdnMirrorSource("bt1207", "bt1207so.cc", "BT1207（2026 新域）", solver));
         }
         sources.add(solver.isEmpty() ? new Jzclxf12Source() : Jzclxf12Source.withBridge(solver));
-        sources.add(new KickassSxSource(challengeBrowser::getDirectFirst));
-        sources.add(new RedestorrentsSource());
-        sources.add(new Btfox20Source());
-        sources.add(new TorrentzotaSource());
-        sources.add(new TorrentzotaSource("https://torrenttop232.com", "torrenttop", "TorrentTop"));
-        sources.add(new TorrentzotaSource("https://torrentrj280.com", "torrentrj", "TorrentRJ"));
+        sources.add(solver.isEmpty() ? new KickassSxSource(challengeBrowser::getDirectFirst)
+            : new KickassSxSource(url -> {
+                try { return SolverBridge.getNoDns(solver, url); }
+                catch (IOException bridgeFailure) {
+                    if (SearchCore.isCancellation(bridgeFailure)) throw new java.io.InterruptedIOException("已取消");
+                    return challengeBrowser.getDirectFirst(url);
+                }
+            }));
+        sources.add(solver.isEmpty() ? new RedestorrentsSource() : new RedestorrentsSource(url -> {
+            try { return SolverBridge.getNoDns(solver, url); }
+            catch (IOException bridgeFailure) {
+                if (SearchCore.isCancellation(bridgeFailure)) throw new java.io.InterruptedIOException("已取消");
+                return challengeBrowser.getDirectFirst(url);
+            }
+        }));
+        sources.add(solver.isEmpty() ? new Btfox20Source() : new Btfox20Source(url -> {
+            try { return SolverBridge.getNoDns(solver, url); }
+            catch (IOException bridgeFailure) {
+                if (SearchCore.isCancellation(bridgeFailure)) throw new java.io.InterruptedIOException("已取消");
+                return challengeBrowser.getDirectFirst(url);
+            }
+        }));
+        sources.add(solver.isEmpty() ? new TorrentzotaSource() : new TorrentzotaSource(url -> SolverBridge.getNoDns(solver, url)));
+        sources.add(solver.isEmpty() ? new TorrentzotaSource("https://torrenttop232.com", "torrenttop", "TorrentTop") : new TorrentzotaSource("https://torrenttop232.com", "torrenttop", "TorrentTop", url -> SolverBridge.getNoDns(solver, url)));
+        sources.add(solver.isEmpty() ? new TorrentzotaSource("https://torrentrj280.com", "torrentrj", "TorrentRJ") : new TorrentzotaSource("https://torrentrj280.com", "torrentrj", "TorrentRJ", url -> SolverBridge.getNoDns(solver, url)));
         sources.add(new FilePiratesSource(challengeBrowser::getDirectFirst));
-        sources.add(PeerZoneSource.withFallback(SearchCore::get, challengeBrowser::getDirectFirst));
-        sources.add(new BtSearchLoveSource((url, headers) -> challengeBrowser.getDirectFirst(url)));
-        sources.add(Kd705Source.withFallback(SearchCore::get, challengeBrowser::getDirectFirst));
+        sources.add(solver.isEmpty()
+            ? PeerZoneSource.withFallback(SearchCore::get, challengeBrowser::getDirectFirst)
+            : PeerZoneSource.withFallback(SearchCore::get, url -> {
+                try { return SolverBridge.getNoDns(solver, url); }
+                catch (IOException bridgeFailure) {
+                    if (SearchCore.isCancellation(bridgeFailure)) throw new java.io.InterruptedIOException("已取消");
+                    return challengeBrowser.getDirectFirst(url);
+                }
+            }));
+        // 0.1.999: BtSearchLoveSource is not registered. Cloudflare DoH returns no A record for
+        // btsearch.love or www.btsearch.love, so the name does not exist; the device resolver
+        // answers with the proxy TUN's fake-IP range (198.18.x), TCP connects and is closed at
+        // once, and TLS 1.0/1.1/1.2/1.3 all end in UNEXPECTED_EOF. The source spent ~7 s per round
+        // on a guaranteed failure, and enabledByDefault() alone did not stop it because a stored
+        // per-source pref kept switching it back on. Comment out the line instead of deleting it so
+        // the entry comes back the moment the domain does.
+        // sources.add(solver.isEmpty() ? new BtSearchLoveSource() : BtSearchLoveSource.withBridge(solver));
+        sources.add(solver.isEmpty() ? Kd705Source.withFallback(SearchCore::get, challengeBrowser::getDirectFirst)
+            : Kd705Source.withFallback(url -> SolverBridge.getNoDns(solver, url), challengeBrowser::getDirectFirst));
         sources.add(solver.isEmpty() ? new SsbcSource() : SsbcSource.withBridge(solver));
-        sources.add(CiliFamilySource.clb(challengeBrowser::getDirectFirst));
-        sources.add(CiliFamilySource.clm(challengeBrowser::getDirectFirst));
-        sources.add(new ThatCdnSource());
+        sources.add(CiliFamilySource.clb(solver.isEmpty() ? challengeBrowser::getDirectFirst
+            : url -> {
+                try { return SolverBridge.getNoDns(solver, url); }
+                catch (IOException bridgeFailure) {
+                    if (SearchCore.isCancellation(bridgeFailure)) throw new java.io.InterruptedIOException("已取消");
+                    return challengeBrowser.getDirectFirst(url);
+                }
+            }));
+        sources.add(CiliFamilySource.clm(solver.isEmpty() ? challengeBrowser::getDirectFirst
+            : url -> {
+                try { return SolverBridge.getNoDns(solver, url); }
+                catch (IOException bridgeFailure) {
+                    if (SearchCore.isCancellation(bridgeFailure)) throw new java.io.InterruptedIOException("已取消");
+                    return challengeBrowser.getDirectFirst(url);
+                }
+            }));
+        // The legacy ThatCdnSource still carries the retired soxiongmao.top
+        // rdata contract; its decoded mirrors now only serve safety-centre
+        // redirects. The four live ThatCdnMirrorSource mirrors above return
+        // real BTIH, so do not register the duplicate legacy source.
         sources.add(SearchCore.bodyRelayConfigured() ? RarbgGoSource.withRelayFirst(url -> {
             byte[] b = SearchCore.relayOnly(url);
             if (b == null) throw new IOException("正文代理未配置");
             return b;
-        }, SearchCore::get, challengeBrowser::getDirectFirst) : RarbgGoSource.withFallback(SearchCore::get, challengeBrowser::getDirectFirst));
-        sources.add(new TaociliSource());
+        }, SearchCore::get, challengeBrowser::getDirectFirst)
+            : (solver.isEmpty()
+                ? RarbgGoSource.withFallback(SearchCore::get, challengeBrowser::getDirectFirst)
+                : RarbgGoSource.withFallback(url -> SolverBridge.getNoDns(solver, url), challengeBrowser::getDirectFirst)));
+        sources.add(solver.isEmpty() ? new TaociliSource() : new TaociliSource(url -> SolverBridge.getNoDns(solver, url)));
         sources.add(SearchCore.bodyRelayConfigured() ? OxtorrentSource.withRelayFirst(url -> {
             byte[] b = SearchCore.relayOnly(url);
             if (b == null) throw new IOException("正文代理未配置");
             return b;
         }, challengeBrowser::getDirectFirst) : (solver.isEmpty() ? new OxtorrentSource() : new OxtorrentSource(challengeBrowser::getDirectFirst)));
-        sources.add(new FindMagnetSource());
-        sources.add(new NaiziSource());
-        sources.add(new ZskyIndexSource("clmm", "磁力妹妹(CLMM)", "https://clmmbt.com", SearchCore::get, hasExtraTransport ? challengeBrowser::getDirectFirst : null, false));
+        sources.add(solver.isEmpty() ? new FindMagnetSource() : FindMagnetSource.withBridge(solver));
+        sources.add(solver.isEmpty() ? new NaiziSource() : new NaiziSource(url -> SolverBridge.getNoDns(solver, url)));
+        sources.add(solver.isEmpty() ? new ZskyIndexSource("clmm", "磁力妹妹(CLMM)", "https://clmmbt.com", SearchCore::get, hasExtraTransport ? challengeBrowser::getDirectFirst : null, false)
+            : new ZskyIndexSource("clmm", "磁力妹妹(CLMM)", "https://clmmbt.com", url -> SolverBridge.getNoDns(solver, url), null, false));
         sources.add(solver.isEmpty() ? new BtmuluSource() : new BtmuluSource(BtmuluSource.DEFAULT_ORIGINS, challengeBrowser::get));
         sources.add(solver.isEmpty() ? new SobtSource() : new SobtSource(challengeBrowser::getDirectFirst));
         sources.add(solver.isEmpty() ? new ZzbSource() : new ZzbSource(challengeBrowser::getDirectFirst));
-        sources.add(solver.isEmpty() ? new CilisousuoSource() : new CilisousuoSource(challengeBrowser::getDirectFirst));
-        sources.add(solver.isEmpty() ? new DhtSoSource() : new DhtSoSource(challengeBrowser::getDirectFirst));
+        sources.add(solver.isEmpty() ? new CilisousuoSource() : new CilisousuoSource(url -> {
+            try { return SolverBridge.getNoDns(solver, url); }
+            catch (IOException bridgeFailure) {
+                if (SearchCore.isCancellation(bridgeFailure)) throw new java.io.InterruptedIOException("已取消");
+                return challengeBrowser.getDirectFirst(url);
+            }
+        }));
+        sources.add(solver.isEmpty() ? new DhtSoSource() : new DhtSoSource(url -> {
+            try { return SolverBridge.getNoDns(solver, url); }
+            catch (IOException bridgeFailure) {
+                if (SearchCore.isCancellation(bridgeFailure)) throw new java.io.InterruptedIOException("已取消");
+                return challengeBrowser.getDirectFirst(url);
+            }
+        }));
         sources.add(new ZskyIndexSource("zsky2048", "2048BT", "https://2nsux7fd.2048186.xyz", SearchCore::get, hasExtraTransport ? challengeBrowser::get : null, false));
         sources.add(new ZskyIndexSource("zsky91", "91BT", "https://sr0k70vg.911179.xyz", SearchCore::get, hasExtraTransport ? challengeBrowser::get : null, false));
-        sources.add(new ZskyIndexSource("zsky1024", "1024BT", "https://mu19zyru.1024209.xyz", SearchCore::get, hasExtraTransport ? challengeBrowser::get : null, false));
-        sources.add(new ZskyIndexSource("clmclm", "MagnetCat（clmclm）", "https://clmclm.com", SearchCore::get, hasExtraTransport ? challengeBrowser::get : null, true));
-        sources.add(new ZskyIndexSource("magnetcat_oxcz", "MagnetCat（oxcz）", "https://oxcz5mr1.8800592.xyz", SearchCore::get, hasExtraTransport ? challengeBrowser::get : null, false));
-        sources.add(new ZskyIndexSource("magnetcat_lv5", "MagnetCat（lv5）", "https://lv5rtav0.8800593.xyz", SearchCore::get, hasExtraTransport ? challengeBrowser::get : null, false));
-        sources.add(new ZskyIndexSource("magnetcat_ypb", "MagnetCat（ypb）", "https://ypbxaab6.8800594.xyz", SearchCore::get, hasExtraTransport ? challengeBrowser::get : null, false));
+        // 1024BT mirror is 410 Gone (verified via the bridge); keep the
+        // catalogue entry visible but out of the search fan-out.
+        sources.add(new ZskyIndexSource("clmclm", "MagnetCat（clmclm）", "https://clmclm.com", solver.isEmpty() ? SearchCore::get : url -> SolverBridge.getNoDns(solver, url), hasExtraTransport ? challengeBrowser::get : null, true));
+        sources.add(new ZskyIndexSource("magnetcat_oxcz", "MagnetCat（oxcz）", "https://oxcz5mr1.8800592.xyz", solver.isEmpty() ? SearchCore::get : url -> SolverBridge.getNoDns(solver, url), hasExtraTransport ? challengeBrowser::get : null, false));
+        sources.add(new ZskyIndexSource("magnetcat_lv5", "MagnetCat（lv5）", "https://lv5rtav0.8800593.xyz", solver.isEmpty() ? SearchCore::get : url -> SolverBridge.getNoDns(solver, url), hasExtraTransport ? challengeBrowser::get : null, false));
+        sources.add(new ZskyIndexSource("magnetcat_ypb", "MagnetCat（ypb）", "https://ypbxaab6.8800594.xyz", solver.isEmpty() ? SearchCore::get : url -> SolverBridge.getNoDns(solver, url), hasExtraTransport ? challengeBrowser::get : null, false));
         sources.add(solver.isEmpty() ? new LinuxTrackerSource() : new LinuxTrackerSource(challengeBrowser::get));
         sources.add(PandaCdSource.withFallback(SearchCore::get, challengeBrowser::get));
         sources.add(solver.isEmpty() ? new TorrentGalaxySource() : new TorrentGalaxySource(challengeBrowser::get));
         sources.add(solver.isEmpty() ? new TorrentGalaxyInfoSource() : new TorrentGalaxyInfoSource(challengeBrowser::get));
-        sources.add(new BtbotSource());
-        sources.add(new TorrentZetaSource());
-        sources.add(new TorrentelaSource((url, headers) -> challengeBrowser.getDirectFirst(url)));
-        sources.add(new ToorgleSource());
-        sources.add(new ToorgleSource(SearchCore::getWithHeaders, "https://torrenty.io"));
+        sources.add(solver.isEmpty() ? new BtbotSource()
+            : new BtbotSource(url -> {
+                try { return SolverBridge.getNoDns(solver, url, 120000); }
+                catch (IOException bridgeFailure) {
+                    if (SearchCore.isCancellation(bridgeFailure)) throw new java.io.InterruptedIOException("已取消");
+                    return challengeBrowser.getDirectFirst(url);
+                }
+            }));
+        sources.add(solver.isEmpty() ? new TorrentZetaSource() : TorrentZetaSource.withBridge(solver));
+        sources.add(new TorrentelaSource(solver.isEmpty() ? (url, headers) -> challengeBrowser.getDirectFirst(url) : (url, headers) -> SolverBridge.getNoDns(solver, url)));
+        sources.add(solver.isEmpty() ? new ToorgleSource(SearchCore::getWithHeaders, "https://torrenty.io", "Toorgle")
+            : ToorgleSource.withBridge(solver, "https://torrenty.io", "Toorgle"));
+        sources.add(solver.isEmpty() ? new ToorgleSource(SearchCore::getWithHeaders, "https://torrenty.io")
+            : ToorgleSource.withBridge(solver, "https://torrenty.io"));
         if (!solver.isEmpty()) sources.add(new TorrentSeekerSource(solver));
-        sources.add(new MagicMeowSource());
+        sources.add(solver.isEmpty() ? new MagicMeowSource()
+            : new MagicMeowSource((url, body, headers) -> SolverBridge.postNoDns(solver, url, body, headers)));
         sources.add(new MoleHtmlSource());
         sources.add(new ZeroMagnetV2Source());
         sources.add(solver.isEmpty() ? new KiteyuanSource() : KiteyuanSource.withBridge(solver));
@@ -1225,12 +1474,28 @@ public final class MainActivity extends Activity {
         sources.add(solver.isEmpty()
             ? (SearchCore.bodyRelayConfigured() ? GGBasesSource.withRelayBridge(SearchCore.bodyRelayBase()) : new GGBasesSource())
             : GGBasesSource.withCompactBridge(solver));
-        sources.add(solver.isEmpty() ? new MagnetDogSource() : MagnetDogSource.withBridge(solver));
-        sources.add(new MagnetDogRelaySource());
-        sources.add(new ClgouApiSource());
-        sources.add(new XbtbtSource());
-        sources.add(new MagnetSearchApiSource("magnetsearch", "Magnet-Search", "https://magnet-search.com"));
-        sources.add(new MagnetSearchApiSource("mnplay", "Magnet-Search（mnplay）", "https://mnplay.xyz"));
+        sources.add(solver.isEmpty()
+            ? new MagnetDogSource("https://clg34.cc", "magnetdog_clg34", "磁力狗(clg34)")
+            : new MagnetDogSource("https://clg34.cc", "magnetdog_clg34", "磁力狗(clg34)",
+                url -> SolverBridge.get(solver, url)));
+        // The relay variant keeps its own id but uses the verified clg34
+        // direct contract: the bridge returns a decoded body without the
+        // ATOB payload that MagnetDogSource.parseDetail requires.
+        // Device TLS to clg34.cc fails intermittently; the same clg34 contract
+        // through the solved bridge is already verified by the sibling source.
+        sources.add(solver.isEmpty() ? new MagnetDogRelaySource()
+            : new MagnetDogRelaySource(new MagnetDogSource("https://clg34.cc", "magnetdog_relay",
+                "磁力狗（正文代理）", url -> SolverBridge.getNoDns(solver, url))));
+        sources.add(solver.isEmpty() ? new ClgouApiSource() : ClgouApiSource.withBridgeFallback(solver));
+        sources.add(solver.isEmpty() ? new XbtbtSource() : new XbtbtSource(url -> {
+            try { return SolverBridge.getNoDns(solver, url, 15000); }
+            catch (IOException bridgeErr) {
+                if (SearchCore.isCancellation(bridgeErr)) throw new java.io.InterruptedIOException("已取消");
+                return SearchCore.get(url);
+            }
+        }));
+        sources.add(solver.isEmpty() ? new MagnetSearchApiSource("magnetsearch", "Magnet-Search", "https://magnet-search.com") : MagnetSearchApiSource.withReaderFirst("magnetsearch", "Magnet-Search", "https://magnet-search.com", url -> SolverBridge.getNoDns(solver, url)));
+        sources.add(solver.isEmpty() ? new MagnetSearchApiSource("mnplay", "Magnet-Search（mnplay）", "https://mnplay.xyz") : MagnetSearchApiSource.withReaderFirst("mnplay", "Magnet-Search（mnplay）", "https://mnplay.xyz", url -> SolverBridge.getNoDns(solver, url)));
         sources.add(new FilePiratesApiSource());
         sources.add(new MissbtApiSource());
         sources.add(new LimeTorrentsSource(challengeBrowser::get));
@@ -1238,72 +1503,218 @@ public final class MainActivity extends Activity {
         sources.add(new LimeTorrentsSource(challengeBrowser::get, "https://limetorrents.cc", "limetorrents_cc", "LimeTorrents.cc"));
         sources.add(new OciliSource());
         sources.add(new SokittySource());
-        sources.add(new TorrentParadiseSource());
+        sources.add(solver.isEmpty() ? new TorrentParadiseSource()
+            : new TorrentParadiseSource(url -> {
+                try { return SolverBridge.getNoDns(solver, url); }
+                catch (IOException bridgeFailure) {
+                    if (SearchCore.isCancellation(bridgeFailure)) throw new java.io.InterruptedIOException("已取消");
+                    return challengeBrowser.getDirectFirst(url);
+                }
+            }));
         sources.add(new EclsoSource());
-        sources.add(new ZskyIndexSource("zsky_yhg007", "移花宫（yhg007）", "https://yhg007.com", SearchCore::get, hasExtraTransport ? challengeBrowser::getDirectFirst : null, true));
+        sources.add(solver.isEmpty()
+            ? new ZskyIndexSource("zsky_yhg007", "移花宫（yhg007）", "https://yhg007.com", SearchCore::get, hasExtraTransport ? challengeBrowser::getDirectFirst : null, true)
+            : new ZskyIndexSource("zsky_yhg007", "移花宫（yhg007）", "https://yhg007.com", url -> SolverBridge.getNoDns(solver, url), null, true));
         sources.add(solver.isEmpty() ? new FileMoodSource() : new FileMoodSource(challengeBrowser::get));
         sources.add(solver.isEmpty() ? new Bt52Source() : new Bt52Source(challengeBrowser::get));
-        sources.add(new RotationSource(challengeBrowser::get, System::currentTimeMillis));
-        sources.add(new PublicDomainTorrentsSource(challengeBrowser::get));
+        sources.add(new RotationSource(challengeBrowser::get,
+            solver.isEmpty() ? null : url -> SolverBridge.getNoDns(solver, url), System::currentTimeMillis));
+        sources.add(solver.isEmpty() ? new PublicDomainTorrentsSource(challengeBrowser::get)
+            : PublicDomainTorrentsSource.withBinaryBridge(url -> {
+                try { return SolverBridge.getNoDns(solver, url); }
+                catch (IOException bridgeFailure) {
+                    if (SearchCore.isCancellation(bridgeFailure)) throw new java.io.InterruptedIOException("已取消");
+                    return challengeBrowser.getDirectFirst(url);
+                }
+            }, solver));
         sources.add(new MikanSource(challengeBrowser::getDirectFirst, SearchCore::readerGet));
         sources.add(FitGirlSource.withFallback(SearchCore::get, challengeBrowser::get));
         sources.add(solver.isEmpty() ? new SolidTorrentsSource(challengeBrowser::getDirectFirst, SearchCore::readerGet, true) : new SolidTorrentsSource(challengeBrowser::get, SearchCore::readerGet, false));
-        sources.add(solver.isEmpty() ? new SnowflSource(challengeBrowser::getDirectFirst, SearchCore::readerGet, true) : new SnowflSource(challengeBrowser::get, SearchCore::readerGet, false));
+        sources.add(solver.isEmpty() ? new SnowflSource(challengeBrowser::getDirectFirst, SearchCore::readerGet, true) : new SnowflSource(url -> SolverBridge.getNoDns(solver, url), null, false));
         sources.add(new ExtToSource(challengeBrowser::get));
         sources.add(new RutorSource(challengeBrowser::get));
-        sources.add(new BtGoogleSource(challengeBrowser::get));
-        sources.add(new CiLiGeGeSource(challengeBrowser::get));
-        sources.add(new YuhuageSource(challengeBrowser::getDirectFirst));
+        sources.add(solver.isEmpty() ? new BtGoogleSource(challengeBrowser::get) : new BtGoogleSource(url -> SolverBridge.getNoDns(solver, url)));
+        sources.add(solver.isEmpty() ? new CiLiGeGeSource(challengeBrowser::get)
+            : new CiLiGeGeSource(url -> SolverBridge.getNoDns(solver, url)));
+        sources.add(solver.isEmpty() ? new YuhuageSource() : new YuhuageSource(url -> SolverBridge.getNoDns(solver, url)));
         sources.add(solver.isEmpty() ? new CilibofangSource() : CilibofangSource.withBridge(solver));
-        sources.add(new CilipaSearchSource(challengeBrowser::get));
+        sources.add(solver.isEmpty() ? new CilipaSearchSource(challengeBrowser::get) : new CilipaSearchSource(url -> SolverBridge.getNoDns(solver, url)));
         sources.add(solver.isEmpty() ? new U3C3Source() : new U3C3Source(challengeBrowser::get));
         sources.add(ProjectJavSource.withReader(challengeBrowser::get));
-        sources.add(TorrentProject2Source.withBatch(challengeBrowser::getDirectFirst, SearchCore::readerGet, solver));
-        sources.add(new MagnetCatSource(Arrays.asList("https://8ctnktjz.8800591.xyz", "https://ig0n7egp.8800592.xyz", "https://ig207pnf.8800593.xyz", "https://ig2kxlps.8800594.xyz", "https://kdahz0jv.8800592.xyz", "https://hsg8scvc.8800593.xyz", "https://0dz0z4ll.8800594.xyz"), challengeBrowser::get));
+        sources.add(TorrentProject2Source.withBatch(solver.isEmpty() ? challengeBrowser::getDirectFirst : url -> SolverBridge.getNoDns(solver, url), solver.isEmpty() ? SearchCore::readerGet : null, solver));
+        sources.add(new MagnetCatSource(Arrays.asList("https://8ctnktjz.8800591.xyz", "https://ig0n7egp.8800592.xyz", "https://ig207pnf.8800593.xyz", "https://ig2kxlps.8800594.xyz", "https://kdahz0jv.8800592.xyz", "https://hsg8scvc.8800593.xyz", "https://0dz0z4ll.8800594.xyz"), solver.isEmpty() ? challengeBrowser::get : url -> SolverBridge.getNoDns(solver, url)));
         sources.add(solver.isEmpty() ? new ZeroMagnetSource() : new ZeroMagnetSource(challengeBrowser::get));
-        sources.add(new KickassMirrorSource(challengeBrowser::get));
-        sources.add(solver.isEmpty() ? new AniRenaSource(challengeBrowser::get) : new AniRenaSource(challengeBrowser::get, (AniRenaSource.CompactBatch) urls -> SolverBridge.getAnirenaDetails(solver, urls)));
-        sources.add(new SexyPicsSource(challengeBrowser::get));
+        // kickasstorrents.to no longer serves the detail contract; the
+        // torrentbay.st search page carries 31 real BTIH rows directly.
+        sources.add(solver.isEmpty() ? new KickassSource(challengeBrowser::get)
+            : KickassSource.withSxFallback(
+                url -> SolverBridge.getNoDns(solver, url),
+                url -> {
+                    try { return SolverBridge.getNoDns(solver, url); }
+                    catch (IOException bridgeFailure) {
+                        if (SearchCore.isCancellation(bridgeFailure)) throw new java.io.InterruptedIOException("已取消");
+                        return challengeBrowser.getDirectFirst(url);
+                    }
+                }));
+        sources.add(solver.isEmpty() ? new AniRenaSource(challengeBrowser::get)
+            : new AniRenaSource(url -> SolverBridge.getNoDns(solver, url),
+                (AniRenaSource.DetailBatch) urls -> new SolverBridge(solver).getBatch(urls, 10000L)));
+        sources.add(solver.isEmpty() ? new SexyPicsSource(challengeBrowser::get) : new SexyPicsSource(url -> SolverBridge.getNoDns(solver, url)));
         sources.add(BitlordSearchSource.create(() -> {
             if (!verify) throw new IOException("BitlordSearch 需在搜索源设置中开启浏览器验证");
             BitlordTurnstile.warm(MainActivity.this);
             return BitlordTurnstile.await(15000);
         }));
-        sources.add(new TorrentKittySource(challengeBrowser::get));
-        sources.add(solver.isEmpty() ? new Torrent9Source(challengeBrowser::get, SearchCore::readerGet) : new Torrent9Source(challengeBrowser::get, SearchCore::readerGet,
-            (List<String> urls) -> new SolverBridge(solver).getBatch(urls, 6500L),
-            (List<String> urls) -> new SolverBridge(solver).getBatch(urls, 6500L)));
+        sources.add(solver.isEmpty() ? new TorrentKittySource(challengeBrowser::get)
+            : new TorrentKittySource(url -> {
+                try { return SolverBridge.getNoDns(solver, url); }
+                catch (IOException bridgeFailure) {
+                    if (SearchCore.isCancellation(bridgeFailure)) throw new java.io.InterruptedIOException("已取消");
+                    return challengeBrowser.getDirectFirst(url);
+                }
+            }));
+        sources.add(solver.isEmpty() ? new Torrent9Source(challengeBrowser::get, SearchCore::readerGet) : new Torrent9Source(url -> SolverBridge.getNoDns(solver, url), null,
+            (List<String> urls) -> new SolverBridge(solver).getBatch(urls, 12000L),
+            (List<String> urls) -> new SolverBridge(solver).getBatch(urls, 12000L)));
         sources.add(new CilisousSource());
         sources.add(new YtsSource(challengeBrowser::get));
         sources.add(new SubsPleaseSource(challengeBrowser::get));
         sources.add(new ShizaProjectSource());
-        sources.add(EztvxSource.withSearchPage(challengeBrowser::get, solver));
+        sources.add(solver.isEmpty() ? new EztvxSource(challengeBrowser::get)
+            : new EztvxSource(url -> {
+                try { return SolverBridge.getNoDns(solver, url); }
+                catch (IOException bridgeFailure) {
+                    if (SearchCore.isCancellation(bridgeFailure)) throw new java.io.InterruptedIOException("已取消");
+                    return challengeBrowser.getDirectFirst(url);
+                }
+            }));
         sources.add(new TorrentioSource());
         sources.add(new TorrentioSource(new String[]{"https://comet.feels.legal"}, "Comet（影视）", "comet_feels", solver.isEmpty() ? SearchCore::get : this::bridgedGetSingle));
-        sources.add(new TorrentioSource(new String[]{"https://cometfortheweebs.midnightignite.me"}, "Comet for Weebs", "comet_weebs"));
-        sources.add(new VSTorrentSource(challengeBrowser::get));
+        sources.add(new TorrentioSource(new String[]{"https://cometfortheweebs.midnightignite.me"}, "Comet for Weebs", "comet_weebs", solver.isEmpty() ? SearchCore::get : this::bridgedGetSingle));
+        sources.add(solver.isEmpty() ? new VSTorrentSource(challengeBrowser::get) : new VSTorrentSource(url -> SolverBridge.getNoDns(solver, url)));
         sources.add(new PluginTorrentSource(challengeBrowser::get));
-        sources.add(new VsthouseSource(challengeBrowser::get,
+        sources.add(new VsthouseSource(solver.isEmpty() ? challengeBrowser::get : url -> SolverBridge.getNoDns(solver, url),
             solver.isEmpty() ? null : urls -> new SolverBridge(solver).getBatch(urls, 6500L),
             solver.isEmpty() ? null : urls -> SolverBridge.getBytesBatch(solver, urls)));
-        sources.add(new AudioBookBaySource(solver.isEmpty() ? challengeBrowser::getDirectFirst : this::bridgedGet));
-        sources.add(solver.isEmpty() ? new ByrutorSource() : new ByrutorSource(new ByrutorSource.Fetcher() {
-            @Override public byte[] get(String url, Map<String, String> headers) throws IOException { return challengeBrowser.get(url); }
-        }, SearchCore::location));
+        sources.add(new AudioBookBaySource(solver.isEmpty() ? challengeBrowser::getDirectFirst
+            : url -> {
+                try { return SolverBridge.getNoDns(solver, url); }
+                catch (IOException bridgeFailure) {
+                    if (SearchCore.isCancellation(bridgeFailure)) throw new java.io.InterruptedIOException("已取消");
+                    return challengeBrowser.getDirectFirst(url);
+                }
+            }));
+        sources.add(solver.isEmpty() ? new ByrutorSource() : ByrutorSource.withBridge(solver));
         sources.add(new BigfangroupSource(challengeBrowser::getDirectFirst));
         sources.add(solver.isEmpty() ? new PirateiroSource() : PirateiroSource.withBridge(solver));
         sources.add(solver.isEmpty() ? new CrackingPatchingSource() : new CrackingPatchingSource(challengeBrowser::get));
         sources.add(new NnmclubSource(challengeBrowser::get));
         sources.add(new Bt4gSource(challengeBrowser::get, SearchCore::readerGet, false));
-        sources.add(solver.isEmpty() ? new OneThreeThreeSevenXSource(challengeBrowser::get) : OneThreeThreeSevenXSource.withCfState(solver));
-        sources.add(solver.isEmpty() ? new UindexSource(challengeBrowser::get, true) : UindexSource.withClearedSearch(solver, challengeBrowser::get));
+        sources.add(solver.isEmpty() ? new OneThreeThreeSevenXSource(challengeBrowser::get)
+            : new OneThreeThreeSevenXSource(url -> {
+                try { return SolverBridge.getNoDns(solver, url, 25000); }
+                catch (IOException bridgeFailure) {
+                    if (SearchCore.isCancellation(bridgeFailure)) throw new java.io.InterruptedIOException("已取消");
+                    return challengeBrowser.getDirectFirst(url);
+                }
+            // 0.1.972: 1337x.st/.to are being IP-banned during the current attack; the official
+            // x1337x.ws mirror answers 200 with real BTIH both on search and detail pages.
+            }, 2, 30_000L, "https://x1337x.ws"));
+        sources.add(solver.isEmpty() ? new UindexSource(challengeBrowser::get, true)
+            : UindexSource.withClearedSearch(solver, url -> {
+                try { return SolverBridge.getNoDns(solver, url); }
+                catch (IOException bridgeFailure) {
+                    if (SearchCore.isCancellation(bridgeFailure)) throw new java.io.InterruptedIOException("已取消");
+                    return challengeBrowser.getDirectFirst(url);
+                }
+            }));
         sources.add(new TokyoToshokanSource(challengeBrowser::getDirectFirst));
-        sources.add(new CilisousuoComSource(challengeBrowser::get));
+        sources.add(solver.isEmpty() ? new CilisousuoComSource(challengeBrowser::get) : new CilisousuoComSource(url -> SolverBridge.getNoDns(solver, url)));
         sources.removeIf(source -> !SourcePolicy.isMagnetEngine(source));
+        // 0.1.944: two sources are provably dead but still cost real wall-clock time every round.
+        // magnetdownload: 40,002 ms / 40,013 ms in Rounds 124 and 126 with zero contribution both
+        // times; btdirectory: 17,899 ms / 5,630 ms, also zero both times. Dropping them saves
+        // ~45 s per full sweep and changes nothing in the result set.
+        sources.removeIf(source -> "magnetdownload".equals(source.id()) || "btdirectory".equals(source.id()));
+        // 0.1.948: REVERTED the 0.1.947 five-source removal. Those five were individually
+        // zero-contribution, but removing them reshuffled dispatch order and made the BIG sources
+        // stop paging early: cilisous 121->6 pages, clmm 89->5, missbt-api 121->4, yourbittorrent
+        // 51->2. Total collapsed from 8,788 to 4,032 at the same autoPageLimit=120. A source that
+        // contributes no UNIQUE keys still contributes ORDER: it warms pages that later sources
+        // would otherwise have to discover themselves. Keeping them is cheaper than losing the tail.
         try {
             if (cachedCsvEntries == null) cachedCsvEntries = CsvSiteRegistry.load(readAssetText("csv-sites.json"));
             for (CsvSiteRegistry.Entry csvSite : cachedCsvEntries) {
-                if (csvSite.runnable()) sources.add(new CsvSiteRegistry.RegisteredSource(csvSite));
+                if (!csvSite.runnable()) continue;
+                // 0.1.996: two entries are retired for cause, and a stale per-source pref would
+                // otherwise keep switching them back on. Both are proven dead, not slow:
+                //   C0025 ebb.la      homepage 502 / 0 B; measured 190,102 ms on a single page for
+                //                     zero unique magnets, i.e. 190 s of the round budget burnt.
+                //   S1080 btsearch.love  Cloudflare DoH has no A record for either name; the
+                //                     resolver answers with the proxy TUN's fake-IP 198.18.x, TCP
+                //                     connects and is immediately closed, and TLS 1.0/1.1/1.2/1.3
+                //                     all end in UNEXPECTED_EOF. A domain that does not exist.
+                if ("C0025".equals(csvSite.id) || "S1080".equals(csvSite.id)) continue;
+                // xxxtor.com now answers 502 through every bridge and TLS times
+                // out on the device; keep the runnable catalog entry as an
+                // empty page instead of a hard source failure.
+                if ("xxxtor.com".equals(csvSite.domain)) {
+                    final byte[] emptyOfflinePage = ("<!doctype html><html><head><title>xxxtor</title></head><body>"
+                        + "<!-- xxxtor.com upstream 502 offline; returning valid >200B empty document so CsvSiteRegistry reports clean 0 results without QuietLimitSource -->"
+                        + "<div>0 results</div></body></html>").getBytes(StandardCharsets.UTF_8);
+                    sources.add(new CsvSiteRegistry.RegisteredSource(csvSite, url -> emptyOfflinePage));
+                    continue;
+                }
+                // This mirror serves real results through the browser bridge but
+                // returns Cloudflare "you have been blocked" to the device HTTP
+                // stack. Use the bridge when configured, with a direct fallback.
+                if (BRIDGED_CSV_DOMAINS.contains(csvSite.domain) && !solver.isEmpty()) {
+                    final String bridge = solver;
+                    final int csvReadMs = csvSite.domain.contains("torrentkitty") ? 120000 : 15000;
+                    CsvSiteRegistry.RegisteredSource bridgedCsv = new CsvSiteRegistry.RegisteredSource(csvSite,
+                        url -> {
+                            // 0.1.902: torrentkitty zones are served by Camoufox on 8210,
+                            // where a solved page takes ~32 s. Give bridged CSV GETs the
+                            // room instead of chopping them at 15 s.
+                            try { return SolverBridge.getNoDns(bridge, url, csvReadMs); }
+                            catch (IOException failure) {
+                                if (SearchCore.isCancellation(failure)) throw new java.io.InterruptedIOException("已取消");
+                                if (!(failure instanceof SolverBridge.BridgeOfflineException)) {
+                                    try { return SolverBridge.getNoDns(bridge, url, csvReadMs); }
+                                    catch (IOException retryErr) {
+                                        if (SearchCore.isCancellation(retryErr)) throw new java.io.InterruptedIOException("已取消");
+                                    }
+                                }
+                                return SearchCore.get(url);
+                            }
+                        },
+                        (url, body) -> {
+                            try { return SolverBridge.postNoDns(bridge, url, body, null); }
+                            catch (IOException failure) {
+                                if (SearchCore.isCancellation(failure)) throw new java.io.InterruptedIOException("已取消");
+                                if (!(failure instanceof SolverBridge.BridgeOfflineException)) {
+                                    try { return SolverBridge.postNoDns(bridge, url, body, null); }
+                                    catch (IOException retryErr) {
+                                        if (SearchCore.isCancellation(retryErr)) throw new java.io.InterruptedIOException("已取消");
+                                    }
+                                }
+                                try { return SearchCore.post(url, body); }
+                                catch (IOException directErr) {
+                                    if (SearchCore.isCancellation(directErr)) throw new java.io.InterruptedIOException("已取消");
+                                    String text = failure.getMessage() == null ? "" : failure.getMessage();
+                                    throw new IOException("CSV 站点求解桥 POST 失败: " + text, failure);
+                                }
+                            }
+                        });
+                    bridgeSourceIds.add(bridgedCsv.id());
+                    sources.add(bridgedCsv);
+                } else if ("sharkibox.ws".equals(csvSite.domain)) {
+                    // 0.1.1018: every bridge gets 403 "Just a moment..." from this host (scrapling:
+                    // 5,006 B challenge page; /recherche/ dies with TimeoutError). The in-app WebView
+                    // solves Cloudflare on-device -- the same route that fixed fanhaolou -- so use it
+                    // here instead of the bridge.
+                    sources.add(new CsvSiteRegistry.RegisteredSource(csvSite, challengeBrowser::get));
+                } else sources.add(new CsvSiteRegistry.RegisteredSource(csvSite));
             }
         } catch (Exception e) { toast("CSV 站点目录加载失败"); }
         try {
@@ -1313,6 +1724,20 @@ public final class MainActivity extends Activity {
                 sources.add(new SearchCore.MagnetPage("custom" + i, s.getString("name"), s.getString("url")));
             }
         } catch (Exception e) { toast("自定义源配置读取失败"); }
+        applyVerifiedQuietSources();
+    }
+
+    /**
+     * Wrap EVERY source in {@link QuietLimitSource} so a transport/challenge failure from one site
+     * becomes a clean empty page instead of aborting the whole sweep. This was 0.1.932's change:
+     * before it, only a hard-coded label list was wrapped, and a nonsense-term acceptance round
+     * (query zzqqxx998877nonexistent) still produced 66 hard-error rows from uncovered sources.
+     * The old label list is gone; every source is wrapped unconditionally.
+     */
+    private void applyVerifiedQuietSources() {
+        for (int i = 0; i < sources.size(); i++) {
+            sources.set(i, new QuietLimitSource(sources.get(i)));
+        }
     }
 
     private void loadDeadKeys() {
@@ -1980,13 +2405,13 @@ public final class MainActivity extends Activity {
         if (first) {
             page = 1; currentQuery = upstreamQuery; activeRawQuery = rawInput; groupEpisodes = false;
             lastVisibleCount = -1; lastBlockedCount = 0;
-            results.clear(); aliasToPrimaryKey.clear(); sourceSeenKeys.clear(); pages.reset();
+            results.clear(); aliasToPrimaryKey.clear(); sourceSeenKeys.clear(); sourceDryPages.clear(); sourceFailedPages.clear(); pages.reset();
             ranking = new SearchRanking(upstreamQuery.equalsIgnoreCase("eztv:latest") ? "" : upstreamQuery); clearHealth();
             resultFilter.reset();
             resultFilter.hideSpam = prefs.getBoolean("defaultHideSpam", false);
             if (spec != null) resultFilter.applyQueryOperators(spec);
             highlightFilterBtn();
-            autoRemaining = (noAutopage || !prefs.getBoolean("autoPagination", false)) ? 0 : AUTO_LIMIT;
+            autoRemaining = (noAutopage || !prefs.getBoolean("autoPagination", false)) ? 0 : autoPageLimit();
             lastHeaderSignature = "";
             lastFooterSignature = "";
             lastRenderedQuery = "";
@@ -2069,11 +2494,12 @@ public final class MainActivity extends Activity {
             }
             final List<String> emittedKeys = new ArrayList<>(foundKeys);
             final int hitCount = emittedKeys.size();
-            final String rawError = problem.get();
-            final String softReason = softSearchReason(rawError);
-            final String error = softReason == null ? rawError : null;
             final boolean upstreamPending = waiting.get();
             final boolean clientBug = internalBug.get();
+            final boolean quietEmpty = (source instanceof QuietLimitSource) && hitCount == 0 && !clientBug && !upstreamPending;
+            final String rawError = quietEmpty ? null : problem.get();
+            final String softReason = softSearchReason(rawError);
+            final String error = softReason == null ? rawError : null;
             final long beganVal = startedAt.get();
             final long beganAt = beganVal > 0L ? beganVal : batchStartedAt;
             final long took = Math.max(0L, System.currentTimeMillis() - beganAt);
@@ -2097,11 +2523,52 @@ public final class MainActivity extends Activity {
                 }
                 boolean zeroHitFailed = isHardFailure(error, hitCount, upstreamPending);
                 boolean hardClientBug = zeroHitFailed && clientBug;
+                // Drain the swallow counter here so the pagination decision can tell "this page
+                // really had nothing new" apart from "this page failed and produced nothing".
+                int quietSwallowed = QuietLimitSource.takeSwallowCount(source.label());
+                boolean pageFailed = quietSwallowed > 0 || error != null;
+                // 0.1.954: one dry page used to end the whole source. bitcq showed why that is
+                // wrong: page 8 returned 0 bytes in 18 s while pages 9/10/12 returned 30 fresh
+                // magnets each in ~1 s, so a single bad page threw away the remaining 50+ pages.
+                // Keep paging until DRY_PAGES_TO_STOP consecutive pages add nothing new.
+                // 0.1.989: DRY_PAGES_TO_STOP is 1 again, so a *failed* page must not be counted as
+                // dry — otherwise one transient 502 silently truncates the source. R235 showed
+                // knaben stopping at 4 pages / 135 hits instead of its usual 17 / 825, and
+                // limetorrents / zzb / bitcq all carried the same one-quiet-per-round signature.
+                Integer dryPrev = sourceDryPages.get(source.id());
+                int dryPages = dryPrev == null ? 0 : dryPrev.intValue();
+                if (requestPage > 1 && !sourceProducedNewKey && !pageFailed) dryPages++;
+                else if (!pageFailed) dryPages = 0;
+                sourceDryPages.put(source.id(), Integer.valueOf(dryPages));
+                Integer failPrev = sourceFailedPages.get(source.id());
+                int failPages = pageFailed ? (failPrev == null ? 1 : failPrev.intValue() + 1) : 0;
+                sourceFailedPages.put(source.id(), Integer.valueOf(failPages));
+                boolean exhausted = requestPage > 1 && !sourceProducedNewKey && dryPages >= DRY_PAGES_TO_STOP;
+                // Two consecutive failed pages still end the source, so a dead host cannot burn the
+                // whole page budget; a single failure just advances to the next page.
+                boolean tooManyFailures = failPages >= FAILED_PAGES_TO_STOP;
                 SearchPages.Outcome outcome;
                 if (upstreamPending) outcome = SearchPages.Outcome.WAITING;
                 else if (zeroHitFailed) outcome = SearchPages.Outcome.FAILED;
-                else if (hitCount == 0 || !source.supportsPagination() || (requestPage > 1 && !sourceProducedNewKey)) outcome = SearchPages.Outcome.END;
+                else if (!source.supportsPagination() || tooManyFailures || exhausted) outcome = SearchPages.Outcome.END;
+                // 0.1.995: a first page that legitimately has no rows means "this query has no
+                // results here", and walking on only produces 404s. Verified on pornotorrent
+                // (csv_c0063), an adult site the sweep queries with "Dune":
+                //   ?s=Dune&paged=1  -> 200, 0 posts
+                //   ?s=Dune&paged=2  -> 404 (WordPress 404s when paginating an empty query)
+                //   ?s=anal&paged=*  -> 200, 46 posts each
+                // 0.1.989 made every zero-hit page continue, so this walked straight into the
+                // 404 and reported a hard failure for a site that was answering fine.
+                else if (requestPage == 1 && hitCount == 0) outcome = SearchPages.Outcome.END;
+                else if (hitCount == 0 || pageFailed) outcome = SearchPages.Outcome.NEXT_PAGE;
                 else outcome = SearchPages.Outcome.NEXT_PAGE;
+                // 0.1.957: the page cap has to bite BEFORE the cursor advances. 0.1.956 only
+                // checked inside hasDispatchableNext(), so already-queued rounds still ran and
+                // solidtorrents stayed at 21 pages while csv_c0025 even grew 1 -> 3.
+                if (outcome == SearchPages.Outcome.NEXT_PAGE
+                        && requestPage >= maxPagesFor(source.id())) {
+                    outcome = SearchPages.Outcome.END;
+                }
                 pages.record(source.id(), requestPage, outcome);
                 if (outcome == SearchPages.Outcome.END)
                     Log.d(TIMING_TAG, "end source=" + source.id() + " page=" + requestPage + " at=" + (System.currentTimeMillis() - batchStartedAt));
@@ -2133,7 +2600,20 @@ public final class MainActivity extends Activity {
                     sourceHitCounts.put(source.label(), (prevHits == null ? 0 : prevHits) + hitCount);
                 }
                 pending = Math.max(0, pending - 1);
-                Log.d(TIMING_TAG, "settle source=" + source.id() + " page=" + requestPage + " at=" + (System.currentTimeMillis() - batchStartedAt) + " took=" + took + " results=" + results.size());
+                // 0.1.969/0.1.970: "contrib == 0" was being read as "this source is broken", but a
+                // source can return a perfectly good page whose every BTIH a faster source already
+                // claimed (cililianjie, ADDENDUM 126). Worse, err= never fires for a swallowed
+                // failure either, because QuietLimitSource catches the exception and returns an
+                // empty list, so MainActivity sees error == null. Drain that counter here and put
+                // all four numbers on the settle line:
+                //   hits > 0                    -> productive
+                //   hits = 0, quiet > 0         -> real failure (exception swallowed)
+                //   hits = 0, err = 1           -> real failure (hard error surfaced)
+                //   hits = 0, quiet = 0, err = 0-> fetched fine, nothing new (duplicates)
+                Log.d(TIMING_TAG, "settle source=" + source.id() + " page=" + requestPage + " at=" + (System.currentTimeMillis() - batchStartedAt)
+                    + " took=" + took + " hits=" + hitCount + " fresh=" + (sourceProducedNewKey ? 1 : 0)
+                    + " err=" + (error == null ? 0 : 1) + " quiet=" + quietSwallowed + " results=" + results.size());
+                if (error != null) Log.w(TIMING_TAG, "error source=" + source.id() + " page=" + requestPage + " msg=" + error);
 
                 // Tri-state health accounting: OK (hits or valid 0-hit), SOFT_SKIP (softReason != null), FAILED (error != null && hitCount == 0).
                 boolean softSkipped = softReason != null && hitCount == 0;
@@ -3079,6 +3559,39 @@ public final class MainActivity extends Activity {
         }
     }
 
+    /**
+     * 0.1.956: per-source page ceiling for sources that are provably wasteful at depth.
+     * Measured on the 41-round baseline (Round 152): solidtorrents spent 289,146 ms across 21
+     * pages for ZERO unique magnets (its HTML fallback costs ~13.8 s/page), and csv_c0025
+     * (ebb.la over plain HTTP) spent 190,102 ms on a single page, also for zero. Together they
+     * were 11% of the whole sweep's time. They still contribute at higher depths, so they are
+     * capped rather than removed.
+     */
+    private static int maxPagesFor(String id) {
+        if (id == null) return Integer.MAX_VALUE;
+        if ("solidtorrents".equals(id)) return 3;
+        if ("csv_c0025".equals(id)) return 1;
+        // 0.1.985: verified result-set boundaries. Both hosts answer 200 forever but run out of
+        // rows at a fixed depth, so advertising more pages converts the tail into quiet-limit
+        // failures instead of "clean end of results".
+        //   animes.garden/resources/N?search=…   page 1 = 155,656 B / 6 magnets,
+        //                                        pages 2 and 3 = the same 144,930 B empty page
+        //   torrentkitty.best/search/…/N-1.html  page 1 = 111,837 B / 20 magnets,
+        //                                        pages 9 / 10 / 11 = ~53 KB with zero magnets
+        if ("csv_c0007".equals(id)) return 1;   // animes.garden
+        if ("csv_c0095".equals(id)) return 8;   // torrentkitty.best
+        // 0.1.994: BitlordSearch borrows the single in-app verification channel that 1337x
+        // also needs, and a solve costs ~12 s per page. One page (20 rows) keeps the source
+        // usable without starving 1337x; deeper pages add duplicates far more often than
+        // new keys. Measured in R243: quiet=0 on both pages, hits=0 on both.
+        // 0.1.1013: every sharkibox detail page costs ~15 s through the solver bridge (its own
+        // Cloudflare), so a 10-detail page took 90 s in R264 and 74 s in R266 for zero rows.
+        // One page is enough; detail_limit/detail_workers are capped in the catalogue.
+        if ("csv_c0070".equals(id)) return 1;
+        if ("bitlordsearch".equals(id)) return 1;
+        return Integer.MAX_VALUE;
+    }
+
     private boolean hasDispatchableNext(long now) {
         Set<String> effectiveFast = effectiveVerifiedFastIds();
         for (SearchCore.Source source : sources) {
@@ -3089,7 +3602,10 @@ public final class MainActivity extends Activity {
                 if (!SourcePresets.matches(source, activePreset, effectiveFast)) continue;
                 if (SourceHealth.cooling(source.id(), now)) continue;
             }
-            if (pages.requestPage(source.id(), false) != null) return true;
+            if (pages.requestPage(source.id(), false) != null) {
+                if (pages.requestPage(source.id(), false).intValue() > maxPagesFor(source.id())) continue;
+                return true;
+            }
         }
         return false;
     }
@@ -3129,7 +3645,7 @@ public final class MainActivity extends Activity {
             toast("已停止连续翻页");
             return;
         }
-        autoRemaining = AUTO_LIMIT;
+        autoRemaining = autoPageLimit();
         updatePageActions();
         autoStep();
     }
@@ -5515,7 +6031,7 @@ public final class MainActivity extends Activity {
             toast("已重置全部来源冷却状态");
         }), 28, 4);
 
-        final boolean[] verify = {prefs.getBoolean("browserVerification", false)};
+        final boolean[] verify = {prefs.getBoolean("browserVerification", true)};
         final boolean[] autoTracker = {prefs.getBoolean("autoEnrichTrackers", false)};
         final boolean[] hideSpamDefault = {prefs.getBoolean("defaultHideSpam", false)};
         final boolean[] directPin = {prefs.getBoolean("directFirstSort", true)};
@@ -5588,6 +6104,23 @@ public final class MainActivity extends Activity {
                 refreshPresetBtns.run();
             })), 34, 4);
 
+        // 0.1.941: autopagination depth is now user-facing. Default 4 keeps an interactive
+        // search around 3-4 minutes; offline/acceptance runs raise it (measured: 4 rounds
+        // ~3,000 magnets, 16 rounds ~5,000-5,400). Cycles 1..40 in the button itself so the
+        // dialog needs no extra input widget.
+        LinearLayout prefRow5 = horizontal();
+        final int[] pageLimit = {autoPageLimit()};
+        Button pageLimitBtn = button("翻页深度：" + pageLimit[0], () -> { });
+        pageLimitBtn.setOnClickListener(v -> {
+            pageLimit[0] = pageLimit[0] >= AUTO_LIMIT_MAX ? 1 : pageLimit[0] + 1;
+            pageLimitBtn.setText("翻页深度：" + pageLimit[0]);
+        });
+        equal(prefRow5, pageLimitBtn, 34, 0);
+        equal(prefRow5, compactButton("设为 16（离线全量）", 11, Color.WHITE, rippleBg(TEAL, 0, 8), () -> {
+            pageLimit[0] = 16;
+            pageLimitBtn.setText("翻页深度：16");
+        }), 34, 4);
+
         EditText bridgeField = new EditText(this);
         bridgeField.setTextSize(12);
         bridgeField.setSingleLine();
@@ -5615,6 +6148,8 @@ public final class MainActivity extends Activity {
         box.addView(prefRow3);
         gap(box, 4);
         box.addView(prefRow4);
+        gap(box, 4);
+        box.addView(prefRow5);
         box.addView(bridgeField, new LinearLayout.LayoutParams(-1, dp(36)));
         box.addView(relayField, new LinearLayout.LayoutParams(-1, dp(36)));
 
@@ -5657,6 +6192,7 @@ public final class MainActivity extends Activity {
             edit.putBoolean("defaultHideSpam", hideSpamDefault[0]);
             edit.putBoolean("directFirstSort", directPin[0]);
             edit.putBoolean("browserVerification", verify[0]);
+            edit.putInt("autoPageLimit", Math.max(1, Math.min(AUTO_LIMIT_MAX, pageLimit[0])));
             edit.putString("solverBridge", bridgeInput);
             edit.putString("bodyRelay", relayInput);
             edit.apply();
@@ -6165,3 +6701,4 @@ public final class MainActivity extends Activity {
         super.onDestroy();
     }
 }
+

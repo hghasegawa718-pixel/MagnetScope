@@ -18,11 +18,13 @@ public final class RotationSource implements SearchCore.Source {
     interface Fetcher {byte[] get(String url)throws IOException;}
     interface Clock {long millis();}
     private final Fetcher fetcher;
+    private final Fetcher fallback;
     private final Clock clock;
     private Config config;
     private long configExpires;
-    public RotationSource(){this(SearchCore::get,System::currentTimeMillis);}
-    RotationSource(Fetcher fetcher,Clock clock){this.fetcher=fetcher;this.clock=clock;}
+    public RotationSource(){this(SearchCore::get,null,System::currentTimeMillis);}
+    RotationSource(Fetcher fetcher,Clock clock){this(fetcher,null,clock);}
+    RotationSource(Fetcher fetcher,Fetcher fallback,Clock clock){this.fetcher=fetcher;this.fallback=fallback;this.clock=clock;}
     public String id(){return "rotation";}
     public String label(){return "磁力搜 · 中文索引组";}
 
@@ -55,7 +57,24 @@ public final class RotationSource implements SearchCore.Source {
         String pathQuery=SearchCore.encPathSegment(query.trim()).replace("-","%2D");
         String url=page==1?origin+"/search?q="+SearchCore.enc(query)
             :origin+"/search-"+pathQuery+"-0-0-"+page+".html?lang=zh_CN&pager_direction=next";
-        return parse(new String(request(url),StandardCharsets.UTF_8),url);
+        String body=new String(request(url),StandardCharsets.UTF_8);
+        try {
+            return parse(body,url);
+        } catch (IOException parseFailure) {
+            // A device-side direct response can be an HTML error page without
+            // any challenge marker. Retry the same exact URL through the
+            // configured solved browser before reporting a failed source.
+            if(fallback==null)throw parseFailure;
+            byte[] solved=fallback.get(url);
+            if(solved==null||solved.length==0)throw parseFailure;
+            String solvedText=new String(solved,StandardCharsets.UTF_8);
+            try{
+                return parse(solvedText,url);
+            }catch(IOException second){
+                String head=solvedText.substring(0,Math.min(140,solvedText.length())).replace('\n',' ');
+                throw new IOException("bridge fallback len="+solved.length+" head="+head+" :: "+second.getMessage(),second);
+            }
+        }
     }
     static final class Config {
         final String host,path,salt;
@@ -114,7 +133,7 @@ public final class RotationSource implements SearchCore.Source {
         LinkedHashMap<String,SearchCore.Result> rows=new LinkedHashMap<>();
         for(Element article:doc.select("article.resource")) {
             Element link=article.selectFirst("h2 a[href]");if(link==null)continue;
-            Matcher m=PAT_HASH_LINK.matcher(link.attr("href"));if(!m.matches())continue;
+            Matcher m=PAT_HASH_LINK.matcher(link.attr("href"));if(!m.find())continue;
             Element title=link.clone();title.select(".zsky-result-category").remove();
             String text=title.text(),note="索引哈希 · 未测做种状态";
             String sizeText=null;
@@ -131,7 +150,14 @@ public final class RotationSource implements SearchCore.Source {
         }
         boolean empty=doc.selectFirst("form.search input[name=q]")!=null
             &&PAT_EMPTY.matcher(doc.select("p.sub").text()).find();
-        if(rows.isEmpty()&&!empty)throw new IOException("中文索引页面无可识别结果；可能是限流、验证页或格式变更");
+        if(rows.isEmpty()&&!empty){
+            String sub=doc.select("p.sub").text();
+            throw new IOException("中文索引页面无可识别结果；articles="+doc.select("article").size()
+                +" resources="+doc.select("article.resource").size()
+                +" links="+doc.select("a[href^=/hash/]").size()
+                +" sub="+sub.substring(0,Math.min(80,sub.length()))
+                +" title="+doc.title());
+        }
         return new ArrayList<>(rows.values());
     }
 }

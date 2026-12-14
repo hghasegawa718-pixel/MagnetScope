@@ -24,6 +24,21 @@ public final class SolverBridgeTest {
         SolverBridge bridge = new SolverBridge("http://127.0.0.1:8191/", url -> "<html><title>Just a moment...</title></html>".getBytes(StandardCharsets.UTF_8), poster);
         String result = new String(bridge.get("https://uindex.org/search.php?search=ubuntu&c=0"), StandardCharsets.UTF_8);
         check(result.contains("sr-table"), "bridge returns solved response");
+        // request.get replies from the local bridge omit the top-level status marker;
+        // the real outcome lives in solution.status. Real LimeTorrents/traffic uses this shape.
+        String noTopStatus = "{\"solution\":{\"status\":200,\"response\":" + org.json.JSONObject.quote(solved) + "}}";
+        SolverBridge noTop = new SolverBridge("http://127.0.0.1:8191",
+            url -> "<html><title>Just a moment...</title></html>".getBytes(StandardCharsets.UTF_8),
+            (u, b) -> noTopStatus.getBytes(StandardCharsets.UTF_8));
+        check(new String(noTop.get("https://www.limetorrents.fun/search/all/ubuntu/date/1/"), StandardCharsets.UTF_8).contains("sr-magnet"),
+            "bridge accepts solution without a top-level status marker");
+        String explicitError = "{\"status\":\"error\",\"description\":\"solve failed\"}";
+        // No direct fetcher: a bridge-only source must not silently accept an error
+        // and fall back to an empty page.
+        SolverBridge explicitErr = new SolverBridge("http://127.0.0.1:8191",
+            null, (u, b) -> explicitError.getBytes(StandardCharsets.UTF_8));
+        try { explicitErr.get("https://www.limetorrents.fun/"); throw new AssertionError("explicit bridge error accepted"); }
+        catch (IOException expected) { check(expected.getMessage().contains("solve failed"), "explicit bridge error still rejected"); }
         String rejected403 = "{\"status\":\"ok\",\"solution\":{\"status\":403,\"response\":" + org.json.JSONObject.quote(solved) + "}}";
         SolverBridge status403 = new SolverBridge("http://127.0.0.1:8191", url -> "<html><title>Just a moment...</title></html>".getBytes(StandardCharsets.UTF_8), (u,b) -> rejected403.getBytes(StandardCharsets.UTF_8));
         check(new String(status403.get("https://ijavtorrent.com/?searchTerm=jav"), StandardCharsets.UTF_8).contains("sr-magnet"),

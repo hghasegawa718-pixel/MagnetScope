@@ -23,8 +23,10 @@ import org.jsoup.nodes.Element;
 
 /** 磁力狗 / clg38.xyz: base64url keyword search plus one real magnet link per detail page. */
 public final class MagnetDogSource implements SearchCore.Source {
+    /** clg38.xyz is a retired mirror (HTTP 403); clg34.cc is the live search contract. */
     private static final String ORIGIN = "https://clg38.xyz";
     private static final String LABEL = "磁力狗(clg38)";
+    private String origin, sourceId, sourceLabel;
     private static final int ROW_LIMIT = 24;
     private static final Pattern ATOB = Pattern.compile("(?is)window\\.atob\\(\\s*[\"']([^\"']+)[\"']");
     private static final Pattern BTIH = Pattern.compile("(?i)[a-f0-9]{40}");
@@ -42,6 +44,14 @@ public final class MagnetDogSource implements SearchCore.Source {
     private final boolean preferRelay;
 
     public MagnetDogSource() { this(SearchCore::get, null, SearchCore::relayOnly, true); }
+    /** Live mirror with the same /search + /information contract, served without a bridge. */
+    public MagnetDogSource(String origin, String sourceId, String sourceLabel) {
+        this(origin, sourceId, sourceLabel, SearchCore::get);
+    }
+    MagnetDogSource(String origin, String sourceId, String sourceLabel, Fetcher fetcher) {
+        this(fetcher, null, null, false);
+        this.origin = origin; this.sourceId = sourceId; this.sourceLabel = sourceLabel;
+    }
     MagnetDogSource(Fetcher fetcher) { this(fetcher, null, null, false); }
     MagnetDogSource(Fetcher fetcher, CompactFetcher compactFetcher) { this(fetcher, compactFetcher, null, false); }
     MagnetDogSource(Fetcher fetcher, CompactFetcher compactFetcher, RelayFetcher relayFetcher, boolean preferRelay) {
@@ -49,13 +59,18 @@ public final class MagnetDogSource implements SearchCore.Source {
         this.compactFetcher = compactFetcher;
         this.relayFetcher = relayFetcher;
         this.preferRelay = preferRelay;
+        this.origin = ORIGIN; this.sourceId = "magnetdog_clg38"; this.sourceLabel = LABEL;
     }
 
     public static MagnetDogSource withBridge(String solver) {
         // The search page and detail pages must use the same solved browser
         // session as the compact magnet fetch; a body relay is optional.
-        return new MagnetDogSource(url -> SolverBridge.getBatched(solver, url),
+        // clg38.xyz is WAF-blocked (403); clg34.cc is the verified live mirror.
+        MagnetDogSource source = new MagnetDogSource(url -> SolverBridge.getBatched(solver, url),
             urls -> SolverBridge.getMagnets(solver, urls, 60000L), SearchCore::relayOnly, false);
+        source.origin = "https://clg34.cc";
+        source.sourceLabel = "磁力狗(clg34)";
+        return source;
     }
 
     private byte[] fetch(String url) throws IOException {
@@ -71,8 +86,8 @@ public final class MagnetDogSource implements SearchCore.Source {
         return fetcher.get(url);
     }
 
-    @Override public String id() { return "magnetdog_clg38"; }
-    @Override public String label() { return LABEL; }
+    @Override public String id() { return sourceId; }
+    @Override public String label() { return sourceLabel; }
     @Override public boolean supportsPagination() { return true; }
     @Override public int timeoutMs() { return 60000; }
 
@@ -100,7 +115,7 @@ public final class MagnetDogSource implements SearchCore.Source {
         }
     }
 
-    static List<Row> parseRows(String html) throws IOException {
+    List<Row> parseRows(String html) throws IOException {
         Document doc = Jsoup.parse(decodeBody(html));
         Element list = doc.selectFirst("ul#Search_list_wrapper");
         if (list == null) throw new IOException("磁力狗搜索页格式无法识别");
@@ -116,7 +131,7 @@ public final class MagnetDogSource implements SearchCore.Source {
             row.title = link.text().trim();
             if (row.title.isEmpty()) continue;
             row.url = link.absUrl("href");
-            if (row.url.isEmpty()) row.url = ORIGIN + link.attr("href");
+            if (row.url.isEmpty()) row.url = origin + link.attr("href");
             Element info = li.selectFirst("div.Search_list_info");
             String text = info == null ? "" : info.text();
             Matcher size = SIZE.matcher(text);
@@ -150,11 +165,11 @@ public final class MagnetDogSource implements SearchCore.Source {
         return detail;
     }
 
-    private static SearchCore.Result result(Row row, String hash, String title, String note) {
+    private SearchCore.Result result(Row row, String hash, String title, String note) {
         if (title == null || title.trim().isEmpty()) title = row.title;
         SearchCore.Result value = new SearchCore.Result(title,
             "magnet:?xt=urn:btih:" + hash + "&dn=" + SearchCore.enc(title),
-            row.url, LABEL, note);
+            row.url, sourceLabel, note);
         if (row.size != null && !row.size.isEmpty()) {
             long parsed = SearchCore.parseSize(row.size);
             if (parsed > 0) value.sizeBytes = parsed;
@@ -178,7 +193,7 @@ public final class MagnetDogSource implements SearchCore.Source {
     @Override public List<SearchCore.Result> search(String query, int page) throws IOException {
         SearchCore.requirePage(page);
         if (query == null || query.trim().isEmpty()) throw new IllegalArgumentException("搜索词不能为空");
-        String url = ORIGIN + "/search?word=" + encodeWord(query) + "&sort=rele&p=" + page;
+        String url = origin + "/search?word=" + encodeWord(query) + "&sort=rele&p=" + page;
         String body = new String(fetch(url), StandardCharsets.UTF_8);
         List<Row> rows = parseRows(body);
         if (rows.isEmpty()) {

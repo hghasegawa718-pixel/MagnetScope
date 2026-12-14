@@ -170,8 +170,13 @@ public final class EztvxSource implements SearchCore.Source {
         if (mirrors != null && detailBatch != null && page == 1) {
             // One bridge round trip can solve a search page and its bounded detail
             // set. This keeps a wide keyword inside the 9 s per-source budget.
-            List<SearchCore.Result> combined = combinedBatchSearch(detailBatch, magnetBatch, keyword);
+            boolean[] solvedEmpty = {false};
+            List<SearchCore.Result> combined = combinedBatchSearch(detailBatch, magnetBatch, keyword, solvedEmpty);
             if (!combined.isEmpty()) return combined;
+            if (solvedEmpty[0]) {
+                solvedSiteKeyword = keyword;
+                return new ArrayList<>();
+            }
         }
         if (pages != null && page == 1) {
             // Try the same fast mirrors in order before the canonical host: a fresh
@@ -185,6 +190,10 @@ public final class EztvxSource implements SearchCore.Source {
                     solvedSiteKeyword = keyword;
                     if (rows.isEmpty()) rows.putAll(searchDetails(pages, detailBatch, html, searchUrl));
                     if (!rows.isEmpty()) return new ArrayList<>(rows.values());
+                    String lowerHtml = html.toLowerCase(Locale.ROOT);
+                    if (html.length() > 2000 && lowerHtml.contains("<title") && lowerHtml.contains("eztv")) {
+                        return new ArrayList<>();
+                    }
                 } catch (IOException failure) {
                     if (Thread.currentThread().isInterrupted()) throw new java.io.InterruptedIOException("已取消");
                     pageFailure = failure;
@@ -323,6 +332,10 @@ public final class EztvxSource implements SearchCore.Source {
     /** One keyword page from the current public mirrors. Failures move to the next mirror. */
     /** Solve the search page and a bounded detail set in one bridge batch. */
     static List<SearchCore.Result> combinedBatchSearch(BatchFetcher batch, MagnetBatch magnets, String keyword) {
+        return combinedBatchSearch(batch, magnets, keyword, null);
+    }
+
+    static List<SearchCore.Result> combinedBatchSearch(BatchFetcher batch, MagnetBatch magnets, String keyword, boolean[] solvedEmptyOut) {
         if (batch == null) return new ArrayList<>();
         String slug = searchSlug(keyword);
         if (slug.isEmpty()) return new ArrayList<>();
@@ -365,6 +378,10 @@ public final class EztvxSource implements SearchCore.Source {
                 Document doc = Jsoup.parse(html, pageUrl);
                 for (Element link : doc.select("a[href^=/ep/]")) {
                     if (targets.size() >= MAX_SEARCH_DETAILS) break;
+                    if (link.hasClass("epinfo")) {
+                        String epTitle = link.text().replace('\u00a0', ' ').trim();
+                        if (epTitle.length() >= 8 && !matchesKeyword(epTitle, keyword)) continue;
+                    }
                     String url = link.absUrl("href");
                     boolean known = false;
                     for (String ep : ALL_EP_ORIGINS) if (url.startsWith(ep + "/ep/")) { known = true; break; }
@@ -378,6 +395,11 @@ public final class EztvxSource implements SearchCore.Source {
                 System.err.println("[MagnetScopeEztv] targets=" + targets.size() + " inline=" + rows.size());
                 if (targets.isEmpty()) {
                     if (!rows.isEmpty()) return rows;
+                    String lowerHtml = html.toLowerCase(Locale.ROOT);
+                    if (html.length() > 2000 && lowerHtml.contains("<title") && lowerHtml.contains("eztv")) {
+                        if (solvedEmptyOut != null && solvedEmptyOut.length > 0) solvedEmptyOut[0] = true;
+                        return rows;
+                    }
                     continue;
                 }
                 if (magnets != null) {
@@ -404,6 +426,11 @@ public final class EztvxSource implements SearchCore.Source {
                     }
                 }
                 if (!rows.isEmpty()) return rows;
+                String lowerHtml = html.toLowerCase(Locale.ROOT);
+                if (html.length() > 2000 && lowerHtml.contains("<title") && lowerHtml.contains("eztv")) {
+                    if (solvedEmptyOut != null && solvedEmptyOut.length > 0) solvedEmptyOut[0] = true;
+                    return rows;
+                }
             } catch (IOException failure) {
                 if (Thread.currentThread().isInterrupted()) return new ArrayList<>();
             }

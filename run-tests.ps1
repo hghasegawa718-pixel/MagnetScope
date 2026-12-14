@@ -106,6 +106,12 @@ public final class SuiteBatchRunner {
         try { SearchCore.setRequestScope(0, null); } catch (Throwable ignored) { }
         try { SearchCore.setBodyRelay(""); } catch (Throwable ignored) { }
         try { SearchCore.resetReaderState(); } catch (Throwable ignored) { }
+        // 2026-12-15: ParallelFetch keeps thread-local scope + a static LIVE sink. Suites that
+        // exercise it (Iteration744Test asserts nested scopedPool propagation) passed when run
+        // alone but failed inside the 176-class batch, because whatever suite ran before left a
+        // stale LIVE sink behind. Clear it here so every suite starts from the same state.
+        try { ParallelFetch.setLive(null); } catch (Throwable ignored) { }
+        try { SearchCore.setRequestScope(0, null); } catch (Throwable ignored) { }
         Thread.interrupted();
     }
 
@@ -168,8 +174,34 @@ public final class SuiteBatchRunner {
                     ok = true;
                     break;
                 } catch (InvocationTargetException ite) {
+                    // 2026-12-15: this used to be an empty catch, so a suite that threw reported
+                    // only "FAIL <name>" with no reason. Print the root cause once so the real
+                    // failure is visible instead of guessing.
+                    Throwable root = ite.getCause() == null ? ite : ite.getCause();
+                    System.setOut(origOut);
+                    System.setErr(origErr);
+                    origOut.println("FAIL_CAUSE " + t + " :: " + root.getClass().getSimpleName()
+                        + ": " + String.valueOf(root.getMessage()).replace('\n', ' '));
+                    StackTraceElement[] st = root.getStackTrace();
+                    for (int si = 0; si < Math.min(4, st.length); si++) {
+                        origOut.println("FAIL_AT " + t + " :: " + st[si]);
+                    }
+                    origOut.flush();
+                    System.setOut(ps);
+                    System.setErr(ps);
                     // Try next fixture path candidate
                 } catch (Throwable th) {
+                    System.setOut(origOut);
+                    System.setErr(origErr);
+                    origOut.println("FAIL_CAUSE " + t + " :: (non-invocation) " + th.getClass().getSimpleName()
+                        + ": " + String.valueOf(th.getMessage()).replace('\n', ' '));
+                    StackTraceElement[] st2 = th.getStackTrace();
+                    for (int si = 0; si < Math.min(4, st2.length); si++) {
+                        origOut.println("FAIL_AT " + t + " :: " + st2[si]);
+                    }
+                    origOut.flush();
+                    System.setOut(ps);
+                    System.setErr(ps);
                     // Try next fixture path candidate
                 } finally {
                     System.setOut(origOut);
@@ -202,10 +234,17 @@ $classpathArg = ($jsonjar + ';' + $jar + ';' + $AndroidJar).Replace('\','/')
 $outArg = $Out.Replace('\','/')
 $srcArgs = $src | ForEach-Object { $_.Replace('\','/') }
 $tstArgs = $tst | ForEach-Object { $_.Replace('\','/') }
-$argLines = @('-encoding','UTF-8','-source','8','-target','8','-classpath',$classpathArg,'-d',$outArg) + $srcArgs + $tstArgs + @($runnerSrc.Replace('\','/'))
+$argLines = @('-Xlint:-options','-encoding','UTF-8','-source','8','-target','8','-classpath',$classpathArg,'-d',$outArg) + $srcArgs + $tstArgs + @($runnerSrc.Replace('\','/'))
 [IO.File]::WriteAllLines($argFile, $argLines, (New-Object System.Text.UTF8Encoding($false)))
-& "$Java\bin\javac.exe" ("@" + $argFile)
-if($LASTEXITCODE -ne 0){throw "javac failed $LASTEXITCODE"}
+# javac still prints "source 8 is obsolete" notes on stderr; under the script-wide
+# Stop preference PowerShell turns that note into a terminating NativeCommandError
+# even when the compile succeeds. Collect output, judge on the exit code only.
+$prevEap = $ErrorActionPreference
+$ErrorActionPreference = 'Continue'
+$javacOut = & "$Java\bin\javac.exe" ("@" + $argFile) 2>&1
+$javacRc = $LASTEXITCODE
+$ErrorActionPreference = $prevEap
+if($javacRc -ne 0){ Write-Output $javacOut; throw "javac failed $javacRc" }
 
 $ErrorActionPreference='Continue'
 $fixtures=Join-Path $Root 'tests/fixtures'

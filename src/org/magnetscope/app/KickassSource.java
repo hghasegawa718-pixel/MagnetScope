@@ -11,7 +11,15 @@ import org.jsoup.select.Elements;
 public final class KickassSource implements SearchCore.Source {
     interface Fetcher { byte[] get(String url) throws IOException; }
     private final Fetcher fetcher;
-    public KickassSource(Fetcher fetcher) { this.fetcher = fetcher; }
+    private final KickassSxSource.Fetcher sxFallback;
+    public KickassSource(Fetcher fetcher) { this(fetcher, null); }
+    private KickassSource(Fetcher fetcher, KickassSxSource.Fetcher sxFallback) {
+        this.fetcher = fetcher;
+        this.sxFallback = sxFallback;
+    }
+    public static KickassSource withSxFallback(Fetcher primary, KickassSxSource.Fetcher sxFallback) {
+        return new KickassSource(primary, sxFallback);
+    }
     public String id() { return "kickass"; }
     public String label() { return "Kickass Torrents"; }
 
@@ -25,7 +33,26 @@ public final class KickassSource implements SearchCore.Source {
     @Override public List<SearchCore.Result> search(String query, int page) throws IOException {
         if (query == null || query.trim().isEmpty()) throw new IllegalArgumentException("搜索词不能为空");
         String target = url(query.trim(), page);
-        return parse(new String(fetcher.get(target), StandardCharsets.UTF_8), target);
+        try {
+            return parse(new String(fetcher.get(target), StandardCharsets.UTF_8), target);
+        } catch (IOException primaryFailure) {
+            if (SearchCore.isCancellation(primaryFailure) || Thread.currentThread().isInterrupted()) {
+                throw new java.io.InterruptedIOException("已取消");
+            }
+            if (sxFallback == null) throw primaryFailure;
+            if (page > 1) return Collections.emptyList();
+            List<SearchCore.Result> sxRows = new KickassSxSource(sxFallback).search(query.trim(), 1);
+            List<SearchCore.Result> out = new ArrayList<>();
+            for (SearchCore.Result r : sxRows) {
+                SearchCore.Result mapped = new SearchCore.Result(r.title, r.magnet, r.page,
+                    "Kickass Torrents", "BTIH 来自 Kickass 公开镜像详情页 · 未测做种状态");
+                mapped.sizeBytes = r.sizeBytes;
+                mapped.seeders = r.seeders;
+                mapped.dateMs = r.dateMs;
+                out.add(mapped);
+            }
+            return out;
+        }
     }
 
     public static List<SearchCore.Result> parse(String body, String pageUrl) throws IOException {

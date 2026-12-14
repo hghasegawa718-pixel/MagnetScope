@@ -72,6 +72,30 @@ public final class OneThreeThreeSevenXSourceTest {
         check(solvedRequests.get(0).equals("https://1337x.st/search/ubuntu/1/"),"solved search uses the current 1337x.st mirror");
         check(solvedRows.size()==1 && solvedRows.get(0).key.contains("d0f23c109d8662a3fe9338f75839af8d57e5d4a9"),
             "solved 1337x.st search and detail yield the real BTIH");
+        // 0.1.975: the live x1337x.ws mirror. 1337x is under a sustained attack and auto-bans
+        // high-request IPs, so 1337x.st / 1337x.to answer 403 with "验证成功。正在等待 1337x.st 响应".
+        // x1337x.ws returns a 403 list page that still contains 20 /torrent/ links and a 200
+        // detail page carrying a real magnet anchor. MainActivity now passes this origin.
+        Path xwsDir = Path.of(args[0], "1337x");
+        if (Files.isRegularFile(xwsDir.resolve("search-ubuntu-x1337xws.html"))) {
+            String xwsSearch = new String(Files.readAllBytes(xwsDir.resolve("search-ubuntu-x1337xws.html")), StandardCharsets.UTF_8);
+            String xwsDetail = new String(Files.readAllBytes(xwsDir.resolve("detail-2099267-x1337xws.html")), StandardCharsets.UTF_8);
+            check(xwsSearch.contains("table-list") && xwsSearch.contains("/torrent/"),
+                "x1337x.ws list fixture is a real table-list page");
+            List<String> xwsRequests = java.util.Collections.synchronizedList(new ArrayList<>());
+            OneThreeThreeSevenXSource xws = new OneThreeThreeSevenXSource(
+                url -> { xwsRequests.add(url);
+                         if (url.endsWith("/search/ubuntu/1/")) return xwsSearch.getBytes(StandardCharsets.UTF_8);
+                         if (url.contains("/torrent/")) return xwsDetail.getBytes(StandardCharsets.UTF_8);
+                         throw new IOException("unexpected URL " + url); },
+                2, 30_000L, "https://x1337x.ws");
+            List<SearchCore.Result> xwsRows = xws.search("ubuntu", 1);
+            check(xwsRequests.get(0).equals("https://x1337x.ws/search/ubuntu/1/"),
+                "x1337x.ws is used as the search origin");
+            check(xwsRows.size() >= 1, "x1337x.ws 403 list plus 200 detail yields a result");
+            check(xwsRows.get(0).key.contains("d0f23c109d8662a3fe9338f75839af8d57e5d4a9"),
+                "x1337x.ws detail yields the real BTIH");
+        }
         String twoRows="<html><head><title>Download ubuntu Torrents | 1337x</title></head><body><table>"
           +"<tr><td><a href='/torrent/900001/A/'>A</a></td></tr><tr><td><a href='/torrent/900002/B/'>B</a></td></tr></table></body></html>";
         long slowStart=System.currentTimeMillis();

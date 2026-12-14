@@ -35,7 +35,7 @@ public final class TorrentKittySource implements SearchCore.Source {
         IOException last = new IOException("TorrentKitty 的所有已验证入口均不可用");
         boolean sawValidEmpty = false;
         try {
-            long deadline = System.currentTimeMillis() + 9000L;
+            long deadline = System.currentTimeMillis() + 25000L;
             for (int i = 0; i < urls.size(); i++) {
                 if (Thread.currentThread().isInterrupted()) throw new java.io.InterruptedIOException("已取消");
                 long remaining = deadline - System.currentTimeMillis();

@@ -20,6 +20,9 @@ public final class FindMagnetSource implements SearchCore.Source {
     interface Fetcher { byte[] get(String url) throws IOException; }
     private final Fetcher fetcher;
     public FindMagnetSource() { this(SearchCore::get); }
+    public static FindMagnetSource withBridge(String bridge) {
+        return new FindMagnetSource(url -> SolverBridge.getNoDns(bridge, url));
+    }
     FindMagnetSource(Fetcher fetcher) { this.fetcher = fetcher; }
 
     @Override public String id() { return "findmagnet"; }

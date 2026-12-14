@@ -15,6 +15,7 @@ public final class TorrentSeekerSource implements SearchCore.Source {
     private static final String ORIGIN = "https://torrentseeker.com";
     private static final String LABEL = "TorrentSeeker";
     private static final int LIMIT = 50;
+    private static final int DETAIL_FETCH_LIMIT = 3;
     private static final Pattern LINK = Pattern.compile("(?is)<a class=\"gs-title\"[^>]*href=\"([^\"]+)\"");
     private static final Pattern HASH = Pattern.compile("(?i)(?<![a-f0-9])[a-f0-9]{40}(?![a-f0-9])");
 
@@ -23,14 +24,28 @@ public final class TorrentSeekerSource implements SearchCore.Source {
     @Override public String id() { return "torrentseeker"; }
     @Override public String label() { return LABEL; }
     @Override public boolean supportsPagination() { return false; }
-    @Override public int timeoutMs() { return 9500; }
+
+    static boolean isPublicDetailUrl(String url) {
+        if (url == null || !url.startsWith("https://")) return false;
+        String host = "";
+        try { host = new java.net.URL(url).getHost().toLowerCase(java.util.Locale.ROOT); }
+        catch (java.net.MalformedURLException bad) { return false; }
+        if (host.equals("thepiratebay.org") || host.endsWith(".thepiratebay.org"))
+            return url.startsWith("https://thepiratebay.org/description.php?id=")
+                || url.startsWith("https://www.thepiratebay.org/description.php?id=");
+        return host.equals("1337x.st") || host.endsWith(".1337x.st")
+            || host.equals("nyaa.si") || host.endsWith(".nyaa.si")
+            || host.equals("eztvx.to") || host.endsWith(".eztvx.to")
+            || host.equals("limetorrents.fun") || host.endsWith(".limetorrents.fun")
+            || host.equals("torrentseeker.com") || host.endsWith(".torrentseeker.com");
+    }
 
     static List<String> detailLinks(String html) {
         LinkedHashMap<String,String> links = new LinkedHashMap<String,String>();
         Matcher matcher = LINK.matcher(html == null ? "" : html);
         while (matcher.find() && links.size() < LIMIT) {
             String url = matcher.group(1).replace("http://", "https://").replace("&amp;", "&");
-            if (!url.startsWith("https://thepiratebay.org/description.php?id=")) continue;
+            if (!isPublicDetailUrl(url)) continue;
             links.put(url, url);
         }
         return new ArrayList<String>(links.keySet());
@@ -38,6 +53,29 @@ public final class TorrentSeekerSource implements SearchCore.Source {
 
     private static final Pattern DN_PARAM = Pattern.compile("(?i)(?:^|&|&amp;)dn=([^&\"'<>\\s]+)");
     private static final Pattern H1_TITLE = Pattern.compile("(?is)<div[^>]*id=\"title\"[^>]*>(.*?)</div>|<title[^>]*>(.*?)</title>");
+    private static final Pattern TPB_DESC_ID = Pattern.compile("^https://(?:www\\.)?thepiratebay\\.org/description\\.php\\?id=(\\d+)(?:&.*)?$");
+
+    static SearchCore.Result parseApiBayDetail(String jsonText, String pageUrl, String detailUrl) throws IOException {
+        try {
+            org.json.JSONObject obj = new org.json.JSONObject(jsonText);
+            String hash = obj.optString("info_hash", "").trim();
+            if (!hash.matches("(?i)[a-f0-9]{40}") || SearchCore.isAllSameHex(hash)) return null;
+            String title = obj.optString("name", "").trim();
+            if (title.isEmpty() || "File not found".equalsIgnoreCase(title)) return null;
+            String lower = hash.toLowerCase(java.util.Locale.ROOT);
+            SearchCore.Result r = buildResult(title,
+                "magnet:?xt=urn:btih:" + lower + "&dn=" + SearchCore.enc(title), pageUrl, detailUrl);
+            long size = obj.optLong("size", -1L);
+            if (size > 0) r.sizeBytes = size;
+            int seeds = obj.optInt("seeders", -1);
+            if (seeds >= 0) r.seeders = seeds;
+            long added = obj.optLong("added", -1L);
+            if (added > 0 && added < 4_102_444_800L) r.dateMs = added * 1000L;
+            return r;
+        } catch (org.json.JSONException bad) {
+            return null;
+        }
+    }
 
     private static String extractDetailTitle(String html, String magnetTail, String fallback) {
         if (magnetTail != null) {
@@ -74,15 +112,47 @@ public final class TorrentSeekerSource implements SearchCore.Source {
         String q = query == null ? "" : query.trim();
         if (q.isEmpty()) throw new IllegalArgumentException("搜索词不能为空");
         String pageUrl = ORIGIN + "/search.php?q=" + SearchCore.enc(q);
-        byte[] pageBody = SolverBridge.getBatched(solver, pageUrl);
-        List<String> urls = detailLinks(new String(pageBody, StandardCharsets.UTF_8));
-        if (urls.isEmpty()) throw new IOException("TorrentSeeker CSE 未给出详情链接");
+        byte[] pageBody = SolverBridge.getNoDns(solver, pageUrl, 15000);
+        String html = new String(pageBody, StandardCharsets.UTF_8);
+        List<String> urls = detailLinks(html);
+        if (urls.isEmpty()) {
+            for (String reader : new String[] { "https://r.jinaai.cn/", "https://r.jina.ai/" }) {
+                try {
+                    String viaReader = new String(SearchCore.readerGet(reader + pageUrl, java.util.Collections.<String,String>emptyMap()), StandardCharsets.UTF_8);
+                    urls = detailLinks(viaReader);
+                    if (!urls.isEmpty()) break;
+                } catch (IOException ignored) {
+                    if (Thread.currentThread().isInterrupted()) throw new java.io.InterruptedIOException("已取消");
+                }
+            }
+        }
+        List<String> preferred = new ArrayList<String>();
+        for (String candidate : urls) {
+            if (candidate.contains("://1337x.st/") || candidate.contains(".1337x.st/")
+                    || candidate.contains("://eztvx.to/") || candidate.contains(".eztvx.to/")) {
+                continue;
+            }
+            preferred.add(candidate);
+        }
+        List<String> pool = preferred.isEmpty() ? urls : preferred;
+        final List<String> detailUrls = pool.subList(0, Math.min(pool.size(), DETAIL_FETCH_LIMIT));
+        if (detailUrls.isEmpty()) throw new IOException("TorrentSeeker CSE 未给出详情链接");
         final String referer = pageUrl;
-        List<ParallelFetch.Attempt<SearchCore.Result>> attempts = ParallelFetch.map(urls.size(), 4,
+        List<ParallelFetch.Attempt<SearchCore.Result>> attempts = ParallelFetch.map(detailUrls.size(), 4,
             new ParallelFetch.Work<SearchCore.Result>() {
                 @Override public SearchCore.Result run(int index) throws IOException {
-                    String detailUrl = urls.get(index);
-                    byte[] body = SolverBridge.getBatched(solver, detailUrl);
+                    String detailUrl = detailUrls.get(index);
+                    Matcher tpbId = TPB_DESC_ID.matcher(detailUrl);
+                    if (tpbId.matches()) {
+                        try {
+                            byte[] apiBytes = SolverBridge.getNoDns(solver, "https://apibay.org/t.php?id=" + tpbId.group(1), 10000);
+                            SearchCore.Result viaApi = parseApiBayDetail(new String(apiBytes, StandardCharsets.UTF_8), pageUrl, detailUrl);
+                            if (viaApi != null) return viaApi;
+                        } catch (IOException apiErr) {
+                            if (SearchCore.isCancellation(apiErr)) throw new java.io.InterruptedIOException("已取消");
+                        }
+                    }
+                    byte[] body = SolverBridge.getNoDns(solver, detailUrl, 7000);
                     String html = new String(body, StandardCharsets.UTF_8);
                     Matcher magnet = PAT_HOISTED_1.matcher(html);
                     if (!magnet.find()) {

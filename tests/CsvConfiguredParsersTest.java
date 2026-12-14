@@ -71,6 +71,15 @@ public final class CsvConfiguredParsersTest {
             check(row.key.matches("urn:btih:[a-f0-9]{40}") && row.title.length() > 4, c[0] + " detail publishes a real BTIH");
         }
 
+        // Live 001.ultradox.love after the 046.ultradox.click 307 redirect.
+        List<CsvConfiguredParsers.Ref> liveUltradox = CsvConfiguredParsers.detailLinks("ultradox",
+                read(dir, "ultradox-current/search.html"), "https://001.ultradox.love/?q=ubuntu");
+        check(liveUltradox.size() >= 3 && liveUltradox.get(0).url.contains(".html"),
+                "live ultradox search page yields real detail links");
+        SearchCore.Result liveUltradoxRow = CsvConfiguredParsers.detailMagnet(
+                read(dir, "ultradox-current/detail-1.html"), liveUltradox.get(0).url, liveUltradox.get(0).title);
+        check(liveUltradoxRow.key.matches("urn:btih:[a-f0-9]{40}"),
+                "live ultradox detail publishes a real BTIH");
         List<CsvConfiguredParsers.Ref> magnetqRefs = CsvConfiguredParsers.detailLinks("magnetq",
                 read(dir, "magnetq-search.html"), "https://www.magnetq.com/search.html?q=ubuntu");
         check(magnetqRefs.size() >= 10 && magnetqRefs.get(0).title.length() > 4,
@@ -169,6 +178,23 @@ public final class CsvConfiguredParsersTest {
         SearchCore.Result tipHash = CsvConfiguredParsers.detailMagnet(read(dir, "torrenttip-hash-detail.html"),
                 "https://torrenttip254.top/t/5lqR5D.html", "matrix");
         check(tipHash.key.matches("urn:btih:[a-f0-9]{40}"), "torrenttip bare hash detail becomes a real BTIH");
+        check(tipHash.magnet.startsWith("magnet:?xt=urn:btih:f3414b222b6949474127f3391a46f1b953e29207"),
+                "torrenttip missing btih URN is repaired to a valid magnet");
+        check(tipHash.torrentUrl != null && tipHash.torrentUrl.endsWith("/download/oOpBRx/1"),
+                "torrenttip detail keeps the publisher .torrent link");
+
+        List<CsvConfiguredParsers.Ref> tbRefs = CsvConfiguredParsers.detailLinks("torrenttip",
+                read(dir, "torrentbam-live-search.html"), "https://torrentbam258.top/search?q=ubuntu");
+        check(tbRefs.size() >= 2 && tbRefs.get(0).url.contains("/t/"),
+                "live torrentbam search page yields detail links");
+
+        List<SearchCore.Result> legacy = CsvConfiguredParsers.detailMagnets(
+                read(dir, "torrentbam-legacy-urn-detail.html"),
+                "https://torrentbam259.top/t/4eLZx.html", "gnome ubuntu 16.10 released.torrent", "토렌트밤");
+        check(legacy.size() == 1 && legacy.get(0).key.matches("urn:btih:d8cdd4c4590cacefd50b7f3264989ec318773a6f"),
+                "torrentbam urn:<hash> anchor becomes a real BTIH");
+        check(legacy.get(0).torrentUrl != null && legacy.get(0).torrentUrl.endsWith("/download/pLERl/3"),
+                "torrentbam keeps the publisher .torrent link");
 
         List<CsvConfiguredParsers.Ref> blueRefs = CsvConfiguredParsers.detailLinks("blueroms",
                 read(dir, "blueroms-search.html"), "https://www.blueroms.ws/search?g=0&p=0&q=Metroid");
@@ -252,8 +278,10 @@ public final class CsvConfiguredParsersTest {
             check(a.get(0).key.matches("urn:btih:[a-f0-9]{40}"), "heimacili bridge BTIH normalized");
             check(!a.get(0).key.equals(m.get(0).key), "heimacili bridge distinct keywords yield distinct BTIH");
             check("Avatar".equals(a.get(0).title), "heimacili bridge preserves title");
-            check(SearchCore.isSlowBridgeSource("heimacili") && SearchCore.watchdogBudgetMs("http://x", true, 9000, "heimacili") <= 45000,
-                "heimacili cold-solve budget widened");
+            check(SearchCore.isSlowBridgeSource("heimacili") && SearchCore.SLOW_BRIDGE_BUDGET_MS == 65000,
+                "heimacili cold-solve budget widened to 65s");
+            check(SearchCore.watchdogBudgetMs("http://127.0.0.1:8194", true, 9000, "heimacili") == 65000,
+                "heimacili receives the widened budget on a live bridge");
         }
 
         {

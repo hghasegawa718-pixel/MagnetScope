@@ -55,7 +55,10 @@ public final class UindexSource implements SearchCore.Source {
             return new UindexSource(fallbackFetcher != null ? fallbackFetcher : SearchCore::get, true);
         }
         UindexSource fb = new UindexSource(fallbackFetcher != null ? fallbackFetcher : SearchCore::get, true);
-        return new UindexSource(url -> SolverBridge.getUindexPage(bridge, url), false, true, fb);
+        // The dedicated uIndex command cold-solves in 40s while the ordinary
+        // Scrapling request.get route already returns the real search page in
+        // milliseconds. Use that verified path and keep the same fallback.
+        return new UindexSource(url -> SolverBridge.getNoDns(bridge, url, 15000), false, true, fb);
     }
     @Override public String id() { return "uindex"; }
     @Override public String label() { return LABEL; }
@@ -83,7 +86,10 @@ public final class UindexSource implements SearchCore.Source {
             if (!doc.select("table.sr-table tbody tr").isEmpty()) return parse(body, candidate);
             String title = doc.title().toLowerCase(Locale.ROOT);
             boolean challenge = SolverBridge.isChallenge(body) || title.contains("just a moment") || title.contains("\u8bf7\u7a0d\u5019");
-            if (!challenge && !body.trim().isEmpty() && title.contains("uindex")) {
+            boolean isHomeOrTopFallback = !doc.select("table.hp-table").isEmpty()
+                || !doc.select("td.top-col-rank").isEmpty()
+                || !doc.select("td.c-rank").isEmpty();
+            if (!challenge && !isHomeOrTopFallback && !body.trim().isEmpty() && title.contains("uindex")) {
                 sawCleanEmptyPage = true;
             }
             lastFailure = challenge
@@ -97,7 +103,17 @@ public final class UindexSource implements SearchCore.Source {
                 throw new java.io.InterruptedIOException("\u5df2\u53d6\u6d88");
             }
             if (sawCleanEmptyPage) return new ArrayList<>();
-            if (fallbackSource != null) return fallbackSource.search(query, page);
+            if (fallbackSource != null) {
+                try {
+                    return fallbackSource.search(query, page);
+                } catch (IOException fbFailure) {
+                    String msg = fbFailure.getMessage();
+                    if (msg != null && msg.contains("\u516c\u5f00\u699c\u5355\u524d") && msg.contains("\u6ca1\u6709\u5339\u914d")) {
+                        return new ArrayList<>();
+                    }
+                    throw fbFailure;
+                }
+            }
             throw lastFailure;
         }
         String title = lastFailure.getMessage() == null ? "" : lastFailure.getMessage().toLowerCase(Locale.ROOT);
@@ -231,6 +247,8 @@ public final class UindexSource implements SearchCore.Source {
         String[] words = normalized.split("\\s+");
         LinkedHashMap<String, SearchCore.Result> rows = new LinkedHashMap<>();
         int tried = 0;
+        int validFacets = 0;
+        IOException firstFacetFailure = null;
         java.util.concurrent.ExecutorService pool = parallelFacets
             ? ParallelFetch.scopedPool(6) : null;
         List<java.util.concurrent.Future<FacetPage>> pending = new ArrayList<>();
@@ -262,7 +280,11 @@ public final class UindexSource implements SearchCore.Source {
                     facet = new FacetPage(new IOException(String.valueOf(e.getCause())));
                 }
                 synchronized (this) { active.nextFacet = i + 1; }
-                if (facet.failure != null || facet.candidates == null) continue;
+                if (facet.failure != null || facet.candidates == null) {
+                    if (firstFacetFailure == null && facet.failure != null) firstFacetFailure = facet.failure;
+                    continue;
+                }
+                validFacets++;
                 for (SearchCore.Result candidate : facet.candidates) {
                     String lower = candidate.title.toLowerCase(Locale.ROOT);
                     boolean match = true;
@@ -278,6 +300,9 @@ public final class UindexSource implements SearchCore.Source {
             throw new java.io.InterruptedIOException("\u5df2\u53d6\u6d88");
         } finally {
             if (pool != null) pool.shutdownNow();
+        }
+        if (validFacets == 0) {
+            throw firstFacetFailure != null ? firstFacetFailure : (cause != null ? cause : new IOException("uIndex \u516c\u5f00\u699c\u5355\u4e0d\u53ef\u7528"));
         }
         throw new IOException("uIndex \u516c\u5f00\u699c\u5355\u524d " + tried + " \u4e2a\u5206\u533a\u6ca1\u6709\u5339\u914d\u300c" + query + "\u300d\u7684\u6761\u76ee");
     }
@@ -331,14 +356,14 @@ public final class UindexSource implements SearchCore.Source {
     static List<SearchCore.Result> parseTopList(String body, String requestUrl) throws IOException {
         Document doc = org.jsoup.Jsoup.parse(body, requestUrl);
         LinkedHashMap<String, SearchCore.Result> rows = new LinkedHashMap<>();
-        for (Element rankCell : doc.select("td.top-col-rank")) {
+        for (Element rankCell : doc.select("td.top-col-rank, td.c-rank")) {
             if (Thread.currentThread().isInterrupted()) throw new java.io.InterruptedIOException("已取消");
             Element tr = rankCell.parent();
             if (tr == null) continue;
-            Element magnet = tr.selectFirst("a.sr-magnet[href^=magnet:]");
-            Element titleEl = tr.selectFirst("a.sr-torrent-link");
+            Element magnet = tr.selectFirst("a.sr-magnet[href^=magnet:], a.uk-mag[href^=magnet:]");
+            Element titleEl = tr.selectFirst("a.sr-torrent-link, a.uk-link");
             if (magnet == null || titleEl == null) continue;
-            Element category = tr.selectFirst(".sr-cat-badge");
+            Element category = tr.selectFirst(".sr-cat-badge, .uk-cat");
             if (category != null && category.text().toUpperCase(Locale.ROOT).contains("XXX")) continue;
             String name = titleEl.text().trim();
             if (name.isEmpty()) continue;
@@ -354,12 +379,17 @@ public final class UindexSource implements SearchCore.Source {
                     titleEl.hasAttr("href") ? titleEl.absUrl("href") : requestUrl, LABEL,
                     "uIndex 公开榜单本地关键词过滤（搜索页未开放）· 未测做种状态");
             }
-            Element size = tr.selectFirst("td.sr-col-size");
+            Element size = tr.selectFirst("td.sr-col-size, td.c-size");
             if (size != null) result.sizeBytes = SearchCore.parseSize(size.text());
-            Element seeds = tr.selectFirst("span.sr-seed");
-            if (seeds != null) result.seeders = SearchCore.parseInt(seeds.text());
-            Element uploaded = tr.selectFirst("td.sr-col-uploaded");
-            if (uploaded != null) result.dateMs = relativeAge(uploaded.attr("title").isEmpty() ? uploaded.text() : uploaded.attr("title"));
+            Element seeds = tr.selectFirst("span.sr-seed, span.uk-s, td.c-seed");
+            if (seeds != null) result.seeders = SearchCore.parseInt(seeds.text().replace(",", ""));
+            Element timeEl = tr.selectFirst("td.c-age time[datetime]");
+            if (timeEl != null && timeEl.attr("datetime").length() >= 10) {
+                result.dateMs = SearchCore.parseDateIso(timeEl.attr("datetime").substring(0, 10));
+            } else {
+                Element uploaded = tr.selectFirst("td.sr-col-uploaded, td.c-age");
+                if (uploaded != null) result.dateMs = relativeAge(uploaded.attr("title").isEmpty() ? uploaded.text() : uploaded.attr("title"));
+            }
             SearchCore.Result previous = rows.putIfAbsent(result.key, result);
             if (previous != null) previous.merge(result);
         }

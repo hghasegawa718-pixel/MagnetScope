@@ -29,15 +29,24 @@ public final class ToorgleSource implements SearchCore.Source {
     private static final Pattern DETAIL = Pattern.compile("(?is)<dt>([^<]+)</dt>\\s*<dd[^>]*>(.*?)(?:</dd>|(?=<dt>))");
     private static final Pattern DATE = Pattern.compile("^(\\d{4})-(\\d{2})-(\\d{2})");
 
+    private static final String DEAD_TPB_PROXY_PREFIX = "https://www1.thepiratebay3.to/torrent/";
+    private static final String LIVE_TPB_MIRROR_PREFIX = "https://thepiratebay10.info/torrent/";
+
     private final Fetcher fetcher;
     private final String origin;
     private final String label;
     public ToorgleSource() { this(ToorgleSource::defaultFetch, ORIGIN, LABEL); }
+    public static ToorgleSource withBridge(String bridge, String origin) {
+        return new ToorgleSource((url, headers) -> SolverBridge.getNoDns(bridge, url), origin);
+    }
+    public static ToorgleSource withBridge(String bridge, String origin, String label) {
+        return new ToorgleSource((url, headers) -> SolverBridge.getNoDns(bridge, url), origin, label);
+    }
     ToorgleSource(Fetcher fetcher) { this(fetcher, ORIGIN, LABEL); }
     public ToorgleSource(Fetcher fetcher, String origin) {
         this(fetcher, origin, origin != null && origin.contains("torrenty") ? "Torrenty" : LABEL);
     }
-    private ToorgleSource(Fetcher fetcher, String origin, String label) {
+    ToorgleSource(Fetcher fetcher, String origin, String label) {
         this.fetcher = fetcher; this.origin = origin; this.label = label;
     }
     private static byte[] defaultFetch(String url, Map<String, String> headers) throws IOException {
@@ -46,7 +55,7 @@ public final class ToorgleSource implements SearchCore.Source {
     @Override public String id() { return label.equals("Torrenty") ? "torrenty" : "toorgle"; }
     @Override public String label() { return label; }
     @Override public boolean supportsPagination() { return true; }
-    @Override public int timeoutMs() { return 9000; }
+    @Override public int timeoutMs() { return 20000; }
 
     @Override public List<SearchCore.Result> search(String query, int page) throws Exception {
         SearchCore.requirePage(page);
@@ -59,7 +68,14 @@ public final class ToorgleSource implements SearchCore.Source {
         if (html.trim().isEmpty()) throw new IOException(label + " 搜索页为空");
         LinkedHashMap<String, String> targets = new LinkedHashMap<String, String>();
         Matcher links = TARGET.matcher(html);
-        while (links.find() && targets.size() < DETAIL_LIMIT) targets.put(links.group(1), links.group(1));
+        while (links.find() && targets.size() < DETAIL_LIMIT) {
+            String target = links.group(1);
+            // 0.1.992: a third of every result page is anon.toorgle.com/uv/service/<base64>
+            // redirector shells. They answer 404 / 1,865 B for every torrent, so they only burn
+            // half of the 24 detail slots. Measured on page 1: 30 targets = 20 TPB + 10 anon.
+            if (target.contains("anon.toorgle.com/uv/service/")) continue;
+            targets.put(target, target);
+        }
         if (targets.isEmpty()) return new ArrayList<SearchCore.Result>();
         final String referer = searchUrl;
         final List<String> detailUrls = new ArrayList<String>(targets.keySet());
@@ -67,8 +83,40 @@ public final class ToorgleSource implements SearchCore.Source {
             @Override public SearchCore.Result run(int index) throws IOException {
                 Map<String, String> detailHeaders = new LinkedHashMap<String, String>(headers);
                 detailHeaders.put("Referer", referer);
-                String detail = new String(fetcher.get(detailUrls.get(index), detailHeaders), StandardCharsets.UTF_8);
-                return parseDetail(detail, detailUrls.get(index), label);
+                String targetUrl = detailUrls.get(index);
+                // 0.1.991: every search row points at /torrent/<id>/…, and apibay.org publishes
+                // the same record (info_hash, name, size, added) as 737 bytes of JSON. Scraping the
+                // listing mirror instead meant up to 24 concurrent 19 KB HTML fetches against a
+                // host that rate-limits them — which is exactly why this source reported
+                // "详情请求全部失败，搜索合同未能验证" in R236 and R237 while the same detail URLs
+                // answered fine when probed one at a time. Ask the API first, keep the page path as
+                // the fallback.
+                String tpbId = tpbIdOf(targetUrl);
+                if (tpbId != null) {
+                    try {
+                        byte[] apiBytes = fetcher.get("https://apibay.org/t.php?id=" + tpbId, detailHeaders);
+                        SearchCore.Result fromApi = parseApibay(
+                            new String(apiBytes, StandardCharsets.UTF_8), targetUrl, label);
+                        if (fromApi != null) return fromApi;
+                    } catch (IOException apiFailed) {
+                        if (SearchCore.isCancellation(apiFailed)) throw new java.io.InterruptedIOException("已取消");
+                    }
+                }
+                byte[] bodyBytes;
+                try {
+                    bodyBytes = fetcher.get(targetUrl, detailHeaders);
+                } catch (IOException primaryFailure) {
+                    if (SearchCore.isCancellation(primaryFailure)) throw new java.io.InterruptedIOException("已取消");
+                    if (targetUrl.startsWith(DEAD_TPB_PROXY_PREFIX)) {
+                        String mirrorUrl = LIVE_TPB_MIRROR_PREFIX + targetUrl.substring(DEAD_TPB_PROXY_PREFIX.length());
+                        bodyBytes = fetcher.get(mirrorUrl, detailHeaders);
+                        targetUrl = mirrorUrl;
+                    } else {
+                        throw primaryFailure;
+                    }
+                }
+                String detail = new String(bodyBytes, StandardCharsets.UTF_8);
+                return parseDetail(detail, targetUrl, label);
             }
         });
         LinkedHashMap<String, SearchCore.Result> rows = new LinkedHashMap<String, SearchCore.Result>();
@@ -85,6 +133,52 @@ public final class ToorgleSource implements SearchCore.Source {
 
     static SearchCore.Result parseDetail(String html, String pageUrl) throws IOException {
         return parseDetail(html, pageUrl, LABEL);
+    }
+
+    /** The numeric TPB id carried by every search row, or null when the URL is not TPB-shaped. */
+    static String tpbIdOf(String targetUrl) {
+        if (targetUrl == null) return null;
+        Matcher m = Pattern.compile("/torrent/(\\d+)/").matcher(targetUrl);
+        return m.find() ? m.group(1) : null;
+    }
+
+    /**
+     * apibay.org/t.php?id= replies with a flat JSON object; "no such torrent" is signalled by
+     * id 0 and an all-zero info_hash, which is rejected here so the caller falls back to the HTML.
+     */
+    static SearchCore.Result parseApibay(String json, String pageUrl, String sourceLabel) {
+        if (json == null || json.trim().isEmpty()) return null;
+        org.json.JSONObject root;
+        // android.jar declares JSONException extends Exception while json-20240303.jar declares it
+        // extends RuntimeException, so a multi-catch of both is rejected as "related by
+        // subclassing". Catching Exception covers either declaration.
+        try { root = new org.json.JSONObject(json.trim()); }
+        catch (Exception bad) { return null; }
+        String hash = root.optString("info_hash", "").trim();
+        if (hash.length() != 40) return null;
+        boolean allZero = true;
+        for (int i = 0; i < hash.length(); i++) if (hash.charAt(i) != '0') { allZero = false; break; }
+        if (allZero) return null;
+        String name = root.optString("name", "").trim();
+        if (name.isEmpty() || "No results returned".equalsIgnoreCase(name)) return null;
+        String lower = hash.toLowerCase(java.util.Locale.ROOT);
+        try {
+            SearchCore.Result row = new SearchCore.Result(name,
+                "magnet:?xt=urn:btih:" + lower + "&dn=" + SearchCore.enc(name),
+                pageUrl, sourceLabel, "BTIH 来自 TPB apibay JSON · 未测做种状态");
+            long size = 0L;
+            try { size = Long.parseLong(root.optString("size", "0").trim()); }
+            catch (NumberFormatException ignored) { }
+            if (size > 0L) row.sizeBytes = size;
+            long added = 0L;
+            try { added = Long.parseLong(root.optString("added", "0").trim()); }
+            catch (NumberFormatException ignored) { }
+            if (added > 0L) row.dateMs = added * 1000L;
+            row.addFileName(name);
+            return row;
+        } catch (IllegalArgumentException rejected) {
+            return null;
+        }
     }
 
     static SearchCore.Result parseDetail(String html, String pageUrl, String sourceLabel) throws IOException {

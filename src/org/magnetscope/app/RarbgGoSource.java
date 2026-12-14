@@ -14,6 +14,23 @@ import org.jsoup.nodes.Element;
 
 /** rarbggo.to search rows link to detail pages whose magnet link carries the real BTIH. */
 public final class RarbgGoSource implements SearchCore.Source {
+    // VERIFIED DEAD upstream — 2026-12-17. Not a client bug; do not re-investigate without
+    // re-probing first. Evidence gathered across R217/R219/R220/R221/R222:
+    //   rarbggo.to/search/?search=ubuntu (the URL this class builds) -> Cloudflare 522
+    //       "Connection timed out / Host Error" (CF edge fine, origin not answering)
+    //   rarbggo.to/ , /torrents/?search=ubuntu , /search/?q=ubuntu   -> 502
+    //   rarbggo.to/search/ubuntu/                                    -> 200 but a 404 page
+    //   a separate cloak instance with MS_CLOAK_WAIT_MS=45000 cleared the challenge
+    //       (challenge=False) and still returned the same 6,940 B CF 522 page
+    //   clone candidates rarbg.to / rarbgaccess.org / rarbgmirror.com / rarbgunblock.com /
+    //       rarbgproxy.org / rarbgtorrents.com / rarbg.is / rarbg.unblockall.xyz /
+    //       rarbg2020.org / rarbg2019.org / rarbgproxy.to / rargb.to
+    //       -> parked pages (title == domain), "Loading..." shells, HTTPError or 502; none
+    //          yielded a single urn:btih
+    //   therarbg.to is alive but incompatible: /search/?search= -> 404, torrents.php -> 410,
+    //       and its markup does not match this class's tr.table2ta / magnet-anchor parsing.
+    //       The separate therarbg source already covers that family.
+    // When the origin returns, this source works again with no code change.
     private static final String ORIGIN = "https://rarbggo.to";
     private static final String LABEL = "RARBG-GO";
     private static final Pattern HASH = Pattern.compile("(?i)magnet:\\?xt=urn:btih:([a-f0-9]{40})");
@@ -37,6 +54,54 @@ public final class RarbgGoSource implements SearchCore.Source {
     static String searchUrl(String query, int page) {
         String base = page <= 1 ? "/search/" : "/search/" + page + "/";
         return ORIGIN + base + "?search=" + SearchCore.enc(query.trim());
+    }
+
+    /** therarbg.com, the one live member of the family (see the note in search()). */
+    static final String THERARBG = "https://therarbg.com";
+    private static final Pattern THERARBG_REF =
+        Pattern.compile("(?is)<a[^>]+href=\"(/post-detail/[0-9a-f]{4,10}/[^\"]*)\"[^>]*>(.*?)</a>");
+    private static final Pattern THERARBG_PAGE =
+        Pattern.compile("(?is)href=\"(/get-posts/keywords:[^\"]*:page:(\\d+)[^\"]*)\"");
+
+    static String therarbgUrl(String query, int page) {
+        String q = SearchCore.enc(query.trim());
+        return THERARBG + "/get-posts/keywords:" + q + (page > 1 ? ":page:" + page : "") + "/";
+    }
+
+    List<SearchCore.Result> searchTherarbg(String query, int page) throws IOException {
+        String url = therarbgUrl(query, page);
+        String body = new String(fetcher == null ? SearchCore.get(url) : fetcher.get(url), StandardCharsets.UTF_8);
+        LinkedHashMap<String, String> pages = new LinkedHashMap<String, String>();
+        Matcher refs = THERARBG_REF.matcher(body);
+        while (refs.find() && pages.size() < 16) {
+            String title = refs.group(2).replaceAll("<[^>]+>", " ").replaceAll("\\s+", " ").trim();
+            if (title.length() < 4) continue;
+            pages.putIfAbsent(THERARBG + refs.group(1), title);
+        }
+        if (pages.isEmpty()) throw new IOException("therarbg 搜索页没有结果链接");
+        final java.util.List<String> urls = new ArrayList<String>(pages.keySet());
+        List<ParallelFetch.Attempt<String>> magnets = ParallelFetch.map(urls.size(), 6, index -> {
+            String detailUrl = urls.get(index);
+            String detail = new String(fetcher == null ? SearchCore.get(detailUrl) : fetcher.get(detailUrl),
+                StandardCharsets.UTF_8);
+            Matcher m = HASH.matcher(detail);
+            if (!m.find()) throw new IOException("therarbg 详情页没有磁链");
+            return m.group(1).toLowerCase(Locale.ROOT);
+        });
+        LinkedHashMap<String, SearchCore.Result> rows = new LinkedHashMap<String, SearchCore.Result>();
+        for (int i = 0; i < urls.size(); i++) {
+            ParallelFetch.Attempt<String> attempt = magnets.get(i);
+            if (attempt == null || attempt.value == null) continue;
+            String detailUrl = urls.get(i);
+            try {
+                SearchCore.Result row = new SearchCore.Result(pages.get(detailUrl),
+                    "magnet:?xt=urn:btih:" + attempt.value + "&dn=" + SearchCore.enc(pages.get(detailUrl)),
+                    detailUrl, LABEL, "BTIH 来自 therarbg 详情页 · 未测做种状态");
+                rows.putIfAbsent(row.key, row);
+            } catch (IllegalArgumentException ignored) { }
+        }
+        if (rows.isEmpty()) throw new IOException("therarbg 详情页未找到有效磁链");
+        return new ArrayList<SearchCore.Result>(rows.values());
     }
 
     private String get(String url) throws IOException {
@@ -66,6 +131,21 @@ public final class RarbgGoSource implements SearchCore.Source {
     @Override public List<SearchCore.Result> search(String query, int page) throws IOException {
         SearchCore.requirePage(page);
         if (query == null || query.trim().isEmpty()) throw new IllegalArgumentException("搜索词不能为空");
+        // 0.2.0: rarbggo.to answers CF 522 (origin down) and every rarbg clone probed on
+        // 2026-12-18 is a parked page whose <title> is just its own domain (rarbggo.org/.com,
+        // rarbgaccessed.org, rarbg.is, rarbgprx.org, rarbgproxy.org), except therarbg.com, which
+        // serves the real index:
+        //   /get-posts/keywords:ubuntu/           200  103,802 B  41 /post-detail/ links
+        //   /get-posts/keywords:ubuntu:page:2/    200  103,816 B  41 links
+        //   /post-detail/8a6ee9/…                200   64,950 B   2 magnet anchors
+        // The old origin stays as the fallback path below for the day it comes back.
+        try {
+            List<SearchCore.Result> live = searchTherarbg(query.trim(), page);
+            if (!live.isEmpty()) return live;
+            return new ArrayList<>();
+        } catch (IOException therarbgFailed) {
+            if (Thread.currentThread().isInterrupted()) throw new java.io.InterruptedIOException("已取消");
+        }
         String url = searchUrl(query, page);
         List<Ref> refs = parseSearch(get(url), url);
         if (refs.isEmpty()) return new ArrayList<>();

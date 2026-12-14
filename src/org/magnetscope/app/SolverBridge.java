@@ -72,11 +72,28 @@ public final class SolverBridge {
     private static void maybeNoteUnsupportedCmd(String endpoint, String cmd, String description) {
         if (description == null || cmd == null) return;
         String low = description.toLowerCase(Locale.ROOT);
-        if (low.contains("not implemented") || low.contains("unknown") || low.contains("unsupported")
-                || low.contains("invalid cmd") || low.contains("command") && low.contains("not ")) {
-            if (UNSUPPORTED_CMDS.size() > 256) UNSUPPORTED_CMDS.clear();
-            UNSUPPORTED_CMDS.add(endpoint + "|" + cmd);
-        }
+        // 0.1.965: the old test was
+        //   low.contains("command") && low.contains("not ")
+        // which is far too broad — any transient error whose text happens to contain both
+        // words ("command timed out … not ready", a bridge traceback, etc.) permanently banned
+        // the command for the rest of the process via UNSUPPORTED_CMDS. cililianjie.search hit
+        // exactly this: after one such message the source returned an empty list in 13 ms
+        // (checkCustomCmdSupported throws before any network call) even though the command works
+        // and the bridge happily answers {"hits":[...]}. Only match explicit unsupported
+        // phrasing now, and never on a timeout.
+        if (low.contains("timeout") || low.contains("timed out")) return;
+        boolean explicit = low.contains("not implemented")
+            || low.contains("unknown cmd")
+            || low.contains("unknown command")
+            || low.contains("unsupported cmd")
+            || low.contains("unsupported command")
+            || low.contains("invalid cmd")
+            || low.contains("invalid command")
+            || low.contains("no such cmd")
+            || low.contains("no such command");
+        if (!explicit) return;
+        if (UNSUPPORTED_CMDS.size() > 256) UNSUPPORTED_CMDS.clear();
+        UNSUPPORTED_CMDS.add(endpoint + "|" + cmd);
     }
     private static final long BATCH_WINDOW_MS = 120L;
     private static final long BATCH_PAGE_TIMEOUT_MS = 6500L;
@@ -174,13 +191,20 @@ public final class SolverBridge {
     }
 
     static void verifyBridgeTarget(String target, boolean resolveDns) throws IOException {
-        if (target == null || !target.startsWith("https://") || !SearchCore.isHttpUrl(target)) {
+        if (target == null || !SearchCore.isHttpUrl(target)) {
             throw new IOException("仅支持 HTTPS 搜索地址");
         }
         try {
-            String host = new URL(target.trim()).getHost();
+            URL parsed = new URL(target.trim());
+            String protocol = parsed.getProtocol();
+            String host = parsed.getHost();
             if (SearchCore.isBlockedHost(host)) {
                 throw new IOException("拒绝通过求解桥访问受限本机或内网地址");
+            }
+            boolean schemeAllowed = "https".equalsIgnoreCase(protocol)
+                || ("http".equalsIgnoreCase(protocol) && SearchCore.cleartextAllowed(host));
+            if (!schemeAllowed) {
+                throw new IOException("仅支持 HTTPS 搜索地址");
             }
             if (resolveDns) {
                 SearchCore.verifyResolvedPublicAddresses(host);
@@ -234,17 +258,50 @@ public final class SolverBridge {
     private static String compactBridge(String bridge, String cmd, String query, int page) throws IOException {
         if (bridge == null || bridge.trim().isEmpty()) throw new IOException("该来源需要配置本机求解桥");
         String endpoint = normalize(bridge) + "/v1";
+        String diag = "compact-debug cmd=" + cmd + " banned=" + UNSUPPORTED_CMDS.contains(endpoint + "|" + cmd)
+            + " setSize=" + UNSUPPORTED_CMDS.size() + " endpoint=" + endpoint;
+        try { android.util.Log.d("MagnetScopeTiming", diag); }
+        catch (Throwable noAndroidRuntime) { System.err.println(diag); }
         checkCustomCmdSupported(endpoint, cmd);
         JSONObject req = new JSONObject();
         try { req.put("cmd", cmd); req.put("query", query); req.put("page", page); req.put("maxTimeout", 12000); }
         catch (org.json.JSONException bad) { throw new IOException("桥请求无法编码", bad); }
-        byte[] response = postJson(endpoint, req.toString().getBytes(StandardCharsets.UTF_8), 14000);
-        try {
-            return new String(parsePostResponse(new String(response, StandardCharsets.UTF_8)), StandardCharsets.UTF_8);
-        } catch (IOException err) {
-            maybeNoteUnsupportedCmd(endpoint, cmd, err.getMessage());
-            throw err;
+        // 0.1.980: this path used to fire exactly once, while get() has retried twice for a long
+        // time. Every compact command therefore died on the first transport hiccup — the sweep
+        // showed "ProtocolException: unexpected end of stream" for 无极磁链 (wuji.search) and
+        // 磁力天堂, and 502 for LimeTorrents / BitCQ / Torlock, all on sources that answer fine
+        // when asked again. Retry once with the same backoff get() uses, and only for failures
+        // that are not cancellations and not a definitive "unsupported command".
+        byte[] response = null;
+        IOException last = null;
+        for (int attempt = 0; attempt < 2; attempt++) {
+            try {
+                response = postJson(endpoint, req.toString().getBytes(StandardCharsets.UTF_8), 14000);
+                return new String(parsePostResponse(new String(response, StandardCharsets.UTF_8)), StandardCharsets.UTF_8);
+            } catch (BridgeOfflineException offline) {
+                throw offline;
+            } catch (IOException err) {
+                if (SearchCore.isCancellation(err)) throw new InterruptedIOException("已取消");
+                maybeNoteUnsupportedCmd(endpoint, cmd, err.getMessage());
+                if (UNSUPPORTED_CMDS.contains(endpoint + "|" + cmd)) throw err;
+                last = err;
+            }
+            if (Thread.currentThread().isInterrupted() || SearchCore.isScopeCancelled())
+                throw new InterruptedIOException("已取消");
+            if (attempt + 1 < 2) {
+                // Rate-limit answers (403 / 429) need a wider window than a plain transport retry;
+                // 450 ms lands inside the same per-second bucket and fails again.
+                long pause = RETRY_BACKOFF_MS;
+                String msg = last == null || last.getMessage() == null ? "" : last.getMessage();
+                if (msg.contains("403") || msg.contains("429")) pause = RATE_LIMIT_BACKOFF_MS;
+                try { Thread.sleep(pause); }
+                catch (InterruptedException interrupted) {
+                    Thread.currentThread().interrupt();
+                    throw new InterruptedIOException("已取消");
+                }
+            }
         }
+        throw last != null ? last : new IOException("求解桥 POST 未完成");
     }
 
     /** Compact Academic Torrents catalog match list returned by the bridge. */
@@ -349,6 +406,71 @@ public final class SolverBridge {
     }
 
     /** Fetch one URL through the bridge without batch response framing. */
+    /** Bridge GET without device-side DNS verification, with an explicit read budget. */
+    public static byte[] getNoDns(String bridge, String target, int readTimeout) throws IOException {
+        verifyBridgeTarget(target, false);
+        if (bridge == null || bridge.trim().isEmpty()) throw new IOException("该来源需要配置本机求解桥");
+        JSONObject request = new JSONObject();
+        try {
+            request.put("cmd", "request.get");
+            request.put("url", target);
+            request.put("maxTimeout", readTimeout);
+        } catch (org.json.JSONException badRequest) { throw new IOException("求解桥 GET 请求无法编码", badRequest); }
+        return postRetrying(normalize(bridge) + "/v1", request, readTimeout);
+    }
+    /** Bridge GET without device-side DNS verification, for hosts whose public
+     *  record is polluted on the handset but resolved correctly by the bridge. */
+    public static byte[] getNoDns(String bridge, String target) throws IOException {
+        verifyBridgeTarget(target, false);
+        if (bridge == null || bridge.trim().isEmpty()) throw new IOException("该来源需要配置本机求解桥");
+        JSONObject request = new JSONObject();
+        try {
+            request.put("cmd", "request.get");
+            request.put("url", target);
+            request.put("maxTimeout", 9000L);
+        } catch (org.json.JSONException badRequest) { throw new IOException("求解桥 GET 请求无法编码", badRequest); }
+        return postRetrying(normalize(bridge) + "/v1", request, 0);
+    }
+
+    /**
+     * 0.1.990: both getNoDns overloads used to fire exactly once. They carry most of the sources
+     * that go through the bridge with a pre-resolved host (KnabenSource, VsthouseSource,
+     * TorrentKittySource, UindexSource, 1337x …), so a single transient bridge or site hiccup cost
+     * that source's whole page — the sweep showed "求解桥 POST 未返回成功状态" on knaben /
+     * torrentfunk / vsthouse / vstorrent / Magnet-Search in the same round while the same hosts
+     * answered normally minutes later. Retry once with the shared backoff, and use the wider pause
+     * for rate-limit answers. An offline bridge still fails immediately.
+     */
+    private static byte[] postRetrying(String endpoint, JSONObject request, int readTimeout) throws IOException {
+        IOException last = null;
+        for (int attempt = 0; attempt < 2; attempt++) {
+            try {
+                byte[] response = readTimeout > 0
+                    ? postJson(endpoint, request.toString().getBytes(StandardCharsets.UTF_8), readTimeout)
+                    : postJson(endpoint, request.toString().getBytes(StandardCharsets.UTF_8));
+                return parsePostResponse(new String(response, StandardCharsets.UTF_8));
+            } catch (BridgeOfflineException offline) {
+                throw offline;
+            } catch (IOException err) {
+                if (SearchCore.isCancellation(err)) throw new InterruptedIOException("已取消");
+                last = err;
+            }
+            if (Thread.currentThread().isInterrupted() || SearchCore.isScopeCancelled())
+                throw new InterruptedIOException("已取消");
+            if (attempt + 1 < 2) {
+                long pause = RETRY_BACKOFF_MS;
+                String msg = last == null || last.getMessage() == null ? "" : last.getMessage();
+                if (msg.contains("403") || msg.contains("429")) pause = RATE_LIMIT_BACKOFF_MS;
+                try { Thread.sleep(pause); }
+                catch (InterruptedException interrupted) {
+                    Thread.currentThread().interrupt();
+                    throw new InterruptedIOException("已取消");
+                }
+            }
+        }
+        throw last != null ? last : new IOException("求解桥 GET 未完成");
+    }
+
     public static byte[] get(String bridge, String target) throws IOException {
         verifyBridgeTarget(target, true);
         if (bridge == null || bridge.trim().isEmpty()) throw new IOException("该来源需要配置本机求解桥");
@@ -364,7 +486,12 @@ public final class SolverBridge {
             try {
                 byte[] response = postJson(endpoint, request.toString().getBytes(StandardCharsets.UTF_8));
                 JSONObject root = new JSONObject(new String(response, StandardCharsets.UTF_8));
-                if (!"ok".equalsIgnoreCase(root.optString("status", ""))) {
+                // request.get replies carry only {"solution": ...}; the top-level status
+                // marker is optional, matching parsePostResponse(). An explicit error is
+                // still a failure, and so is any other non-ok named status.
+                String topStatus = root.optString("status", "");
+                if ("error".equalsIgnoreCase(topStatus)
+                        || (!"ok".equalsIgnoreCase(topStatus) && !topStatus.isEmpty())) {
                     last = new IOException(root.optString("description", root.optString("message", "求解桥 GET 未完成")));
                     continue;
                 }
@@ -390,9 +517,25 @@ public final class SolverBridge {
                 last = failure;
             }
             if (Thread.currentThread().isInterrupted() || SearchCore.isScopeCancelled()) throw new InterruptedIOException("已取消");
+            // 0.1.976: the second attempt used to fire with no pause at all, which cannot help a
+            // per-second rate limit. Several sites answer 502 only while the sweep's first-page
+            // burst is in flight (LimeTorrents, BitCQ, Torlock, AnimeTosho, FitGirl, 种子吧 all
+            // show 求解桥未完成验证（状态 502）on one page but keep producing rows on others).
+            // Back off a little before the retry so the second attempt lands in the next window.
+            if (attempt + 1 < 2) {
+                try { Thread.sleep(RETRY_BACKOFF_MS); }
+                catch (InterruptedException interrupted) {
+                    Thread.currentThread().interrupt();
+                    throw new InterruptedIOException("已取消");
+                }
+            }
         }
         throw last;
     }
+    /** Pause before the single retry of a failed bridge GET. */
+    private static final long RETRY_BACKOFF_MS = 450L;
+    /** Wider pause when the failure looks like a per-second rate limit (403 / 429). */
+    private static final long RATE_LIMIT_BACKOFF_MS = 1500L;
 
     public static byte[] getBatched(String bridge, String target) throws IOException {
         verifyBridgeTarget(target, true);
@@ -433,6 +576,80 @@ public final class SolverBridge {
             request.toString().getBytes(StandardCharsets.UTF_8)), StandardCharsets.UTF_8));
     }
 
+    /** HTTPS GET with explicit headers through the bridge without device-side DNS validation. */
+    public static byte[] getWithHeadersNoDns(String bridge, String url, Map<String, String> headers) throws IOException {
+        verifyBridgeTarget(url, false);
+        if (bridge == null || bridge.trim().isEmpty()) throw new IOException("该来源需要配置本机求解桥");
+        JSONObject request = new JSONObject();
+        try {
+            request.put("cmd", "request.get.headers");
+            request.put("url", url);
+            request.put("maxTimeout", 12000L);
+            JSONObject wire = new JSONObject();
+            if (headers != null) for (Map.Entry<String, String> e : headers.entrySet()) wire.put(e.getKey(), e.getValue());
+            request.put("headers", wire);
+        } catch (org.json.JSONException bad) { throw new IOException("桥请求无法编码", bad); }
+        return parsePostResponse(new String(postJson(normalize(bridge) + "/v1",
+            request.toString().getBytes(StandardCharsets.UTF_8)), StandardCharsets.UTF_8));
+    }
+
+    /** Read single-hop HTTP 30x Location header (e.g. 302-to-magnet) through the host proxy bridge. */
+    public static String getLocationNoDns(String bridge, String url, Map<String, String> headers) throws IOException {
+        verifyBridgeTarget(url, false);
+        if (bridge == null || bridge.trim().isEmpty()) throw new IOException("该来源需要配置本机求解桥");
+        JSONObject request = new JSONObject();
+        try {
+            request.put("cmd", "request.location");
+            request.put("url", url);
+            request.put("maxTimeout", 10000L);
+            JSONObject wire = new JSONObject();
+            if (headers != null) for (Map.Entry<String, String> e : headers.entrySet()) wire.put(e.getKey(), e.getValue());
+            request.put("headers", wire);
+        } catch (org.json.JSONException bad) { throw new IOException("桥请求无法编码", bad); }
+        byte[] raw = parsePostResponse(new String(postJson(normalize(bridge) + "/v1",
+            request.toString().getBytes(StandardCharsets.UTF_8)), StandardCharsets.UTF_8));
+        return new String(raw, StandardCharsets.UTF_8).trim();
+    }
+
+    /** Follow HTTPS redirects on the host proxy bridge and return the final landing URL. */
+    public static String getFinalUrlNoDns(String bridge, String target) throws IOException {
+        verifyBridgeTarget(target, false);
+        if (bridge == null || bridge.trim().isEmpty()) throw new IOException("该来源需要配置本机求解桥");
+        JSONObject request = new JSONObject();
+        try {
+            request.put("cmd", "request.get");
+            request.put("url", target);
+            request.put("maxTimeout", 9000L);
+        } catch (org.json.JSONException badRequest) { throw new IOException("求解桥 GET 请求无法编码", badRequest); }
+        byte[] response = postJson(normalize(bridge) + "/v1", request.toString().getBytes(StandardCharsets.UTF_8));
+        JSONObject root;
+        try { root = new JSONObject(new String(response, StandardCharsets.UTF_8)); }
+        catch (org.json.JSONException failure) { throw new IOException("求解桥 GET 返回格式无法识别", failure); }
+        JSONObject solution = root.optJSONObject("solution");
+        if (solution == null || solution.optInt("status", -1) != 200)
+            throw new IOException("求解桥未返回成功落地域");
+        return solution.optString("url", target);
+    }
+
+    /** POST a JSON body through the bridge without device-side DNS validation. */
+    public static byte[] postNoDns(String bridge, String url, String body, java.util.Map<String,String> headers) throws IOException {
+        verifyBridgeTarget(url, false);
+        if (bridge == null || bridge.trim().isEmpty()) throw new IOException("该来源需要配置本机求解桥");
+        JSONObject request = new JSONObject();
+        try {
+            request.put("cmd", "request.post");
+            request.put("url", url);
+            request.put("body", body);
+            request.put("maxTimeout", 15000L);
+            JSONObject wireHeaders = new JSONObject();
+            if (headers != null) for (java.util.Map.Entry<String,String> header : headers.entrySet())
+                wireHeaders.put(header.getKey(), header.getValue());
+            request.put("headers", wireHeaders);
+        } catch (org.json.JSONException bad) { throw new IOException("桥请求无法编码", bad); }
+        return parsePostResponse(new String(postJson(normalize(bridge) + "/v1",
+            request.toString().getBytes(StandardCharsets.UTF_8)), StandardCharsets.UTF_8));
+    }
+
     /** POST a JSON body through the bridge's host-proxy transport. */
     public static byte[] post(String bridge, String url, String body, java.util.Map<String,String> headers) throws IOException {
         verifyBridgeTarget(url);
@@ -451,7 +668,7 @@ public final class SolverBridge {
         } catch (org.json.JSONException badRequest) { throw new IOException("求解桥 POST 请求无法编码", badRequest); }
         byte[] wire = request.toString().getBytes(StandardCharsets.UTF_8);
         IOException last = null;
-        for (int attempt = 0; attempt < 2; attempt++) {
+        for (int attempt = 0; attempt < 3; attempt++) {
             try {
                 byte[] response = postJson(endpoint + "/v1", wire);
                 return parsePostResponse(new String(response, StandardCharsets.UTF_8));
@@ -460,22 +677,56 @@ public final class SolverBridge {
                 if (failure instanceof BridgeOfflineException) throw failure;
                 last = failure;
                 String message = failure.getMessage() == null ? "" : failure.getMessage().toLowerCase(Locale.ROOT);
-                if (attempt == 1 || !message.contains("unexpected end of stream")) throw failure;
+                if (attempt >= 2 || !message.contains("unexpected end of stream")) throw failure;
+                // Under a full-source search the bridge can close an idle keep-
+                // alive just as the app starts reading. A short backoff keeps
+                // the retry from repeating the same timing on the next socket.
+                try { Thread.sleep(60L * (attempt + 1)); }
+                catch (InterruptedException interrupted) {
+                    Thread.currentThread().interrupt();
+                    throw new InterruptedIOException("已取消");
+                }
             }
         }
         throw last;
+    }
+
+    static byte[] parsePostResponseDebug(String response, String label) throws IOException {
+        try {
+            return parsePostResponse(response);
+        } catch (IOException e) {
+            System.err.println("[MagnetScopeBridge] " + label + " reject response=" + response.substring(0, Math.min(400, response.length())));
+            throw e;
+        }
     }
 
     static byte[] parsePostResponse(String response) throws IOException {
         JSONObject root;
         try { root = new JSONObject(response); }
         catch (org.json.JSONException failure) { throw new IOException("求解桥 POST 返回格式无法识别", failure); }
-        if (!"ok".equalsIgnoreCase(root.optString("status", "")))
+        // Bridge commands such as request.get return only {"solution": ...}
+        // without a top-level status marker. Accept that shape when a valid
+        // solution is present; real errors still carry status="error".
+        String top = root.optString("status", "");
+        if (!"ok".equalsIgnoreCase(top) && !top.isEmpty() && !"error".equalsIgnoreCase(top))
+            throw new IOException(root.optString("description", root.optString("message", "求解桥 POST 未完成")));
+        if ("error".equalsIgnoreCase(top))
             throw new IOException(root.optString("description", root.optString("message", "求解桥 POST 未完成")));
         JSONObject solution = root.optJSONObject("solution");
-        if (solution == null || solution.optInt("status", -1) != 200)
+        if (solution == null) throw new IOException("求解桥 POST 未返回成功状态");
+        // 0.1.973: this used to be `solution.optInt("status", -1) != 200` outright. Several
+        // Cloudflare-fronted sites answer 403 while still shipping the complete result page:
+        // x1337x.ws/search/ubuntu/1/ is 403 with 25,461 B and 20 /torrent/ links, and its
+        // detail pages are 200 with real urn:btih anchors. The strict check threw
+        // "求解桥 POST 未返回成功状态" and the source fell back to a direct fetch that could not
+        // pass TLS. The other three bridge entry points (L442, L956, L1009) already use
+        // hasRealPageMarkers for exactly this reason; do the same here.
+        int status = solution.optInt("status", -1);
+        String body = solution.optString("response", "");
+        boolean realBody = hasRealPageMarkers(body);
+        if ((status != 200 && !realBody) || body.isEmpty() || isChallenge(body))
             throw new IOException("求解桥 POST 未返回成功状态");
-        return solution.optString("response", "").getBytes(StandardCharsets.UTF_8);
+        return body.getBytes(StandardCharsets.UTF_8);
     }
 
     /** Compact AniRena detail metadata: only SHA-1 and the publisher .torrent link cross the bridge. */
@@ -583,7 +834,7 @@ public final class SolverBridge {
     }
 
     public static List<byte[]> getBytesBatch(String bridge, List<String> urls) throws IOException {
-        verifyBridgeTargets(urls);
+        verifyBridgeTargets(urls, false);
         if (bridge == null || bridge.trim().isEmpty()) throw new IOException("该来源需要配置本机求解桥");
         String endpoint = normalize(bridge);
         JSONObject request = new JSONObject();
@@ -632,11 +883,18 @@ public final class SolverBridge {
     private static boolean hasRealPageMarkers(String page) {
         if (page == null || page.isEmpty() || isChallenge(page)) return false;
         String low = page.toLowerCase(Locale.ROOT);
+        // 0.1.973: 1337x search pages carry none of the original markers — the list is a
+        // <table class="table-list"> with <td class="coll-1 name"> rows linking to /torrent/.
+        // Without "table-list" / "coll-1 name" a 403-with-results list page (x1337x.ws is
+        // exactly that: 25,461 B, 20 /torrent/ links, status 403) was treated as a challenge
+        // shell and thrown away.
         return low.contains("magnet:?xt=urn:btih:") || low.contains("magnet:?xt=urn:btmh:")
             || page.contains("video-item") || page.contains("torrent_element")
             || page.contains("cellMainLink") || page.contains("intervalMinutes")
             || page.contains("list-area") || page.contains("torrents_list")
-            || page.contains("epinfo") || page.contains("info_hash");
+            || page.contains("epinfo") || page.contains("info_hash")
+            || low.contains("table-list") || low.contains("coll-1 name")
+            || low.contains("/hash/");
     }
 
     /** One explicit batch round trip; returns positionally aligned bodies, empty for late pages. */
@@ -916,10 +1174,10 @@ public final class SolverBridge {
             request.put("cmd", "thatcdn.search");
             request.put("host", safeHost);
             request.put("query", query.trim());
-            request.put("limit", Math.max(1, Math.min(limit, 10)));
+            request.put("limit", Math.max(1, Math.min(limit, 2)));  // ThatCdn: keep cold solve under device watchdog
             request.put("maxTimeout", 25000L);
         } catch (org.json.JSONException badRequest) { throw new IOException("ThatCdn 桥请求无法编码", badRequest); }
-        byte[] response = postJsonRead(normalize(bridge) + "/v1", request.toString().getBytes(StandardCharsets.UTF_8), 30000);
+        byte[] response = postJson(normalize(bridge) + "/v1", request.toString().getBytes(StandardCharsets.UTF_8), 30000);
         JSONObject root;
         try { root = new JSONObject(new String(response, StandardCharsets.UTF_8)); }
         catch (org.json.JSONException failure) { throw new IOException("ThatCdn 桥返回格式无法识别", failure); }
@@ -956,7 +1214,7 @@ public final class SolverBridge {
             request.put("limit", Math.max(1, Math.min(limit, 10)));
             request.put("maxTimeout", 25000L);
         } catch (org.json.JSONException badRequest) { throw new IOException("838888 桥请求无法编码", badRequest); }
-        byte[] response = postJsonRead(normalize(bridge) + "/v1", request.toString().getBytes(StandardCharsets.UTF_8), 30000);
+        byte[] response = postJson(normalize(bridge) + "/v1", request.toString().getBytes(StandardCharsets.UTF_8), 30000);
         JSONObject root;
         try { root = new JSONObject(new String(response, StandardCharsets.UTF_8)); }
         catch (org.json.JSONException failure) { throw new IOException("838888 桥返回格式无法识别", failure); }
@@ -1008,7 +1266,7 @@ public final class SolverBridge {
             request.put("limit", Math.max(1, Math.min(limit, 30)));
             request.put("maxTimeout", 25000L);
         } catch (org.json.JSONException badRequest) { throw new IOException("种子搜桥请求无法编码", badRequest); }
-        byte[] response = postJsonRead(normalize(bridge) + "/v1", request.toString().getBytes(StandardCharsets.UTF_8), 28000);
+        byte[] response = postJson(normalize(bridge) + "/v1", request.toString().getBytes(StandardCharsets.UTF_8), 28000);
         JSONObject root;
         try { root = new JSONObject(new String(response, StandardCharsets.UTF_8)); }
         catch (org.json.JSONException failure) { throw new IOException("种子搜桥返回格式无法识别", failure); }
@@ -1042,7 +1300,7 @@ public final class SolverBridge {
             request.put("limit", Math.max(1, Math.min(limit, 20)));
             request.put("maxTimeout", 25000L);
         } catch (org.json.JSONException badRequest) { throw new IOException("DHTSearch 桥请求无法编码", badRequest); }
-        byte[] response = postJsonRead(normalize(bridge) + "/v1", request.toString().getBytes(StandardCharsets.UTF_8), 28000);
+        byte[] response = postJson(normalize(bridge) + "/v1", request.toString().getBytes(StandardCharsets.UTF_8), 28000);
         JSONObject root;
         try { root = new JSONObject(new String(response, StandardCharsets.UTF_8)); }
         catch (org.json.JSONException failure) { throw new IOException("DHTSearch 桥返回格式无法识别", failure); }
@@ -1073,10 +1331,10 @@ public final class SolverBridge {
         try {
             request.put("cmd", "heimacili.search");
             request.put("query", query.trim());
-            request.put("limit", Math.max(1, Math.min(limit, 10)));
+            request.put("limit", Math.max(1, Math.min(limit, 2)));  // heimacili: keep cold solve under device watchdog
             request.put("maxTimeout", 25000L);
         } catch (org.json.JSONException badRequest) { throw new IOException("黑马磁力桥请求无法编码", badRequest); }
-        byte[] response = postJsonRead(normalize(bridge) + "/v1", request.toString().getBytes(StandardCharsets.UTF_8), 28000);
+        byte[] response = postJson(normalize(bridge) + "/v1", request.toString().getBytes(StandardCharsets.UTF_8), 28000);
         JSONObject root;
         try { root = new JSONObject(new String(response, StandardCharsets.UTF_8)); }
         catch (org.json.JSONException failure) { throw new IOException("黑马磁力桥返回格式无法识别", failure); }
@@ -1119,7 +1377,7 @@ public final class SolverBridge {
             request.put("limit", Math.max(1, Math.min(limit, 12)));
             request.put("maxTimeout", 25000L);
         } catch (org.json.JSONException badRequest) { throw new IOException("OpenBT 桥请求无法编码", badRequest); }
-        byte[] response = postJsonRead(normalize(bridge) + "/v1", request.toString().getBytes(StandardCharsets.UTF_8), 28000);
+        byte[] response = postJson(normalize(bridge) + "/v1", request.toString().getBytes(StandardCharsets.UTF_8), 28000);
         JSONObject root;
         try { root = new JSONObject(new String(response, StandardCharsets.UTF_8)); }
         catch (org.json.JSONException failure) { throw new IOException("OpenBT 桥返回格式无法识别", failure); }
@@ -1167,6 +1425,13 @@ public final class SolverBridge {
                 last = failure;
                 String message = failure.getMessage() == null ? "" : failure.getMessage().toLowerCase(Locale.ROOT);
                 if (attempt == 1 || !message.contains("unexpected end of stream")) throw failure;
+                // 0.1.982: this retry fired with no pause, so it read the same truncated stream
+                // again and 无极磁链 still reported "unexpected end of stream" every sweep.
+                try { Thread.sleep(RETRY_BACKOFF_MS); }
+                catch (InterruptedException interrupted) {
+                    Thread.currentThread().interrupt();
+                    throw new InterruptedIOException("已取消");
+                }
             }
         }
         if (last != null) throw last;
@@ -1319,7 +1584,12 @@ public final class SolverBridge {
         try { root = new JSONObject(new String(response, StandardCharsets.UTF_8)); }
         catch (org.json.JSONException failure) { throw new IOException("求解桥返回格式无法识别", failure); }
         boolean allowDirectFallback = direct != null && (poster == DEFAULT_POSTER || direct != DEFAULT_DIRECT);
-        if (!"ok".equalsIgnoreCase(root.optString("status", ""))) {
+        // Bridge command replies such as request.get omit the top-level status and
+        // put the real outcome in solution.status. Accept that shape; still reject
+        // an explicit error or any other named non-ok status, just like parsePostResponse().
+        String topStatus = root.optString("status", "");
+        if ("error".equalsIgnoreCase(topStatus)
+                || (!"ok".equalsIgnoreCase(topStatus) && !topStatus.isEmpty())) {
             if (allowDirectFallback) {
                 try {
                     byte[] fallbackBody = direct.get(target);
@@ -1421,24 +1691,40 @@ public final class SolverBridge {
             }
             BRIDGE_OFFLINE_UNTIL.remove(endpoint, offlineUntil);
         }
-        HttpURLConnection connection = (HttpURLConnection) new URL(endpoint).openConnection(Proxy.NO_PROXY);
-        SearchCore.trackConn(connection);
-        try {
-            connection.setInstanceFollowRedirects(false);
-            connection.setRequestMethod("POST");
-            connection.setConnectTimeout(2500);
-            connection.setReadTimeout(readTimeout);
-            connection.setDoOutput(true);
-            connection.setRequestProperty("Content-Type", "application/json");
-            connection.setRequestProperty("Accept-Encoding", "gzip, deflate");
-            try (OutputStream output = connection.getOutputStream()) { output.write(body); }
-            catch (IOException connectErr) {
-                if (!SearchCore.isCancellation(connectErr)) {
-                    BRIDGE_OFFLINE_UNTIL.put(endpoint, System.currentTimeMillis() + BRIDGE_OFFLINE_COOLDOWN_MS);
-                    throw new BridgeOfflineException("本机求解桥未连接，自动降级直连", connectErr);
+        final long[] connectBackoffsMs = {120L, 250L, 500L};
+        HttpURLConnection connection = null;
+        for (int connectAttempt = 0; connectAttempt < 4; connectAttempt++) {
+            HttpURLConnection candidate = (HttpURLConnection) new URL(endpoint).openConnection(Proxy.NO_PROXY);
+            SearchCore.trackConn(candidate);
+            try {
+                candidate.setInstanceFollowRedirects(false);
+                candidate.setRequestMethod("POST");
+                candidate.setConnectTimeout(2500);
+                candidate.setReadTimeout(readTimeout);
+                candidate.setDoOutput(true);
+                candidate.setRequestProperty("Content-Type", "application/json");
+                candidate.setRequestProperty("Accept-Encoding", "gzip, deflate");
+                candidate.setRequestProperty("Connection", "close");
+                try (OutputStream output = candidate.getOutputStream()) { output.write(body); }
+                connection = candidate;
+                break;
+            } catch (IOException connectErr) {
+                SearchCore.untrackConn(candidate);
+                candidate.disconnect();
+                if (SearchCore.isCancellation(connectErr)) throw connectErr;
+                if (connectAttempt < connectBackoffsMs.length) {
+                    try { Thread.sleep(connectBackoffsMs[connectAttempt]); }
+                    catch (InterruptedException interrupted) {
+                        Thread.currentThread().interrupt();
+                        throw new InterruptedIOException("已取消");
+                    }
+                    continue;
                 }
-                throw connectErr;
+                BRIDGE_OFFLINE_UNTIL.put(endpoint, System.currentTimeMillis() + BRIDGE_OFFLINE_COOLDOWN_MS);
+                throw new BridgeOfflineException("本机求解桥未连接，自动降级直连", connectErr);
             }
+        }
+        try {
             int code = connection.getResponseCode();
             if (code == 502 || code == 503 || code == 504) {
                 BRIDGE_OFFLINE_UNTIL.put(endpoint, System.currentTimeMillis() + BRIDGE_OFFLINE_COOLDOWN_MS);
@@ -1472,14 +1758,27 @@ public final class SolverBridge {
 
     private static byte[] postJson(String endpoint, byte[] body, int readTimeout) throws IOException {
         IOException last = null;
-        for (int attempt = 0; attempt < 2; attempt++) {
+        final long[] backoffsMs = {150L, 300L, 500L, 800L, 1200L};
+        for (int attempt = 0; attempt < 6; attempt++) {
             try { return postJsonRead(endpoint, body, readTimeout); }
             catch (IOException failure) {
                 if (SearchCore.isCancellation(failure)) throw new InterruptedIOException("已取消");
                 if (failure instanceof BridgeOfflineException) throw failure;
                 last = failure;
                 String message = failure.getMessage() == null ? "" : failure.getMessage().toLowerCase(Locale.ROOT);
-                if (attempt == 1 || (!message.contains("unexpected end of stream") && !message.contains("premature eof"))) throw failure;
+                boolean streamClosed = (failure instanceof java.io.EOFException)
+                    || message.contains("unexpected end of stream")
+                    || message.contains("premature eof")
+                    || message.contains("connection reset")
+                    || message.contains("broken pipe");
+                if (attempt == 5 || (!streamClosed && !message.contains("timeout"))) throw failure;
+                if (streamClosed) {
+                    try { Thread.sleep(backoffsMs[attempt]); }
+                    catch (InterruptedException interrupted) {
+                        Thread.currentThread().interrupt();
+                        throw new InterruptedIOException("已取消");
+                    }
+                }
             }
         }
         throw last;
@@ -1495,4 +1794,5 @@ public final class SolverBridge {
         CacheEntry(byte[] body, long at) { this.body = body; this.at = at; }
     }
 }
+
 

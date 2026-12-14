@@ -58,8 +58,15 @@ public final class TorrentioSource implements SearchCore.Source {
         Candidate candidate = candidates.get(page - 1);
         String host = hosts[(page - 1) % hosts.length];
         String streamUrl = String.format(Locale.ROOT, host + "/stream/%s/%s.json", candidate.kind, candidate.imdb);
-        String streamBody = new String(fetcher.get(streamUrl), StandardCharsets.UTF_8);
-        return parseStreams(streamBody, streamUrl, label);
+        try {
+            String streamBody = new String(fetcher.get(streamUrl), StandardCharsets.UTF_8);
+            return parseStreams(streamBody, streamUrl, label);
+        } catch (IOException firstFailure) {
+            if (SearchCore.isCancellation(firstFailure) || !"series".equals(candidate.kind)) throw firstFailure;
+            String episodeUrl = String.format(Locale.ROOT, host + "/stream/%s/%s:1:1.json", candidate.kind, candidate.imdb);
+            String episodeBody = new String(fetcher.get(episodeUrl), StandardCharsets.UTF_8);
+            return parseStreams(episodeBody, episodeUrl, label);
+        }
     }
 
     /** IMDb suggestions include unrelated entries; only a title hit may become a source page. */
@@ -109,9 +116,12 @@ public final class TorrentioSource implements SearchCore.Source {
             if (stream == null) continue;
             String hash = stream.optString("infoHash", "");
             if (!HASH.matcher(hash).matches()) continue;
-            String label = stream.optString("title", "").replace('\u00a0', ' ').trim();
-            if (label.isEmpty()) label = stream.optString("name", "").replace('\u00a0', ' ').trim();
-            String title = label.split("\\n", 2)[0].trim();
+            String rawTitle = stream.optString("title", "").replace('\u00a0', ' ').trim();
+            String rawDesc = stream.optString("description", "").replace('\u00a0', ' ').trim();
+            String rawName = stream.optString("name", "").replace('\u00a0', ' ').trim();
+            String label = !rawTitle.isEmpty() ? rawTitle : (!rawDesc.isEmpty() ? rawDesc : rawName);
+            String title = label.split("\\n", 2)[0].replace("📄", "").trim();
+            if (title.isEmpty()) title = rawName.split("\\n", 2)[0].trim();
             if (title.isEmpty()) continue;
             StringBuilder magnet = new StringBuilder("magnet:?xt=urn:btih:")
                 .append(hash.toLowerCase(Locale.ROOT)).append("&dn=").append(SearchCore.enc(title));

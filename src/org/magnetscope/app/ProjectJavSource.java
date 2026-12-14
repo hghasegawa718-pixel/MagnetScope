@@ -28,6 +28,7 @@ import org.jsoup.nodes.Element;
 public final class ProjectJavSource implements SearchCore.Source {
     private static final String ORIGIN = "https://projectjav.com";
     private static final String READER = "https://r.jinaai.cn/";
+    private static final String READER_LEGACY = "https://r.jina.ai/";
     private static final String LABEL = "ProjectJav（成人）";
     private static final Pattern BTIH = Pattern.compile("(?i)xt=urn:btih:([a-f0-9]{40})");
     private static final Pattern SEARCH_HEADER = Pattern.compile("<h1>\\s*Search:\\s*([^<]+?)\\s*</h1>", Pattern.CASE_INSENSITIVE);
@@ -39,11 +40,23 @@ public final class ProjectJavSource implements SearchCore.Source {
     private volatile int exhaustedAfterPage = Integer.MAX_VALUE;
 
     public ProjectJavSource() {
-        this(SearchCore::get, url -> SearchCore.readerGet(url, READER_HEADERS));
+        this(SearchCore::get, ProjectJavSource::readerGetProduction);
     }
     /** Production wiring with a challenge fetcher and the public Reader HTML fallback. */
     static ProjectJavSource withReader(Fetcher fetcher) {
-        return new ProjectJavSource(fetcher, url -> SearchCore.readerGet(url, READER_HEADERS));
+        return new ProjectJavSource(fetcher, ProjectJavSource::readerGetProduction);
+    }
+    private static byte[] readerGetProduction(String url) throws IOException {
+        String target = url.startsWith(READER) ? url.substring(READER.length()) : url;
+        IOException last = null;
+        for (String endpoint : new String[] { READER, READER_LEGACY }) {
+            try { return SearchCore.readerGet(endpoint + target, READER_HEADERS); }
+            catch (IOException failure) {
+                if (SearchCore.isCancellation(failure)) throw new java.io.InterruptedIOException("已取消");
+                last = failure;
+            }
+        }
+        throw last != null ? last : new IOException("ProjectJav Reader 不可用");
     }
     ProjectJavSource(Fetcher fetcher) { this(fetcher, url -> { throw new IOException("no reader configured"); }); }
     ProjectJavSource(Fetcher fetcher, Fetcher reader) {

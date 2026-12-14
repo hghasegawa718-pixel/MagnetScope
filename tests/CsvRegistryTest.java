@@ -17,7 +17,7 @@ public final class CsvRegistryTest {
         String json = new String(Files.readAllBytes(Path.of(args[0], "csv-sites.json")), "UTF-8");
         JSONObject root = new JSONObject(json);
         JSONArray rows = root.getJSONArray("entries");
-        check(rows.length() == 453, "283 original, 164 confirmed and 5 follow-up CSV rows are embedded");
+        check(rows.length() == 452, "283 original, 164 confirmed and 5 follow-up CSV rows are embedded");
         Set<String> ids = new HashSet<>();
         int ready = 0;
         for (int i = 0; i < rows.length(); i++) {

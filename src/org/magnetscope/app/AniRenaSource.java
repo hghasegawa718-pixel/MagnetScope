@@ -22,6 +22,7 @@ public final class AniRenaSource implements SearchCore.Source {
     interface CompactBatch { List<CompactDetail> get(List<String> urls) throws IOException; }
     private static final String ORIGIN = "https://www.anirena.com";
     private static final String READER = "https://r.jinaai.cn/";
+    private static final String READER_LEGACY = "https://r.jina.ai/";
     private static final int DETAIL_LIMIT = 24;
     private static final Pattern MD_ROW = Pattern.compile(
         "(?m)^### \\[(.+)\\]\\((https://www\\.anirena\\.com/torrent/[0-9a-f-]{36})\\)");
@@ -67,13 +68,21 @@ public final class AniRenaSource implements SearchCore.Source {
                 directFailure = direct;
             }
         }
-        String text = new String(fetcher.get(READER + target), StandardCharsets.UTF_8);
-        String lower = text.toLowerCase(Locale.ROOT);
-        if (lower.contains("just a moment") || lower.contains("security verification")) {
-            if (directFailure != null) throw directFailure;
-            throw new IOException("AniRena Reader 返回挑战页");
+        IOException readerFailure = null;
+        for (String reader : new String[] { READER, READER_LEGACY }) {
+            try {
+                String text = new String(fetcher.get(reader + target), StandardCharsets.UTF_8);
+                String lower = text.toLowerCase(Locale.ROOT);
+                if (!text.trim().isEmpty() && !lower.contains("just a moment")
+                    && !lower.contains("security verification")) return text;
+                readerFailure = new IOException("AniRena Reader 返回挑战页");
+            } catch (IOException failure) {
+                if (Thread.currentThread().isInterrupted()) throw new InterruptedIOException("已取消");
+                readerFailure = failure;
+            }
         }
-        return text;
+        if (directFailure != null) throw directFailure;
+        throw readerFailure != null ? readerFailure : new IOException("AniRena Reader 不可用");
     }
 
     @Override public List<SearchCore.Result> search(String query, int page) throws IOException {
@@ -120,9 +129,9 @@ public final class AniRenaSource implements SearchCore.Source {
             for (Row row : rows) details.add(row.detail);
             try {
                 List<byte[]> bodies = new ArrayList<>();
-                for (int from = 0; from < details.size(); from += 2) {
+                for (int from = 0; from < details.size(); from += 8) {
                     if (Thread.currentThread().isInterrupted()) throw new InterruptedIOException("已取消");
-                    List<String> chunk = details.subList(from, Math.min(details.size(), from + 2));
+                    List<String> chunk = details.subList(from, Math.min(details.size(), from + 8));
                     IOException chunkFailure = null;
                     for (int attempt = 0; attempt < 2; attempt++) {
                         try { bodies.addAll(batch.get(chunk)); chunkFailure = null; break; }

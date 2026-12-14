@@ -80,6 +80,15 @@ public final class CililianjieSource implements SearchCore.Source {
         String searchUrl = ORIGIN + "/search?q=" + SearchCore.enc(query.trim());
         String html = new String(fetcher.get(searchUrl), StandardCharsets.UTF_8);
         List<String> links = parseLinks(html);
+        // 0.1.965: this source ended in 18 ms with zero rows and no error line, which means it
+        // took the early-return at L83. That requires html.contains("form-search") AND an empty
+        // link list, yet the live page carries 30 /magnet/ anchors. Log the two numbers so the
+        // real cause is visible instead of guessed. android.util.Log.d is a throwing stub under
+        // the plain-JVM test harness, so fall back to stderr there.
+        String diag = "cililianjie-debug html=" + html.length()
+            + " formSearch=" + html.contains("form-search") + " links=" + links.size();
+        try { android.util.Log.d("MagnetScopeTiming", diag); }
+        catch (Throwable noAndroidRuntime) { System.err.println(diag); }
         if (html.contains("form-search") && links.isEmpty()) return Collections.emptyList();
         if (links.isEmpty()) throw new IOException("磁力链接搜索 搜索页格式无法识别");
 
@@ -116,6 +125,13 @@ public final class CililianjieSource implements SearchCore.Source {
 
 
     static List<SearchCore.Result> parseCompact(String body) throws IOException {
+        // 0.1.968: this source returns in 15-17 ms with zero rows. It never reaches the HTML
+        // path because withBridge() installs a pageFetcher, so the only way to end that fast is
+        // for parseCompact to see an empty/absent "hits". Log the raw shape.
+        String diag = "cililianjie-compact body=" + (body == null ? "null" : String.valueOf(body.length()))
+            + " head=" + (body == null ? "" : body.substring(0, Math.min(160, body.length())).replace('\n', ' '));
+        try { android.util.Log.d("MagnetScopeTiming", diag); }
+        catch (Throwable noAndroidRuntime) { System.err.println(diag); }
         org.json.JSONObject root;
         try { root = new org.json.JSONObject(body); }
         catch (Exception bad) { throw new IOException("磁力链接搜索 桥结果无法识别", bad); }
@@ -151,9 +167,20 @@ public final class CililianjieSource implements SearchCore.Source {
     static List<String> parseLinks(String html) {
         Document doc = Jsoup.parse(html, ORIGIN);
         List<String> links = new ArrayList<>();
-        for (Element a : doc.select("a[href^=/magnet/]")) {
+        // 0.1.965: the selector used to be `a[href^=/magnet/]` — unquoted. The `/` characters
+        // make it ambiguous for the CSS parser, so it matched nothing and this source returned
+        // an empty list in 18 ms (start -> end -> settle took=18) while the page actually
+        // contains 30 such anchors. Quoting the value fixes it; the manual scan is a second
+        // net in case a future value trips the parser again.
+        for (Element a : doc.select("a[href^=\"/magnet/\"]")) {
             String href = a.attr("href");
             if (!links.contains(href)) links.add(href);
+        }
+        if (links.isEmpty()) {
+            for (Element a : doc.select("a[href]")) {
+                String href = a.attr("href");
+                if (href.startsWith("/magnet/") && !links.contains(href)) links.add(href);
+            }
         }
         return links;
     }

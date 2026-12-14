@@ -29,9 +29,34 @@ public final class BitcqSource implements SearchCore.Source {
         SearchCore.requirePage(page);
         if(query==null||query.trim().isEmpty())throw new IllegalArgumentException("搜索词不能为空");
         String url=searchUrl(query.trim(),page);
+        // 0.1.953: an empty parse used to end the whole source. Measured twice — page 20 took
+        // 18,167 ms and page 71 took 29,405 ms (every other page is 1-2 s), and both came back
+        // with zero rows, so the caller saw "no new keys" and stopped, costing 100+ pages of
+        // tail. Re-probing those exact pages right after the run returns 30 magnets in 1.1-1.3 s,
+        // i.e. that was a transient bad shell, not the real end of the index.
+        // 0.1.958: one retry is not enough. Direct measurement of this endpoint (5 calls to page 1,
+        // then pages 1-8) gave **2/5 and 4/8 healthy** — the rest returned 200 with a 0-byte body
+        // after ~5 s. That is a 50% per-request failure rate, so a single retry only lifts the
+        // page success rate to 75%. Three attempts lift it to ~88%, at a worst-case cost of two
+        // extra ~5 s waits on a page that is genuinely exhausted.
+        List<SearchCore.Result> rows=null;
+        for(int attempt=0;attempt<3;attempt++){
+            rows=fetchPage(query.trim(),page,url);
+            if(rows!=null&&!rows.isEmpty()) return rows;
+            if(attempt<2){
+                try{Thread.sleep(900L);}catch(InterruptedException ie){
+                    Thread.currentThread().interrupt();
+                    throw new java.io.InterruptedIOException("已取消");
+                }
+            }
+        }
+        return rows==null?new ArrayList<SearchCore.Result>():rows;
+    }
+
+    private List<SearchCore.Result> fetchPage(String query,int page,String url)throws IOException{
         byte[] raw=null;
         if(pageFetcher!=null){
-            try{raw=pageFetcher.get(query.trim(),page);}
+            try{raw=pageFetcher.get(query,page);}
             catch(IOException bridgeErr){
                 if(SearchCore.isCancellation(bridgeErr))throw new java.io.InterruptedIOException("已取消");
                 if(fetcher==null)throw bridgeErr;
@@ -46,6 +71,15 @@ public final class BitcqSource implements SearchCore.Source {
     }
     public static List<SearchCore.Result> parse(String body,String url)throws IOException {
         if (SolverBridge.isChallenge(body)) throw new IOException("BitCQ 返回访问验证页");
+        // 0.1.1017: a 502/503 shell is what the site actually served on 2026-12-18 (both bitcq.com and
+        // bitcq.xyz, through every bridge and directly), and the generic message below sent me chasing a
+        // "site redesign" that did not exist. Name the outage for what it is.
+        String trimmed = body == null ? "" : body.trim();
+        if (trimmed.isEmpty()) throw new IOException("BitCQ 返回空响应（站点 502/网关错误）");
+        if (trimmed.length() < 2000 && (trimmed.contains("502 Bad Gateway") || trimmed.contains("503 Service")
+                || trimmed.contains("504 Gateway"))) {
+            throw new IOException("BitCQ 站点当前 5xx：" + trimmed.substring(0, Math.min(60, trimmed.length())));
+        }
         Document doc=Jsoup.parse(body,url);
         Element table=doc.selectFirst("table.table.table-hover");
         String headers=table==null?"":table.select("thead th").text();
@@ -53,7 +87,7 @@ public final class BitcqSource implements SearchCore.Source {
             if (body.contains("BitCQ") && doc.selectFirst("form[action*=/search], input[name=q]") != null) {
                 return Collections.emptyList();
             }
-            throw new IOException("BitCQ 页面格式不可识别；可能是验证页或站点变更");
+            throw new IOException("BitCQ 页面既无结果表也无搜索框（" + body.length() + " B）；站点可能 5xx 或换版");
         }
         LinkedHashMap<String,SearchCore.Result> results=new LinkedHashMap<>();
         Elements rows=table.select("tbody > tr");

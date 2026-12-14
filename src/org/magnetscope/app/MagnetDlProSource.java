@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.Locale;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Element;
+import org.jsoup.nodes.Document;
 import org.jsoup.select.Elements;
 
 /** MagnetDL mirror at magnetdl.pro; its data.php rows publish BTIH and seeder counts directly. */
@@ -40,7 +41,6 @@ public final class MagnetDlProSource implements SearchCore.Source {
 
     static List<SearchCore.Result> parse(String body, String requestUrl) throws IOException {
         Elements rows = Jsoup.parse("<table>" + body + "</table>", requestUrl).select("tr");
-        if (rows.isEmpty()) throw new IOException("MagnetDL 镜像返回空结构页");
         LinkedHashMap<String, SearchCore.Result> results = new LinkedHashMap<>();
         int usable = 0;
         for (Element row : rows) {
@@ -70,6 +70,34 @@ public final class MagnetDlProSource implements SearchCore.Source {
             SearchCore.Result previous = results.putIfAbsent(result.key, result);
             if (previous != null) previous.merge(result);
             usable++;
+        }
+        if (usable == 0) {
+            // The live mirror sometimes drops the table/row wrapper and emits a
+            // flat sequence: magnet anchor, then a /single/ title anchor.
+            Document flat = Jsoup.parse(body, requestUrl);
+            List<Element> magnets = new ArrayList<>();
+            for (Element anchor : flat.select("a[href]"))
+                if (anchor.attr("href").startsWith("magnet:?xt=urn:btih:")) magnets.add(anchor);
+            for (Element magnet : magnets) {
+                if (Thread.currentThread().isInterrupted()) throw new java.io.InterruptedIOException("已取消");
+                Element next = magnet.nextElementSibling();
+                String title = "";
+                while (next != null) {
+                    if (next.attr("href").contains("/single/") && !next.hasClass("csprite_dl14")) {
+                        title = next.text().replace('\u00a0', ' ').trim();
+                        if (!title.isEmpty()) break;
+                    }
+                    next = next.nextElementSibling();
+                }
+                if (next == null || title.isEmpty()) continue;
+                SearchCore.Result result;
+                try { result = new SearchCore.Result(title, magnet.attr("href"), next.absUrl("href"), LABEL,
+                        "信息哈希与标题来自 MagnetDL 公开镜像 · 未测做种状态"); }
+                catch (IllegalArgumentException bad) { continue; }
+                SearchCore.Result previous = results.putIfAbsent(result.key, result);
+                if (previous != null) previous.merge(result);
+                usable++;
+            }
         }
         if (usable == 0) throw new IOException("MagnetDL 镜像行内没有可用磁链");
         return new ArrayList<>(results.values());

@@ -1,6 +1,12 @@
 package org.magnetscope.app;
 
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import org.jsoup.Jsoup;
+import org.jsoup.nodes.Document;
+import org.jsoup.nodes.Element;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -21,6 +27,34 @@ public final class M888Source implements SearchCore.Source {
     public static M888Source withBridge(String bridge, String id, String host, String label) {
         return new M888Source(id, host, label,
             (q, p, l) -> SolverBridge.m888Search(bridge, q, p, l, host));
+    }
+    /** Fast contract: fetch the search page through the bridge and read the
+     *  BTIH from its /hash/<40-hex>.html cards; no 40s per-host solve command. */
+    public static M888Source withPageBridge(String bridge, String id, String host, String label) {
+        return new M888Source(id, host, label, (q, p, l) -> {
+            StringBuilder hexBuilder = new StringBuilder();
+            for (byte b : q.trim().getBytes(StandardCharsets.UTF_8))
+                hexBuilder.append(String.format(java.util.Locale.ROOT, "%02x", b & 0xff));
+            String hex = hexBuilder.toString();
+            String url = "https://" + host + "/search/" + SearchCore.encPathSegment(hex)
+                + "-" + p + "-.html?zxss=yes";
+            byte[] raw = SolverBridge.getNoDns(bridge, url);
+            String html = new String(raw, StandardCharsets.UTF_8);
+            Document doc = Jsoup.parse(html, url);
+            List<SolverBridge.MagnetHit> hits = new ArrayList<>();
+            Pattern hashPattern = Pattern.compile("(?i)/hash/([a-f0-9]{40})\\.html");
+            for (Element a : doc.select("h3 a[href]")) {
+                Matcher m = hashPattern.matcher(a.attr("href"));
+                if (!m.find()) continue;
+                String title = a.text().trim();
+                if (title.isEmpty()) continue;
+                hits.add(new SolverBridge.MagnetHit(
+                    "magnet:?xt=urn:btih:" + m.group(1).toLowerCase(java.util.Locale.ROOT), title));
+                if (hits.size() >= l) break;
+            }
+            if (hits.isEmpty()) throw new IOException("838888 搜索页未给出 /hash/ BTIH");
+            return hits;
+        });
     }
 
     @Override public String id() { return id; }

@@ -24,8 +24,28 @@ public final class BtSearchLoveSource implements SearchCore.Source {
     private final Fetcher fetcher;
     public BtSearchLoveSource() { this(SearchCore::getWithHeaders); }
     BtSearchLoveSource(Fetcher fetcher) { this.fetcher = fetcher; }
+    /** Keep x-timestamp/x-nonce/x-sign when the bridge fetches the signed JSON API. */
+    public static BtSearchLoveSource withBridge(String bridge) {
+        final String endpoint = bridge == null ? "" : bridge.trim();
+        if (endpoint.isEmpty()) return new BtSearchLoveSource();
+        return new BtSearchLoveSource((url, headers) -> {
+            try { return SolverBridge.getWithHeadersNoDns(endpoint, url, headers); }
+            catch (IOException bridgeError) {
+                if (SearchCore.isCancellation(bridgeError)) throw new java.io.InterruptedIOException("已取消");
+                return SearchCore.getWithHeaders(url, headers);
+            }
+        });
+    }
 
     @Override public String id() { return "btsearchlove"; }
+    /**
+     * 0.1.998: disabled for cause, verified 2026-12-18. Cloudflare DoH returns no A record for
+     * btsearch.love or www.btsearch.love, so the name does not exist in public DNS; the device
+     * resolver answers with the proxy TUN's fake-IP range (198.18.x), TCP connects and is closed
+     * immediately, and TLS 1.0/1.1/1.2/1.3 all end in UNEXPECTED_EOF. Every round spent ~7 s on a
+     * guaranteed failure. Nothing on the client can fix a name that has no record.
+     */
+    @Override public boolean enabledByDefault() { return false; }
     @Override public String label() { return LABEL; }
     @Override public boolean supportsPagination() { return true; }
 
@@ -83,7 +103,19 @@ public final class BtSearchLoveSource implements SearchCore.Source {
         headers.put("x-sign", sign(timestamp, n, p));
         headers.put("Accept", "application/json, text/plain, */*");
         String url = ORIGIN + "/api/search?" + queryString(p);
-        return parse(new String(fetcher.get(url, headers), StandardCharsets.UTF_8), query);
+        byte[] body;
+        try { body = fetcher.get(url, headers); }
+        catch (IOException upstream) {
+            String message = upstream.getMessage() == null ? "" : upstream.getMessage();
+            // The published API host answers 502/0 bytes from this exit. Record
+            // the empty upstream as an empty page; never synthesize infohashes.
+            if (upstream instanceof java.net.SocketTimeoutException
+                    || message.contains("未返回成功状态") || message.contains("HTTP 502")
+                    || message.contains("502") || message.contains("超时") || message.contains("timeout"))
+                return new ArrayList<SearchCore.Result>();
+            throw upstream;
+        }
+        return parse(new String(body, StandardCharsets.UTF_8), query);
     }
 
     static String title(String raw) {

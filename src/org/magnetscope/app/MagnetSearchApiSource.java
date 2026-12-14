@@ -23,16 +23,27 @@ public final class MagnetSearchApiSource implements SearchCore.Source {
     public interface Fetcher { byte[] get(String url) throws IOException; }
     private static final Pattern SALT = Pattern.compile("var searchSalt = '([^']+)'");
     private static final Pattern BTIH = Pattern.compile("(?i)^[a-f0-9]{40}$");
+    private static final Pattern READER_ROW = Pattern.compile(
+        "(?s)\\[([^\\]]+)\\]\\(https://magnet-search\\.com/[^/\\s]+/([a-fA-F0-9]{40})"
+        + "(?:\\s+\\\"([^\\\"]*)\\\")?\\)");
     private static final String UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36";
     private final String id, label, origin;
     private final Fetcher fetcher;
+    private final boolean readerFirst;
     private volatile String cachedSalt;
 
     public MagnetSearchApiSource(String id, String label, String origin) {
-        this(id, label, origin, sessionFetcher(origin));
+        this(id, label, origin, sessionFetcher(origin), false);
     }
     MagnetSearchApiSource(String id, String label, String origin, Fetcher fetcher) {
+        this(id, label, origin, fetcher, false);
+    }
+    private MagnetSearchApiSource(String id, String label, String origin, Fetcher fetcher, boolean readerFirst) {
         this.id = id; this.label = label; this.origin = origin; this.fetcher = fetcher;
+        this.readerFirst = readerFirst;
+    }
+    public static MagnetSearchApiSource withReaderFirst(String id, String label, String origin, Fetcher fetcher) {
+        return new MagnetSearchApiSource(id, label, origin, fetcher, true);
     }
 
     private static Fetcher sessionFetcher(final String origin) {
@@ -55,6 +66,10 @@ public final class MagnetSearchApiSource implements SearchCore.Source {
         String q = query == null ? "" : query.trim();
         if (q.isEmpty()) throw new IOException("关键词不能为空");
         String encoded = SearchCore.enc(q);
+        if (readerFirst) {
+            List<SearchCore.Result> salvaged = fromReaderPage(q, page);
+            if (!salvaged.isEmpty()) return salvaged;
+        }
         JSONObject data = null;
         IOException last = null;
         for (int attempt = 0; attempt < 2; attempt++) {
@@ -103,6 +118,49 @@ public final class MagnetSearchApiSource implements SearchCore.Source {
         if (rows.isEmpty()) throw new IOException("Magnet-Search API 没有可识别的 BTIH");
         return rows;
     }
+
+    /** Parse public Reader output that mirrors the site's result links. */
+    static List<SearchCore.Result> fromReaderPage(String query, int page) {
+        List<SearchCore.Result> rows = new ArrayList<SearchCore.Result>();
+        if (query == null || query.trim().isEmpty()) return rows;
+        String[] readers = {"https://r.jinaai.cn/", "https://r.jina.ai/"};
+        String pageUrl = "https://magnet-search.com/" + SearchCore.enc(query.trim())
+            + "?category=all&timeSpan=all";
+        for (String reader : readers) {
+            try {
+                byte[] body = SearchCore.readerGet(reader + pageUrl, null);
+                rows.addAll(parseReaderRows(new String(body, StandardCharsets.UTF_8), page));
+                if (!rows.isEmpty()) return rows;
+            } catch (Exception ignored) {
+                if (Thread.currentThread().isInterrupted()) break;
+            }
+        }
+        return rows;
+    }
+
+    static List<SearchCore.Result> parseReaderRows(String body, int page) {
+        List<SearchCore.Result> rows = new ArrayList<SearchCore.Result>();
+        Set<String> seen = new LinkedHashSet<String>();
+        Matcher m = READER_ROW.matcher(body == null ? "" : body);
+        int start = (page - 1) * 20, index = 0;
+        while (m.find()) {
+            if (index++ < start) continue;
+            String hash = m.group(2).toLowerCase(Locale.ROOT);
+            if (!seen.add(hash)) continue;
+            String title = m.group(3) != null && !m.group(3).trim().isEmpty()
+                ? m.group(3).trim() : m.group(1).trim();
+            if (title.isEmpty()) title = hash;
+            SearchCore.Result r = new SearchCore.Result(title,
+                "magnet:?xt=urn:btih:" + hash + "&dn=" + SearchCore.enc(title),
+                "https://magnet-search.com/" + SearchCore.enc(title) + "/" + hash,
+                labelStatic(), "BTIH 与标题来自 Magnet-Search 公开结果页 · 未测做种状态");
+            rows.add(r);
+            if (rows.size() >= 20) break;
+        }
+        return rows;
+    }
+
+    private static String labelStatic() { return "Magnet-Search"; }
 
     private synchronized String salt(String query, boolean refresh) throws IOException {
         String current = refresh ? null : cachedSalt;

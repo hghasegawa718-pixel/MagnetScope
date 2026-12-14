@@ -43,7 +43,7 @@ public final class WebFetcher {
     private volatile String pendingNonce = "";
     private volatile boolean ready;
     private volatile String loadedOrigin = "";
-    private final java.util.concurrent.locks.ReentrantLock browserLock = new java.util.concurrent.locks.ReentrantLock();
+    private final java.util.concurrent.locks.ReentrantLock browserLock = new java.util.concurrent.locks.ReentrantLock(true);
 
     @SuppressWarnings("deprecation")
     private static void disableLegacyFileUrlAccess(WebSettings settings) {
@@ -70,7 +70,7 @@ public final class WebFetcher {
     /** Known WAF/SNI-rst hosts: skip doomed direct probe ONLY when an online local solver bridge is active. */
     private static final java.util.Set<String> ALWAYS_BRIDGE_HOSTS = new java.util.HashSet<>(java.util.Arrays.asList(
         "1337x.st", "extratorrent.st", "rarbggo.to", "torrentquest.com", "langzhu.sbs", "www.iyuhuage.site",
-        "xn--7ovz63g.com", "projectjav.com", "www.sexy-pics.us", "m.fanhaolou.com", "www.anirena.com",
+        "xn--7ovz63g.com", "projectjav.com", "www.sexy-pics.us", "www.anirena.com",
         "kickass.torrentbay.st", "kickasstorrents.to", "kickass.sx", "www.limetorrents.fun", "limetorrents.info",
         "limetorrents.cc", "www.torrentdownloads.pro", "vstorrent.org", "cilipa.com", "cilisousuo.cc",
         "www.cilisousuo.com", "voicing1.sbs", "search.exfreedomist.com", "uindex.org", "audiobookbay.lu",
@@ -239,7 +239,17 @@ public final class WebFetcher {
     private byte[] browser(String url, String method, String body) throws IOException {
         boolean locked;
         try {
-            locked = browserLock.tryLock(2500L, TimeUnit.MILLISECONDS);
+            // 0.1.1012: this used to be tryLock(2500 ms) on an unfair lock. BitlordTurnstile holds the
+            // browser for ~12 s per page while it solves Turnstile, so every other caller gave up after
+            // 2.5 s and reported "内置浏览器验证通道繁忙，跳过并发排队" — 1337x and bitcq did exactly
+            // that in R264/R265. Wait for a real slot instead (a round has ~190 sources; 15 s of waiting
+            // is far cheaper than a lost source), and keep the lock fair so late arrivals queue FIFO
+            // instead of the oldest waiter being starved.
+            // 0.1.1016: 15 s was still not enough — 1337x and bitcq kept hitting BusyException in R1015
+            // because Bitlord can have two or three Turnstile pages queued ahead (12 s each) and the lock
+            // is fair, so a newcomer legitimately waits behind all of them. These sources already spend
+            // 30-45 s each; letting them wait up to 45 s costs nothing and stops losing them.
+            locked = browserLock.tryLock(45000L, TimeUnit.MILLISECONDS);
         } catch (InterruptedException ie) {
             Thread.currentThread().interrupt();
             throw new InterruptedIOException("已取消");
@@ -540,6 +550,16 @@ public final class WebFetcher {
         if (html == null) return true;
         String lower = html.toLowerCase(Locale.ROOT);
         if (lower.contains("cf-chl-widget") || lower.contains("challenge-platform") || lower.contains("正在进行安全验证")) {
+            return true;
+        }
+        // A real result page can legitimately contain "Just a Moment" in a
+        // torrent title. Strong BTIH markers win before the title heuristic.
+        if (lower.contains("magnet:?xt=urn:btih:") || lower.contains("magnet:?xt=urn:btmh:")) return false;
+        // Cloudflare WAF rejects the request before any JS challenge is issued.
+        // The title is the only reliable marker; route it through the solved
+        // browser instead of handing the 403 body to HTML parsers.
+        String title = lower.contains("</title>") ? lower.substring(0, lower.indexOf("</title>")) : lower;
+        if (title.contains("attention required") || title.contains("just a moment")) {
             return true;
         }
         if (lower.contains("magnet:?xt=") || lower.length() > 24000) return false;

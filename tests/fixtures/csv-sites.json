@@ -8870,7 +8870,7 @@
       ],
       "status_category": "已接入（详情页配置）",
       "evidence": "",
-      "detail_limit": 8
+      "detail_limit": 3
     },
     {
       "id": "C0044",
@@ -11181,35 +11181,6 @@
       "status_category": "已接入（配置化）",
       "evidence": "",
       "parser": "zsky"
-    },
-    {
-      "id": "C0135",
-      "name": "www.iyuhuage.site",
-      "brand": "www.iyuhuage.site",
-      "domain": "www.iyuhuage.site",
-      "category": "搜索页公开磁链",
-      "round": "新确认 CSV 2026-11-26",
-      "availability": "直连与代理",
-      "note": "新确认站点；未取得本 App 可复现关键词合同前不参与搜索",
-      "directories": "",
-      "recheck": "",
-      "site_type": "磁力搜索",
-      "basis": "2026-11-26 新确认 CSV",
-      "title": "www.iyuhuage.site",
-      "summary": [
-        "https://www.iyuhuage.site/search/ubuntu-1.html",
-        "https://www.iyuhuage.site/search/linux-1.html"
-      ],
-      "adapter": "zsky",
-      "status": "2026-11-27 批量复核：搜索页公开 BTIH；ubuntu/debian 换词散列不同；待设备单源验收",
-      "default_on": false,
-      "template": "https://www.iyuhuage.site/search/{q}-1.html",
-      "url": "https://www.iyuhuage.site/",
-      "evidence_files": [
-        "work/navigation-research/deep-research-round-20261124-magnet-csv/full-sweep-20261125/confirmed-csv-queue-20261126.json"
-      ],
-      "status_category": "已接入（待设备验收）",
-      "evidence": "work/android-tests/pending-52-probe-20261127.json"
     },
     {
       "id": "C0137",

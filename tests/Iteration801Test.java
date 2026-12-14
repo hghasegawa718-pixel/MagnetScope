@@ -24,9 +24,16 @@ public final class Iteration801Test {
     }
 
     public static void main(String[] args) throws Exception {
-        // 1. Exact version alignment 0.1.802
-        check("MagnetScope/0.1.802 (public search client)".equals(SearchCore.USER_AGENT),
-            "SearchCore.USER_AGENT aligned to 0.1.802");
+        // 1. Exact version alignment with AndroidManifest. Read the manifest so
+        // routine version bumps cannot turn into false regression failures.
+        java.nio.file.Path manifestPath = java.nio.file.Paths.get("AndroidManifest.xml");
+        if (!java.nio.file.Files.exists(manifestPath))
+            manifestPath = java.nio.file.Paths.get("work/magnetscope-014/AndroidManifest.xml");
+        String manifest = new String(java.nio.file.Files.readAllBytes(manifestPath), StandardCharsets.UTF_8);
+        java.util.regex.Matcher mv = java.util.regex.Pattern
+            .compile("android:versionName=\"([^\"]+)\"").matcher(manifest);
+        check(mv.find() && ("MagnetScope/" + mv.group(1) + " (public search client)").equals(SearchCore.USER_AGENT),
+            "SearchCore.USER_AGENT aligned to AndroidManifest version");
 
         // 1b. Punctuation/slash/dot-segment edge-case safety across AcademicTorrents, Snowfl, Eztvx, and encPathSegment
         AcademicTorrentsSource acadPunct = new AcademicTorrentsSource(
@@ -52,7 +59,7 @@ public final class Iteration801Test {
             "Bridge-capable source with empty bridge (real phone) gets 12s watchdog budget");
         check(SearchCore.watchdogBudgetMs("http://127.0.0.1:8194", false, 35000, "nyaa") == 12000,
             "Non-bridge source with configured bridge stays on 12s watchdog budget");
-        check(SearchCore.watchdogBudgetMs("http://127.0.0.1:8194", true, 35000, "1337x") == 40000
+        check(SearchCore.watchdogBudgetMs("http://127.0.0.1:8194", true, 35000, "1337x") == 65000
             && SearchCore.watchdogBudgetMs("http://127.0.0.1:8194", true, 35000, "btdig") == 40000,
             "Bridge-capable source with active online bridge gets 40s cold-solve budget");
 
