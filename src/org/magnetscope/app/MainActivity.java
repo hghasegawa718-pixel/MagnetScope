@@ -2957,7 +2957,7 @@ public final class MainActivity extends Activity {
             if (r == null) continue;
             if (hasBlock && MagnetToolkit.matchesBlocklist(r, blockTerms)) { blocked++; continue; }
             if (filterType && !r.fileTypes.contains(fFilter)) continue;
-            if (!isSavedView && !rf.relaxedKeywordMatch && !SearchCore.matchesKeywordScope(r, query, kwScope)) continue;
+            if (!isSavedView && !SearchCore.matchesKeywordScope(r, query, kwScope)) continue;
             if (hasAdv && !rf.matches(r)) continue;
             if (isSavedView && !sTagFilter.isEmpty()) {
                 String tag = r.favTag == null ? "" : r.favTag.trim();
@@ -3201,13 +3201,6 @@ public final class MainActivity extends Activity {
                 resultFilter.textQuery = "";
                 resultFilter.inlineExcludes.clear();
                 resultFilter.inlinePhrases.clear();
-                highlightFilterBtn();
-                render();
-            });
-        }
-        if (resultFilter.relaxedKeywordMatch) {
-            addDismissFilterChip("宽松匹配", () -> {
-                resultFilter.relaxedKeywordMatch = false;
                 highlightFilterBtn();
                 render();
             });
@@ -3894,11 +3887,6 @@ public final class MainActivity extends Activity {
         cbSpam.setChecked(resultFilter.hideSpam);
         box.addView(cbSpam);
 
-        final CheckBox cbRelaxed = new CheckBox(this);
-        cbRelaxed.setText("宽松匹配（显示跨语种 / 站点别名结果）");
-        cbRelaxed.setChecked(resultFilter.relaxedKeywordMatch);
-        box.addView(cbRelaxed);
-
         final CheckBox cbGroupEp = new CheckBox(this);
         cbGroupEp.setText("按剧集折叠同集多版本（如 S01E01 / 第01集）");
         cbGroupEp.setChecked(groupEpisodes);
@@ -3970,7 +3958,6 @@ public final class MainActivity extends Activity {
                 resultFilter.seedersOnly = cbSeeds.isChecked();
                 resultFilter.hasFilesOnly = cbFiles.isChecked();
                 resultFilter.hideSpam = cbSpam.isChecked();
-                resultFilter.relaxedKeywordMatch = cbRelaxed.isChecked();
                 resultFilter.sourceFilter = chosenSrc[0];
                 groupEpisodes = cbGroupEp.isChecked();
                 archiveSameTitle = cbSameTitle.isChecked();

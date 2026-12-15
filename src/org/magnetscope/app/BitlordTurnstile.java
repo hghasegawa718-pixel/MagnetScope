@@ -84,6 +84,20 @@ public final class BitlordTurnstile {
                     android.view.WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE
                     | android.view.WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE
                     | android.view.WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL);
+                // 0.1.1022: the flags above stop the dialog stealing focus/touches, but it still
+                // rendered in the foreground and covered the app. Move the whole window off-screen
+                // so the Turnstile WebView keeps executing its JavaScript while the user never sees it.
+                android.view.Window w = dialog.getWindow();
+                if (w != null) {
+                    w.setDimAmount(0f);
+                    android.view.WindowManager.LayoutParams lp = w.getAttributes();
+                    lp.gravity = android.view.Gravity.TOP | android.view.Gravity.START;
+                    lp.x = -10000;
+                    lp.y = -10000;
+                    lp.width = android.view.ViewGroup.LayoutParams.MATCH_PARENT;
+                    lp.height = android.view.ViewGroup.LayoutParams.MATCH_PARENT;
+                    w.setAttributes(lp);
+                }
                 dialog.show();
                 holder = dialog;
                 active = web;
