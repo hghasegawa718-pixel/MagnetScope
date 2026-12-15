@@ -29,7 +29,7 @@ public final class SearchCore {
      * network-security config carries the matching per-host cleartext exception; this set keeps
      * the same boundary in the Java client, so no other host can silently downgrade.
      */
-    static final String USER_AGENT = "MagnetScope/0.1.1023 (public search client)";
+    static final String USER_AGENT = "MagnetScope/0.1.1024 (public search client)";
     private static final Set<String> CLEARTEXT_HOSTS = new java.util.HashSet<String>(java.util.Arrays.asList(
         "eclso.fun", "ebb.la", "new-rutor.org", "www.dhtshare9.xyz", "dhtshare9.xyz", "m0m0m0m.mnmnmnmnmn.com", "m0m0m1m.mnmnmnmnmn.com"));
     static boolean cleartextAllowed(String host) {
@@ -1029,46 +1029,6 @@ public final class SearchCore {
             || (cp >= 0xF900 && cp <= 0xFAFF)
             || (cp >= 0x20000 && cp <= 0x323AF);
     }
-    private static void appendSplitToken(List<String> out, String token) {
-        if (token.isEmpty()) return;
-        int start = 0;
-        int firstCp = token.codePointAt(0);
-        boolean prevCjk = isCjkCodePoint(firstCp);
-        for (int i = Character.charCount(firstCp), n = token.length(); i < n; ) {
-            int cp = token.codePointAt(i);
-            boolean curCjk = isCjkCodePoint(cp);
-            if (curCjk != prevCjk) {
-                appendLatinDigitSplit(out, token.substring(start, i), prevCjk);
-                start = i;
-                prevCjk = curCjk;
-            }
-            i += Character.charCount(cp);
-        }
-        appendLatinDigitSplit(out, token.substring(start), prevCjk);
-    }
-    /** Split glued ASCII word+number queries (e.g. gta5 -> gta + 5, cs2 -> cs + 2) without breaking x264/4k/1080p/mp4/s01e02. */
-    private static void appendLatinDigitSplit(List<String> out, String seg, boolean cjk) {
-        if (seg.isEmpty()) return;
-        if (!cjk && seg.length() >= 3 && !NON_SPLIT_CODEC_2.contains(seg)) {
-            int split = 0;
-            int len = seg.length();
-            while (split < len && seg.charAt(split) >= 'a' && seg.charAt(split) <= 'z') split++;
-            if ((split >= 3 || (split == 2 && len - split <= 2)) && split < len) {
-                boolean tailDigits = true;
-                for (int i = split; i < len; i++) {
-                    char d = seg.charAt(i);
-                    if (d < '0' || d > '9') { tailDigits = false; break; }
-                }
-                if (tailDigits) {
-                    out.add(seg.substring(0, split));
-                    out.add(seg.substring(split));
-                    return;
-                }
-            }
-        }
-        out.add(seg);
-    }
-
     private static final Map<String, List<String>> KEYWORD_LRU = Collections.synchronizedMap(
         new LinkedHashMap<String, List<String>>(24, 0.75f, true) {
             @Override protected boolean removeEldestEntry(Map.Entry<String, List<String>> eldest) {
@@ -1082,8 +1042,13 @@ public final class SearchCore {
         if (cached != null) return cached;
         List<String> tokens = new ArrayList<>();
         String folded = foldedText(query);
+        // 0.1.1024: each whitespace/punctuation-separated unit is one token, kept intact.
+        // "22岁" must appear contiguously; "ubuntu 22" yields two independent units ubuntu + 22.
+        // The old code additionally split CJK<->digit ("22岁" -> 22 + 岁) and Latin+digit
+        // ("gta5" -> gta + 5) boundaries, which is what let 22岁 match "22周年…岁月" and
+        // 2022年 岁月. Do not split inside a unit any more.
         for (String token : NON_ALNUM.split(folded)) {
-            if (!token.isEmpty()) appendSplitToken(tokens, token);
+            if (!token.isEmpty()) tokens.add(token);
         }
         List<String> immutable = Collections.unmodifiableList(tokens);
         KEYWORD_LRU.put(query, immutable);

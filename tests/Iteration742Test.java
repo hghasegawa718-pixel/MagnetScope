@@ -46,20 +46,30 @@ public final class Iteration742Test {
         }
         check(noChain, "TRAD_SIMP_PAIRS has zero chained/corrupting simp->other mappings");
 
-        // 3. CJK/Latin-digit boundary splitting & Traditional<->Simplified matching in matchesKeywordScope
+        // 3. 0.1.1024 strict rule: a query unit must appear CONTIGUOUSLY (no CJK<->digit split,
+        //    no Latin+digit split). "22岁" is one unit; "ubuntu 22" is two units ubuntu + 22.
         SearchCore.Result wandering2 = result("流浪地球.2.2023.2160p.WEB-DL.H265", "1");
-        check(SearchCore.matchesKeywordScope(wandering2, "流浪地球2", SearchCore.KEYWORD_SCOPE_TITLE),
-            "CJK+digit query '流浪地球2' matches dotted '流浪地球.2.2023'");
+        check(!SearchCore.matchesKeywordScope(wandering2, "流浪地球2", SearchCore.KEYWORD_SCOPE_TITLE),
+            "Strict: '流浪地球2' does not match dotted '流浪地球.2.2023' (not contiguous)");
+        SearchCore.Result wandering2Concat = result("流浪地球2 2023 2160p WEB-DL", "1b");
+        check(SearchCore.matchesKeywordScope(wandering2Concat, "流浪地球2", SearchCore.KEYWORD_SCOPE_TITLE),
+            "Strict: '流浪地球2' matches contiguous '流浪地球2'");
         SearchCore.Result qingYun2 = result("庆余年 第二季 2 4K 国语中字", "2");
-        check(SearchCore.matchesKeywordScope(qingYun2, "庆余年2", SearchCore.KEYWORD_SCOPE_TITLE),
-            "CJK+digit query '庆余年2' matches spaced '庆余年 第二季 2'");
+        check(!SearchCore.matchesKeywordScope(qingYun2, "庆余年2", SearchCore.KEYWORD_SCOPE_TITLE),
+            "Strict: '庆余年2' does not match spaced '庆余年 第二季 2'");
         SearchCore.Result gta5 = result("Grand Theft Auto V / GTA 5 Complete Edition", "3");
-        check(SearchCore.matchesKeywordScope(gta5, "GTA5", SearchCore.KEYWORD_SCOPE_TITLE),
-            "Latin+digit query 'GTA5' matches 'GTA 5'");
+        check(!SearchCore.matchesKeywordScope(gta5, "GTA5", SearchCore.KEYWORD_SCOPE_TITLE),
+            "Strict: 'GTA5' does not match spaced 'GTA 5'");
+        SearchCore.Result gta5Concat = result("GTA5 Complete Edition", "3b");
+        check(SearchCore.matchesKeywordScope(gta5Concat, "GTA5", SearchCore.KEYWORD_SCOPE_TITLE),
+            "Strict: 'GTA5' matches contiguous 'GTA5'");
         SearchCore.Result win11 = result("Windows Win 11 24H2 Pro ISO", "4");
-        check(SearchCore.matchesKeywordScope(win11, "Win11", SearchCore.KEYWORD_SCOPE_TITLE),
-            "Latin+digit query 'Win11' matches 'Win 11'");
-        // Ensure codec/resolution/episode tokens are NOT over-split
+        check(!SearchCore.matchesKeywordScope(win11, "Win11", SearchCore.KEYWORD_SCOPE_TITLE),
+            "Strict: 'Win11' does not match spaced 'Win 11'");
+        SearchCore.Result win11Concat = result("Windows Win11 24H2 Pro ISO", "4b");
+        check(SearchCore.matchesKeywordScope(win11Concat, "Win11", SearchCore.KEYWORD_SCOPE_TITLE),
+            "Strict: 'Win11' matches contiguous 'Win11'");
+        // Ensure codec/resolution/episode tokens are kept intact (whitespace split only)
         check(SearchCore.keywordTokens("x264 1080p 4K S01E02").equals(Arrays.asList("x264", "1080p", "4k", "s01e02")),
             "Codec/resolution/episode tokens stay intact without false splits");
         // Traditional <-> Simplified matching across DMHY/Nyaa/Mikan titles
@@ -75,9 +85,9 @@ public final class Iteration742Test {
         SearchCore.Result avengersTrad = result("復仇者聯盟4：終局之戰 藍光原盤", "8");
         check(SearchCore.matchesKeywordScope(avengersTrad, "复仇者联盟4", SearchCore.KEYWORD_SCOPE_TITLE),
             "Simplified CJK+digit '复仇者联盟4' matches Traditional '復仇者聯盟4：終局之戰'");
-        SearchCore.Result simpTitle = result("流浪地球 2 4K 蓝光", "9");
+        SearchCore.Result simpTitle = result("流浪地球2 4K 蓝光", "9");
         check(SearchCore.matchesKeywordScope(simpTitle, "流浪地球2 藍光", SearchCore.KEYWORD_SCOPE_TITLE),
-            "Traditional query '藍光' also matches Simplified title '蓝光'");
+            "Traditional query '藍光' also matches Simplified title '蓝光' (two units both present)");
 
         // 4. Thousands-comma handling in SearchCore.parseInt and SearchCore.parseSize
         check(SearchCore.parseInt("1,234") == 1234, "parseInt parses '1,234' -> 1234");
