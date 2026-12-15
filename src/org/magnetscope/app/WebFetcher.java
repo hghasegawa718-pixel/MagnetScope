@@ -430,6 +430,10 @@ public final class WebFetcher {
             dialog = new Dialog(activity);
             dialog.setTitle("站点浏览器验证");
             dialog.setContentView(box);
+            // 0.1.1021: without this, the only way out of the dialog is the button or the back key,
+            // so it looked like it "blocked every operation". Tapping outside now cancels the solve
+            // and hands the source back to the quiet path.
+            dialog.setCanceledOnTouchOutside(true);
             dialog.setOnCancelListener(d -> {
                 solveCancelled = true;
                 userDone.countDown();
@@ -454,11 +458,47 @@ public final class WebFetcher {
         runUi(() -> {
             if (dialog == null || web == null) { doneLatch.countDown(); return; }
             if (!isAllowedWebUrl(url)) { doneLatch.countDown(); return; }
+            // 0.1.1021: the solver WebView must stay attached to a window for its JavaScript to run,
+            // but it must never block the app. Show the dialog as a non-focusable, non-touchable,
+            // dim-less, off-screen window: Cloudflare's "Just a moment…" auto-solves on its own and
+            // the page body is captured via evaluateJavascript, so the user never needs to see it.
             dialog.show();
+            android.view.Window w = dialog.getWindow();
+            if (w != null) {
+                w.addFlags(android.view.WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE
+                         | android.view.WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE
+                         | android.view.WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL);
+                w.setDimAmount(0f);
+                android.view.WindowManager.LayoutParams lp = w.getAttributes();
+                lp.gravity = android.view.Gravity.TOP | android.view.Gravity.START;
+                lp.x = -10000;
+                lp.y = -10000;
+                lp.width = android.view.ViewGroup.LayoutParams.MATCH_PARENT;
+                lp.height = android.view.ViewGroup.LayoutParams.MATCH_PARENT;
+                w.setAttributes(lp);
+            }
             web.loadUrl(url);
         });
         try {
-            await(doneLatch, 180);
+            // 0.1.1021: Cloudflare's "Just a moment…" auto-solves in a few seconds with no human
+            // interaction. The old code did a single `await(doneLatch, 180)` and kept the dialog on
+            // top of the app for the whole timeout (or until the user pressed the button), which is
+            // the "blocking every operation" bug. Poll the rendered DOM and dismiss the instant the
+            // challenge is gone; keep waiting only while the page still looks like a challenge.
+            long deadline = System.currentTimeMillis() + 180_000L;
+            while (System.currentTimeMillis() < deadline) {
+                if (doneLatch.getCount() == 0 || solveCancelled || sslFailed) break;
+                final CountDownLatch capLatch = reset();
+                runUi(() -> capture(capLatch));
+                boolean captured;
+                try {
+                    captured = capLatch.await(3, TimeUnit.SECONDS);
+                } catch (InterruptedException ie) {
+                    Thread.currentThread().interrupt();
+                    throw new InterruptedIOException("已取消");
+                }
+                if (captured && !isChallenge(resultText)) break; // auto-solved, no human needed
+            }
             if (solveCancelled) throw new IOException("已取消浏览器验证");
             if (sslFailed) throw new IOException("站点 TLS 证书校验失败");
             final CountDownLatch capLatch = reset();
