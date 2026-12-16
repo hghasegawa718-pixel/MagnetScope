@@ -471,6 +471,9 @@ public final class WebFetcher {
         // window truly invisible while the WebView keeps executing JavaScript for the challenge.
         lp.alpha = 0f;
         w.setAttributes(lp);
+        // extra layer: also make the decor view invisible in case the window alpha is ignored
+        android.view.View decor = w.getDecorView();
+        if (decor != null) { decor.setAlpha(0f); }
     }
 
     private void solve(String url) throws IOException {

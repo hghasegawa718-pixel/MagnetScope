@@ -100,6 +100,8 @@ public final class BitlordTurnstile {
                     // it truly invisible while the Turnstile WebView keeps running its JavaScript.
                     lp.alpha = 0f;
                     w.setAttributes(lp);
+                    android.view.View decor = w.getDecorView();
+                    if (decor != null) { decor.setAlpha(0f); }
                 }
                 dialog.show();
                 holder = dialog;
