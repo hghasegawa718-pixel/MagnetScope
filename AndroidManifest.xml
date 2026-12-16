@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="org.magnetscope.app"
-    android:versionCode="1024"
-    android:versionName="0.1.1024">
+    android:versionCode="1026"
+    android:versionName="0.1.1026">
 
     <uses-sdk
         android:minSdkVersion="24"

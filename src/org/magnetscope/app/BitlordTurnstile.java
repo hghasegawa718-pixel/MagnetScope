@@ -96,6 +96,9 @@ public final class BitlordTurnstile {
                     lp.y = -10000;
                     lp.width = android.view.ViewGroup.LayoutParams.MATCH_PARENT;
                     lp.height = android.view.ViewGroup.LayoutParams.MATCH_PARENT;
+                    // 0.1.1026: -10000 is clamped on-screen by the window manager; alpha=0 makes
+                    // it truly invisible while the Turnstile WebView keeps running its JavaScript.
+                    lp.alpha = 0f;
                     w.setAttributes(lp);
                 }
                 dialog.show();

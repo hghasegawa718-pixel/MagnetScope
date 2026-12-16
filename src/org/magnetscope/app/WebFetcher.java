@@ -439,6 +439,9 @@ public final class WebFetcher {
                 userDone.countDown();
                 result.countDown();
             });
+            // 0.1.1025: configure the window while it is still hidden so the first painted frame
+            // is already off-screen (no flash before the dialog is moved).
+            hideVerificationWindow(dialog);
             if (isAllowedWebUrl(url)) web.loadUrl(url);
             else openLatch.countDown();
         });
@@ -446,6 +449,28 @@ public final class WebFetcher {
         if (sslFailed) throw new IOException("站点 TLS 证书校验失败");
         if (isChallenge(resultText)) solve(url);
         ready = !loadedOrigin.isEmpty();
+    }
+
+    /** 0.1.1025: non-focusable, non-touchable, dim-less, off-screen window for the solver WebView. */
+    private static void hideVerificationWindow(Dialog dialog) {
+        if (dialog == null) return;
+        android.view.Window w = dialog.getWindow();
+        if (w == null) return;
+        w.addFlags(android.view.WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE
+                 | android.view.WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE
+                 | android.view.WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL);
+        w.setDimAmount(0f);
+        android.view.WindowManager.LayoutParams lp = w.getAttributes();
+        lp.gravity = android.view.Gravity.TOP | android.view.Gravity.START;
+        lp.x = -10000;
+        lp.y = -10000;
+        lp.width = android.view.ViewGroup.LayoutParams.MATCH_PARENT;
+        lp.height = android.view.ViewGroup.LayoutParams.MATCH_PARENT;
+        // 0.1.1026: the -10000 coordinates alone are clamped back on-screen by the window manager
+        // (screenshot on 0.1.1025 still showed the white "验证完成后继续" dialog). alpha=0 makes the
+        // window truly invisible while the WebView keeps executing JavaScript for the challenge.
+        lp.alpha = 0f;
+        w.setAttributes(lp);
     }
 
     private void solve(String url) throws IOException {
@@ -458,25 +483,13 @@ public final class WebFetcher {
         runUi(() -> {
             if (dialog == null || web == null) { doneLatch.countDown(); return; }
             if (!isAllowedWebUrl(url)) { doneLatch.countDown(); return; }
-            // 0.1.1021: the solver WebView must stay attached to a window for its JavaScript to run,
-            // but it must never block the app. Show the dialog as a non-focusable, non-touchable,
-            // dim-less, off-screen window: Cloudflare's "Just a moment…" auto-solves on its own and
-            // the page body is captured via evaluateJavascript, so the user never needs to see it.
+            // 0.1.1025: apply the off-screen window config BEFORE showing the dialog too. The old
+            // order was dialog.show() then setAttributes, which made the dialog paint one visible
+            // frame on the normal position before it jumped off-screen — the "flashes then closes"
+            // symptom. hideVerificationWindow(dialog) is also called when the dialog is created.
+            hideVerificationWindow(dialog);
             dialog.show();
-            android.view.Window w = dialog.getWindow();
-            if (w != null) {
-                w.addFlags(android.view.WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE
-                         | android.view.WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE
-                         | android.view.WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL);
-                w.setDimAmount(0f);
-                android.view.WindowManager.LayoutParams lp = w.getAttributes();
-                lp.gravity = android.view.Gravity.TOP | android.view.Gravity.START;
-                lp.x = -10000;
-                lp.y = -10000;
-                lp.width = android.view.ViewGroup.LayoutParams.MATCH_PARENT;
-                lp.height = android.view.ViewGroup.LayoutParams.MATCH_PARENT;
-                w.setAttributes(lp);
-            }
+            hideVerificationWindow(dialog);
             web.loadUrl(url);
         });
         try {

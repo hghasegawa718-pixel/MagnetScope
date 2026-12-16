@@ -29,7 +29,7 @@ public final class SearchCore {
      * network-security config carries the matching per-host cleartext exception; this set keeps
      * the same boundary in the Java client, so no other host can silently downgrade.
      */
-    static final String USER_AGENT = "MagnetScope/0.1.1024 (public search client)";
+    static final String USER_AGENT = "MagnetScope/0.1.1026 (public search client)";
     private static final Set<String> CLEARTEXT_HOSTS = new java.util.HashSet<String>(java.util.Arrays.asList(
         "eclso.fun", "ebb.la", "new-rutor.org", "www.dhtshare9.xyz", "dhtshare9.xyz", "m0m0m0m.mnmnmnmnmn.com", "m0m0m1m.mnmnmnmnmn.com"));
     static boolean cleartextAllowed(String host) {
