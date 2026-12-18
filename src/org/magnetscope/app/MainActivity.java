@@ -284,8 +284,12 @@ public final class MainActivity extends Activity {
     private boolean sortAscending = false;
     private String fileFilter = "";
     private Button[] typeButtons = new Button[0];
-    /** Where the typed query must appear: title, published file names, or either field. */
-    private int keywordScope = SearchCore.KEYWORD_SCOPE_BOTH;
+    /**
+     * 0.1.1028: only two scopes remain — TITLE (default, strict on the torrent title) and FILES
+     * (strict on the published file names, torrent title free). The old BOTH ("两者") option was
+     * removed; the default is now the strict title search.
+     */
+    private int keywordScope = SearchCore.KEYWORD_SCOPE_TITLE;
     private Button[] keywordButtons = new Button[0];
     private final Button[] sortButtons = new Button[4];
 
@@ -736,7 +740,10 @@ public final class MainActivity extends Activity {
                 restoreFromSnapshot(activeSnap, true);
             } else {
                 query.setText(saved.getString("query", ""));
-                keywordScope = saved.getInt("keywordScope", SearchCore.KEYWORD_SCOPE_BOTH);
+                keywordScope = saved.getInt("keywordScope", SearchCore.KEYWORD_SCOPE_TITLE);
+                if (keywordScope != SearchCore.KEYWORD_SCOPE_TITLE && keywordScope != SearchCore.KEYWORD_SCOPE_FILES) {
+                    keywordScope = SearchCore.KEYWORD_SCOPE_TITLE;
+                }
                 highlightKeywordScope();
             }
         }
@@ -3094,7 +3101,7 @@ public final class MainActivity extends Activity {
 
     private void resetLocalFilters(boolean relaxKeyword) {
         fileFilter = "";
-        keywordScope = SearchCore.KEYWORD_SCOPE_BOTH;
+        keywordScope = SearchCore.KEYWORD_SCOPE_TITLE;
         savedFilterText = "";
         groupEpisodes = false;
         resultFilter.reset();
@@ -3142,10 +3149,9 @@ public final class MainActivity extends Activity {
                 render();
             });
         }
-        if (keywordScope != SearchCore.KEYWORD_SCOPE_BOTH) {
-            String scLbl = keywordScope == SearchCore.KEYWORD_SCOPE_TITLE ? "只看种子名" : "只看文件名";
-            addDismissFilterChip(scLbl, () -> {
-                keywordScope = SearchCore.KEYWORD_SCOPE_BOTH;
+        if (keywordScope == SearchCore.KEYWORD_SCOPE_FILES) {
+            addDismissFilterChip("只看文件名", () -> {
+                keywordScope = SearchCore.KEYWORD_SCOPE_TITLE;
                 highlightKeywordScope();
                 render();
             });
@@ -3303,7 +3309,7 @@ public final class MainActivity extends Activity {
             boolean showLoading = results.isEmpty() && pending > 0 && !currentQuery.isEmpty();
             boolean showEmpty = results.isEmpty() && pending == 0 && !currentQuery.isEmpty();
             boolean showFilteredEmpty = visible.isEmpty() && !results.isEmpty();
-            boolean hasExplicitFilter = !fileFilter.isEmpty() || keywordScope != SearchCore.KEYWORD_SCOPE_BOTH
+            boolean hasExplicitFilter = !fileFilter.isEmpty() || keywordScope != SearchCore.KEYWORD_SCOPE_TITLE
                 || resultFilter.activeCount() > 0 || !savedFilterText.isEmpty();
             String headerSig = (pinned != null && !multiSelectMode ? (pinned.key + ":" + pinned.title + ":" + pinnedVariants.size() + ":" + pinnedSameTitle) : "")
                 + "|" + showSameTitle + ":" + archiveSameTitle + ":" + sameTitleCount
@@ -3697,11 +3703,11 @@ public final class MainActivity extends Activity {
     }
 
     private void buildKeywordScopeBar() {
-        final String[] labels = {"两者", "只看种子名", "只看文件名"};
+        final String[] labels = {"只看种子名", "只看文件名"};
         LinearLayout bar = horizontal();
         keywordButtons = new Button[labels.length];
         for (int i = 0; i < labels.length; i++) {
-            final int mode = i;
+            final int mode = i == 0 ? SearchCore.KEYWORD_SCOPE_TITLE : SearchCore.KEYWORD_SCOPE_FILES;
             Button b = compactButton(labels[i], 11, TEAL, null, () -> {
                 keywordScope = mode;
                 if (resultsList != null) resultsList.setSelection(0);
@@ -3721,7 +3727,8 @@ public final class MainActivity extends Activity {
 
     private void highlightKeywordScope() {
         for (int i = 0; i < keywordButtons.length; i++) {
-            boolean active = keywordScope == i;
+            int scope = i == 0 ? SearchCore.KEYWORD_SCOPE_TITLE : SearchCore.KEYWORD_SCOPE_FILES;
+            boolean active = keywordScope == scope;
             keywordButtons[i].setTextColor(active ? Color.WHITE : TEAL);
             keywordButtons[i].setBackground(rippleBg(active ? TEAL : SURFACE, active ? 0 : BORDER, 8));
         }
@@ -6609,7 +6616,7 @@ public final class MainActivity extends Activity {
                 onlySourceId = "";
             }
             fileFilter = "";
-            keywordScope = SearchCore.KEYWORD_SCOPE_BOTH;
+            keywordScope = SearchCore.KEYWORD_SCOPE_TITLE;
             results.clear();
             aliasToPrimaryKey.clear();
             clearHealth();
@@ -6637,7 +6644,7 @@ public final class MainActivity extends Activity {
         multiSelectMode = false;
         selectedKeys.clear();
         fileFilter = "";
-        keywordScope = SearchCore.KEYWORD_SCOPE_BOTH;
+        keywordScope = SearchCore.KEYWORD_SCOPE_TITLE;
         resultFilter.reset();
         resultFilter.hideSpam = prefs.getBoolean("defaultHideSpam", false);
         highlightTypes();
